@@ -25,7 +25,7 @@ window.TIKDECK_CONFIG = {
     // GitHub Releases. Repo adı girilirse "Tüm sürümler" linki oluşur.
     // autoFetchLatest: true ise son sürüm bilgisi (sürüm, boyut, tarih, .exe linki)
     // GitHub API'den otomatik çekilir ve yukarıdaki boş alanları doldurur.
-    githubRepo: '',     // Örn: 'eraser25/tikdeck'
+    githubRepo: 'eraser25/tikdeck-download',     // Örn: 'eraser25/tikdeck'
     autoFetchLatest: true,
     assetPattern: '\\.exe$', // Hangi release dosyası Windows kurulumu sayılsın (RegExp)
   },
