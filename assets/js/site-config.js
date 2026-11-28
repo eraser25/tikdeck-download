@@ -13,22 +13,19 @@ window.TIKDECK_CONFIG = {
   siteUrl: 'https://tikdeck.download/',
 
   /* ---------------- İNDİRME / SÜRÜM ---------------- */
-  release: {
-    // Kurulum dosyasının doğrudan linki. Boşken buton "Yakında" olarak görünür.
-    // Örn: 'https://github.com/eraser25/tikdeck/releases/download/v1.0.0/TikDeck-Setup-1.0.0.exe'
-    windowsDownloadUrl: '',
-    version: '',        // Örn: '1.0.0'
-    fileSize: '',       // Örn: '96 MB'
-    releaseDate: '',    // ISO formatı: '2026-12-01'
-    fileName: '',       // Örn: 'TikDeck-Setup-1.0.0.exe'
+  
+release: {
+  windowsDownloadUrl: 'https://github.com/eraser25/tikdeck-download/releases/download/v26.4.3/TikDeck.Setup.26.4.3.exe',
+  version: '26.4.3',
+  fileSize: '122 MB',
+  releaseDate: '2026-11-28',
+  fileName: 'TikDeck.Setup.26.4.3.exe',
 
-    // GitHub Releases. Repo adı girilirse "Tüm sürümler" linki oluşur.
-    // autoFetchLatest: true ise son sürüm bilgisi (sürüm, boyut, tarih, .exe linki)
-    // GitHub API'den otomatik çekilir ve yukarıdaki boş alanları doldurur.
-    githubRepo: 'eraser25/tikdeck-download',     // Örn: 'eraser25/tikdeck'
-    autoFetchLatest: true,
-    assetPattern: '\\.exe$', // Hangi release dosyası Windows kurulumu sayılsın (RegExp)
-  },
+  githubRepo: 'eraser25/tikdeck-download',
+  autoFetchLatest: true,
+  assetPattern: '\\.exe$',
+},
+
 
   /* ---------------- ANDROID EŞLİK UYGULAMASI ---------------- */
   android: {
