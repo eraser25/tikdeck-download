@@ -29,3 +29,9 @@ robots.txt, sitemap.xml, site.webmanifest, favicon.ico
 ## Cloudflare Pages
 
 Framework preset: **None**, build command: **boş**, output directory: **/** (kök).
+
+## Önbellek (ÖNEMLİ)
+
+Cloudflare CSS/JS dosyalarını saatlerce önbellekte tutar. `site-config.js`, `main.js`, `i18n.js`
+veya `style.css` dosyasını değiştirdiğinde, `index.html` (ve `404.html`) içindeki `?v=...`
+değerini yeni bir değerle değiştir (ör. `?v=20261201-1`). Böylece ziyaretçiler yeni dosyayı hemen alır.
