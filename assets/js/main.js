@@ -214,6 +214,14 @@
       img.decoding = 'async';
       img.loading = key === 'heroDesktop' || key === 'heroPhone' ? 'eager' : 'lazy';
       img.onerror = showPh;
+      img.onload = function () {
+        // Çerçeve görselin kendi oranını alır; görsel kırpılmaz.
+        var w = img.naturalWidth, h = img.naturalHeight;
+        if (!w || !h) return;
+        fig.style.aspectRatio = w + ' / ' + h;
+        fig.classList.toggle('is-landscape', w > h);
+        fig.classList.toggle('is-portrait', h >= w);
+      };
       img.src = conf.src;
       fig.appendChild(img);
       fig.classList.add('has-media');
@@ -225,6 +233,8 @@
     if (!slot) return;
     var v = CFG.video || {};
     slot.innerHTML = '';
+    var vw = slot.closest('.video-wrap');
+    if (vw) vw.hidden = false;
     if (v.youtubeEmbed) {
       var f = document.createElement('iframe');
       f.src = v.youtubeEmbed;
@@ -246,9 +256,9 @@
       slot.appendChild(vid);
       return;
     }
-    slot.setAttribute('role', 'img');
-    slot.setAttribute('aria-label', t('slot.video', 'Tanıtım videosu'));
-    slot.appendChild(placeholder('i-play', t('slot.video', 'Tanıtım videosu'), v.suggested || '', t('slot.videoHint', 'Bu alana video eklenebilir')));
+    // Video tanımlı değilse alanı tamamen gizle (boş yer tutucu gösterme).
+    var wrap = slot.closest('.video-wrap');
+    if (wrap) wrap.hidden = true;
   }
 
   /* ---------------- Entegrasyon filtresi ---------------- */
