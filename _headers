@@ -8,10 +8,8 @@
 /assets/images/*
   Cache-Control: public, max-age=2592000
 
-# CSS/JS her açılışta sunucuya sorulur (değişmediyse 304 ile hızlıca gelir).
-# Böylece site-config.js güncellemeleri anında görünür.
 /assets/css/*
-  Cache-Control: no-cache
+  Cache-Control: public, max-age=3600, must-revalidate
 
 /assets/js/*
-  Cache-Control: no-cache
+  Cache-Control: public, max-age=3600, must-revalidate
