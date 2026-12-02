@@ -526,3 +526,12 @@ kbd {
 .g-sec dl + p {
   margin-top: 16px;
 }
+.g-langnote {
+  margin-top: 16px;
+  font-size: 14.5px;
+  color: var(--ink-3);
+  max-width: 40em;
+}
+.guide-page .lang {
+  text-decoration: none;
+}

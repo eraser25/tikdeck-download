@@ -9,6 +9,15 @@
   </url>
   <url>
     <loc>https://tikdeck.download/kilavuz</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://tikdeck.download/kilavuz"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tikdeck.download/guide"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://tikdeck.download/guide</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://tikdeck.download/kilavuz"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tikdeck.download/guide"/>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>

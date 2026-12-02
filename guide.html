@@ -1,0 +1,811 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>
+    // Site Türkçeye ayarlıysa Türkçe kılavuza geç (aynı başlık korunur)
+    (function () {
+      try {
+        var q = new URLSearchParams(location.search).get('lang');
+        var s = localStorage.getItem('tikdeck_site_lang');
+        if (q === 'tr' || (q !== 'en' && s === 'tr')) location.replace('kilavuz.html' + location.hash);
+      } catch (e) {}
+    })();
+  </script>
+  <title>TikDeck user guide: setup, connections, buttons and widgets</title>
+  <meta name="description" content="TikDeck user guide: installing, connecting your phone, adding buttons and widgets, OBS, Twitch, YouTube and Kick connections, game bars, automations and ready-made setups for streamers, gamers and developers.">
+  <meta name="theme-color" content="#EDF0F5">
+  <link rel="canonical" href="https://tikdeck.download/guide">
+  <link rel="alternate" hreflang="tr" href="https://tikdeck.download/kilavuz">
+  <link rel="alternate" hreflang="en" href="https://tikdeck.download/guide">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="TikDeck">
+  <meta property="og:title" content="TikDeck user guide">
+  <meta property="og:description" content="Every part of TikDeck, from setup to automations, step by step.">
+  <meta property="og:url" content="https://tikdeck.download/guide">
+  <meta property="og:image" content="https://tikdeck.download/assets/images/og/og-image.png">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+  <link rel="apple-touch-icon" href="/assets/images/brand/apple-touch-icon.png">
+  <link rel="preload" href="assets/fonts/bricolage-grotesque-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/style.css?v=20261202-4">
+  <link rel="stylesheet" href="assets/css/guide.css?v=20261202-2">
+</head>
+<body class="guide-page">
+  <a class="skip" href="#kilavuz">Skip to content</a>
+
+  <header class="top">
+    <div class="wrap top-row">
+      <a class="brand" href="./?lang=en" aria-label="TikDeck home">
+        <img src="assets/images/brand/tikdeck-icon-128.webp" width="30" height="30" alt="">
+        <span>TikDeck</span>
+      </a>
+      <nav class="nav" id="nav" aria-label="Main menu">
+        <a href="./?lang=en#yayinci">Streamers</a>
+        <a href="./?lang=en#modlar">What it does</a>
+        <a href="./?lang=en#pro">Free and PRO</a>
+        <a href="guide.html" class="is-active" aria-current="page">Guide</a>
+        <a href="./?lang=en#sss">FAQ</a>
+      </nav>
+      <div class="top-actions">
+        <a class="lang" href="kilavuz.html" data-switch-lang="tr" aria-label="Türkçe kılavuz">TR</a>
+        <a class="btn btn-small" href="./?lang=en#indir">Download</a>
+        <button type="button" class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="nav" aria-label="Open menu">
+          <span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="kilavuz">
+    <div class="g-hero">
+      <div class="wrap">
+        <h1>User guide</h1>
+        <p class="g-hero-lead">Every part of TikDeck, from setup to automations. Type what you're looking for or jump in from the list on the left.</p>
+        <div class="g-search" role="search">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <label class="sr-only" for="g-q">Search the guide</label>
+          <input id="g-q" type="search" placeholder="e.g. OBS password, health bar, QR, donation, columns…" autocomplete="off" spellcheck="false" aria-controls="g-results" aria-expanded="false">
+          <kbd class="g-key" aria-hidden="true">/</kbd>
+          <div class="g-results" id="g-results" role="listbox" hidden></div>
+        </div>
+        <ul class="g-start" aria-label="Quick start">
+          <li><a href="#kurulum">Install</a></li>
+          <li><a href="#telefon">Connect your phone</a></li>
+          <li><a href="#buton">Your first button</a></li>
+          <li><a href="#obs">Connect OBS</a></li>
+          <li><a href="#ekran-okuma">Game bars</a></li>
+          <li><a href="#yayincilar">For streamers</a></li>
+          <li><a href="#oyuncular">For gamers</a></li>
+        </ul>
+        <p class="g-langnote">TikDeck's app screens are in Turkish. Menu and button names are given as they appear in the app, with the English meaning next to them.</p>
+      </div>
+    </div>
+
+    <div class="wrap g-layout">
+      <nav class="g-toc" id="g-toc" aria-label="Guide contents">
+        <details class="g-toc-box" open>
+          <summary>Contents</summary>
+          <div class="g-toc-groups">
+            <p class="g-toc-group">Getting started</p>
+            <a href="#kurulum">Installing</a>
+            <a href="#telefon">Connecting your phone</a>
+            <a href="#arayuz">A tour of the screen</a>
+            <a href="#profil">Profiles and folders</a>
+            <a href="#buton">Adding buttons</a>
+            <a href="#widget">Adding widgets</a>
+            <a href="#izgara">Grid and phone layout</a>
+            <p class="g-toc-group">Connections</p>
+            <a href="#entegrasyon">The Integrations page</a>
+            <a href="#obs">OBS Studio</a>
+            <a href="#twitch">Twitch</a>
+            <a href="#youtube">YouTube</a>
+            <a href="#kick">Kick</a>
+            <a href="#bagis">Donations</a>
+            <a href="#kopru">Streamer.bot and Voicemeeter</a>
+            <a href="#diger">Spotify, Discord and more</a>
+            <a href="#yapay-zeka">AI quotas</a>
+            <p class="g-toc-group">Games</p>
+            <a href="#oyun-verisi">Where game data comes from</a>
+            <a href="#cs2">Connecting CS2</a>
+            <a href="#ekran-okuma">Screen reading: picking bars</a>
+            <a href="#oyun-widget">Game widgets</a>
+            <p class="g-toc-group">Automation</p>
+            <a href="#yayin-otomasyon">Stream automations</a>
+            <a href="#akilli-profil">Smart Profiles</a>
+            <a href="#zincir">Action chains and scripts</a>
+            <p class="g-toc-group">Who it's for</p>
+            <a href="#yayincilar">For streamers</a>
+            <a href="#oyuncular">For gamers</a>
+            <a href="#yazilimcilar">For developers</a>
+            <a href="#dj">DJs and music</a>
+            <a href="#ofis">Design, editing and office</a>
+            <p class="g-toc-group">More</p>
+            <a href="#yayinci-modu">Streamer mode and privacy</a>
+            <a href="#ses">Audio mixer</a>
+            <a href="#yedek">Backup and moving</a>
+            <a href="#pro-plan">Free and PRO</a>
+            <a href="#sorun">Troubleshooting</a>
+          </div>
+        </details>
+      </nav>
+
+      <div class="g-content">
+
+        <!-- ============ GETTING STARTED ============ -->
+        <section class="g-sec" id="kurulum">
+          <h2>Installing</h2>
+          <p class="g-lead">TikDeck has two parts: the desktop app running on your PC and the remote screen you open on your phone. Install it on your PC first, then connect your phone.</p>
+
+          <h3>What you need</h3>
+          <ul>
+            <li>Windows 10 or Windows 11, 64-bit.</li>
+            <li>On your phone, the Android app or any up-to-date browser (Chrome, Safari, Samsung Internet). iPhone works through the browser.</li>
+            <li>Having your phone and PC on the same Wi-Fi is the easiest way. If that doesn't work there is also an HTTPS bridge and a USB cable option (<a href="#telefon">Connecting your phone</a>).</li>
+          </ul>
+
+          <h3>Installing on Windows</h3>
+          <ol class="g-steps">
+            <li>Download <b>TikDeck Setup</b> from the <a href="./?lang=en#indir">download section</a>.</li>
+            <li>Run it. If Windows shows "Windows protected your PC", choose <b>More info → Run anyway</b>. This warning appears for apps with a new signature.</li>
+            <li>Choose an install folder or keep the default. Desktop and Start menu shortcuts are created for you.</li>
+            <li>Open TikDeck. If Windows Firewall asks for permission on first launch, tick <b>Private networks</b> and allow it. Your phone needs this to reach your PC.</li>
+          </ol>
+          <div class="g-note"><b>Tip:</b> While TikDeck is open, a small server runs on your PC (port 3001). Your phone connects to that server. If you close the app, the keys on your phone stop working too.</div>
+
+          <h3>Updating</h3>
+          <p>Download the new version and install it over the old one. Your profiles, buttons and connection settings stay where they are. To be safe, <a href="#yedek">export your profiles</a> first.</p>
+        </section>
+
+        <section class="g-sec" id="telefon">
+          <h2>Connecting your phone</h2>
+          <p class="g-lead">On your PC, click the <b>Wi-Fi icon</b> in the top right. The <b>Mobil Cihaz Bağlantı Merkezi</b> (mobile device connection centre) opens. There are three ways to connect; the first is enough for most people.</p>
+
+          <h3>1. QR and Wi-Fi (recommended)</h3>
+          <ol class="g-steps">
+            <li>Put your phone on the same Wi-Fi network as your PC.</li>
+            <li>Scan the QR code on the <b>QR & Wi-Fi</b> tab with your phone camera. The Android app has its own QR scan button too.</li>
+            <li>The page that opens is your remote. Once connected, your phone appears under <b>Bağlı Mobil Cihazlar</b> (connected mobile devices) on the PC.</li>
+          </ol>
+          <p>If you can't scan the QR code, type the local address shown in the window (e.g. <code>http://192.168.1.34:3001/?mode=mobile</code>) into your phone's browser. If your PC has more than one network adapter, you can pick the right IP in the window.</p>
+
+          <h3>2. HTTPS bridge (if your network blocks it)</h3>
+          <p>If your PC is wired to the router, or Windows has your network marked as "Public", the router may block traffic between Wi-Fi and wired devices. In that case turn on the <b>Evrensel HTTPS Köprüsü</b> (universal HTTPS bridge). TikDeck creates a secure address and the QR code switches to it. That address also works over mobile data (4G/5G), so you can control your PC even when you're away from home.</p>
+          <div class="g-warn"><b>Careful:</b> Anyone who knows the bridge address can reach your remote. Don't share it; if it shows on screen while you stream, <a href="#yayinci-modu">Streamer mode</a> hides it. The address can change when the app restarts.</div>
+
+          <h3>3. USB cable (lowest latency)</h3>
+          <ol class="g-steps">
+            <li>Turn on developer options on your phone: tap <span class="path">Settings → About phone → Software information → Build number</span> 7 times.</li>
+            <li>Turn on <span class="path">Settings → Developer options → USB debugging</span>.</li>
+            <li>Plug the phone into your PC over USB and tap <b>Allow</b> on the <b>Allow USB debugging</b> prompt.</li>
+            <li>In the connection window, on the <b>USB Kablo</b> tab, press <b>Telefonda Otomatik Aç (USB)</b> (open on phone automatically). The remote opens on your phone by itself.</li>
+          </ol>
+
+          <h3>The remote on your phone</h3>
+          <ul>
+            <li>The menu button in the bottom right opens <b>Profil</b> (profile), <b>Klasör</b> (folder) and <b>Görünüm</b> (view) settings. This is where you switch folders.</li>
+            <li>If a folder doesn't fit on the screen it's split into pages. Swipe left and right to change page; the dots at the bottom show where you are.</li>
+            <li>Under <b>Görünüm</b> you can set the number of columns, the scroll direction, full screen on first tap and keeping the screen on.</li>
+            <li>Swipe the sheet down to close it.</li>
+          </ul>
+          <div class="g-note"><b>Tip:</b> If you use a browser, add the page to your home screen (Chrome: menu → Add to Home screen, Safari: Share → Add to Home Screen). It then opens full screen like an app.</div>
+        </section>
+
+        <section class="g-sec" id="arayuz">
+          <h2>A tour of the screen</h2>
+          <figure class="g-fig">
+            <img src="assets/images/app/folder-yayin.webp" width="1400" height="760" alt="The Stream folder in the TikDeck desktop app" loading="lazy">
+            <figcaption>The active folder's keys in the middle, the folder list on the right.</figcaption>
+          </figure>
+          <h3>Top bar</h3>
+          <ul>
+            <li><b>Profile picker</b> (top left): switch between profiles such as Yayıncı Stüdyo (Streamer Studio), Oyun HUD (Game HUD) and Yapay Zeka (AI); create, rename and reset profiles.</li>
+            <li><b>Ara</b> (search, <kbd>Ctrl</kbd> + <kbd>K</kbd>): the command palette. Go to pages, add a button, change the theme, import or export profiles.</li>
+            <li><b>Smart Profiles</b>: switches profile automatically based on the app in front (<a href="#akilli-profil">details</a>).</li>
+            <li><b>Ses Mikseri</b> (audio mixer): per-app volume, mic monitoring and noise suppression.</li>
+            <li><b>Modüller</b> (modules): profession packs (Developer, Gamer, Teacher, Video Editor, Graphic Designer, Accountant, Office Worker, Social Media Manager, DJ) and optional services.</li>
+            <li><b>Yayıncı Modu</b> (streamer mode): hides personal information on screen (<a href="#yayinci-modu">details</a>).</li>
+            <li>The <b>Bağlı cihaz ekranına göre</b> (fit to connected device) switch, the theme button and the Wi-Fi icon on the right (phone connection).</li>
+          </ul>
+          <h3>Left menu</h3>
+          <p><b>Deck</b> (your keys), <b>Betikler</b> (scripts), <b>Otomasyonlar</b> (automations), <b>Değişkenler</b> (variables), <b>Entegrasyonlar</b> (integrations), <b>Kitaplık</b> (library: icon packs, fonts), <b>Mağaza</b> (store); at the bottom <b>Bildirimler</b> (notifications), <b>Geliştirici araçları</b> (developer tools: a log of every key press, connection tests) and <b>Ayarlar</b> (settings).</p>
+          <h3>Working with keys</h3>
+          <table class="g-table">
+            <thead><tr><th>What you want to do</th><th>How</th></tr></thead>
+            <tbody>
+              <tr><td>Add a button or widget to an empty cell</td><td>Click the empty cell</td></tr>
+              <tr><td>Edit a button</td><td>Double-click, or right-click → Düzenle (edit)</td></tr>
+              <tr><td>Move it</td><td>Drag and drop</td></tr>
+              <tr><td>Copy, paste, duplicate</td><td><kbd>Ctrl</kbd>+<kbd>C</kbd>, <kbd>Ctrl</kbd>+<kbd>V</kbd>, <kbd>Ctrl</kbd>+<kbd>D</kbd></td></tr>
+              <tr><td>Delete</td><td><kbd>Delete</kbd>, or right-click → Sil (delete)</td></tr>
+              <tr><td>Undo, redo</td><td><kbd>Ctrl</kbd>+<kbd>Z</kbd>, <kbd>Ctrl</kbd>+<kbd>Y</kbd></td></tr>
+              <tr><td>Change size (1×1, 1×2, 2×1, 2×2)</td><td>Right-click → size</td></tr>
+              <tr><td>Prevent accidental moves</td><td><b>Kilitle</b> (lock) in the top right</td></tr>
+            </tbody>
+          </table>
+        </section>
+
+        <section class="g-sec" id="profil">
+          <h2>Profiles and folders</h2>
+          <p class="g-lead">A profile is a set of keys for one job (e.g. Streamer Studio). Each profile holds folders, and each folder holds keys.</p>
+          <h3>Working with profiles</h3>
+          <ul>
+            <li><b>New profile</b>: from the profile picker. The ready-made profiles are here too: Streamer Studio, Game HUD, AI, Sound Mixer (DJ) and the profession packs.</li>
+            <li><b>Rename, reset, delete</b>: with the buttons that appear when you hover over a profile in the picker. Reset returns a ready-made profile to its original state; on empty profiles it clears the keys. Every action can be undone with <kbd>Ctrl</kbd>+<kbd>Z</kbd>.</li>
+          </ul>
+          <h3>Folders</h3>
+          <ul>
+            <li>Add one with <b>Yeni klasör</b> (new folder) under the list on the right. Click a folder name to switch to it.</li>
+            <li>On your phone you switch folders from the menu in the bottom right (<b>Klasör</b>).</li>
+            <li>Each folder has its own grid size. You can build a "Quick" folder with a few big keys and a crowded "Audio" folder with small ones.</li>
+          </ul>
+          <div class="g-note"><b>Idea:</b> Put the 6 keys you press most while live into a separate "Live" folder and set the grid to 3×2. The keys get huge on your phone and you can press them without looking.</div>
+        </section>
+
+        <section class="g-sec" id="buton">
+          <h2>Adding buttons</h2>
+          <p class="g-lead">You attach one or more actions to a button: send a shortcut, open an app, switch an OBS scene, clip on Twitch and so on.</p>
+          <ol class="g-steps">
+            <li>Click an empty cell and choose <b>Eylem Düğmesi</b> (action button).</li>
+            <li>In <b>Eylem Seçin</b> (choose action), open a category (System, Keyboard, Mouse, OBS & Stream, Media, Twitch, Developer…) or type in the search box. Your frequent picks gather under <b>★ Favoriler</b> (favourites) and <b>Son Kullanılanlar</b> (recently used).</li>
+            <li>Fill in the action's settings. For a <b>keyboard shortcut</b>, press <b>Kısayol Tuşu Kaydet</b> (record shortcut) and press the keys.</li>
+            <li>In the appearance section, pick a label, sub-label, icon, emoji or your own image/GIF and a colour. The preview on the right updates instantly.</li>
+            <li><b>Kaydet</b> (save). You can now press the button on both the PC and the phone.</li>
+          </ol>
+
+          <h3>Several actions on one button (a chain)</h3>
+          <p>Add actions one below the other with <b>Eylem ekle</b> (add action). For each step you can set a delay with <b>Öncesi Bekleme (ms)</b> (wait before, in ms), and under <b>Hata Durumunda</b> (on error) choose to stop the chain or continue to the next action.</p>
+          <div class="g-example">
+            <p class="g-example-title">Example: a "Go live" button</p>
+            <ol>
+              <li>OBS: switch scene → "Starting Soon"</li>
+              <li>Spotify: play / pause</li>
+              <li>Wait 3000 ms, OBS: start streaming</li>
+            </ol>
+          </div>
+
+          <h3>Short press, long press and double press</h3>
+          <p>The tabs on the right of the action editor are <b>Kısa basma</b> (short press), <b>Uzun basma</b> (long press) and <b>Çift basma</b> (double press). Each gets its own chain of actions, so one key can do three jobs.</p>
+          <div class="g-note"><b>Idea:</b> Put risky actions (stop streaming, shut down the PC) on a <b>long press</b>. An accidental tap won't trigger them.</div>
+
+          <h3>Sliders and dials</h3>
+          <p>If you pick <b>Kaydırıcı</b> (slider) or <b>Dairesel Dial</b> (rotary dial) for an empty cell, you can set the system volume, mic level or the volume of a single app (Spotify, Discord, a game) with your finger. <b>Mutlak</b> (absolute) mode sets the value directly, <b>Göreli</b> (relative) mode nudges the current value up or down.</p>
+
+          <h3>Live values on a button</h3>
+          <p>You can put values in labels with double curly braces. For example, the label <code>{{vars.cpu_usage}}%</code> shows CPU usage live. Available values: <code>vars.system_volume_percent</code>, <code>vars.system_input_volume_percent</code>, <code>vars.cpu_usage</code>, <code>vars.ram_usage</code>, <code>vars.media_title</code>, <code>vars.media_artist</code>, <code>vars.obs_fps</code>, <code>vars.obs_streaming</code>, <code>vars.phone_battery</code>, <code>vars.slider_value</code>.</p>
+        </section>
+
+        <section class="g-sec" id="widget">
+          <h2>Adding widgets</h2>
+          <p class="g-lead">A widget is a cell that shows information: stream time, viewer count, chat, a health bar, a quota ring. Some also do something when tapped.</p>
+          <ol class="g-steps">
+            <li>Click an empty cell and pick the widget type (see the list below).</li>
+            <li>Set up the widget: which value, which platform, colour, thresholds.</li>
+            <li>Resize it with a right-click if needed: 2×1 wide, 1×2 tall, 2×2 large. Widgets show more detail as they get bigger.</li>
+          </ol>
+          <h3>Which widget is where</h3>
+          <div class="g-cols">
+            <div>
+              <h4>Streaming</h4>
+              <ul>
+                <li>OBS status, stream timer, bitrate, FPS, dropped frames, recording & replay</li>
+                <li>OBS scene switcher</li>
+                <li>Audio level meter (mic or an OBS source)</li>
+                <li>Network health (ping, packet loss)</li>
+                <li>Twitch stats, feed (chat, events, Q&A), goal bar, chat modes, poll, giveaway</li>
+                <li>YouTube / Kick stats, multi-chat & events</li>
+                <li>Donation stats and donation feed</li>
+                <li>Streamer tool: countdown, stopwatch, pomodoro, wheel, counter, notes, QR</li>
+              </ul>
+            </div>
+            <div>
+              <h4>Games</h4>
+              <ul>
+                <li>Game HUD bar (health, mana, stamina)</li>
+                <li>Game value (score, money, kills)</li>
+                <li>Skill / potion button (with cooldown)</li>
+                <li>FPS HUD (health, armor, ammo, weapon)</li>
+                <li>Game telemetry (speed, RPM, gear, fuel)</li>
+              </ul>
+              <h4>System and media</h4>
+              <ul>
+                <li>CPU & RAM ring, CPU graph, hardware temperatures, internet speed</li>
+                <li>Music player (Spotify, YouTube Music)</li>
+                <li>Clock and stopwatch, progress tracker, phone battery</li>
+              </ul>
+              <h4>AI</h4>
+              <ul>
+                <li>Quota bars, quota ring, reset countdown, last chat, all quotas</li>
+              </ul>
+            </div>
+          </div>
+          <div class="g-note"><b>Tip:</b> If a widget isn't working and says "not connected", set up its connection first (OBS, Twitch…). Once connected, the widget fills in by itself.</div>
+        </section>
+
+        <section class="g-sec" id="izgara">
+          <h2>Grid and phone layout</h2>
+          <p class="g-lead">This is where you set the number of columns and rows on the PC and how the keys look on your phone.</p>
+          <h3>Grid size</h3>
+          <p>Pick the number of columns and rows from the <b>⋮</b> menu next to the folder title, or right-click → <b>Izgara ve görünüm ayarları</b> (grid and view settings). If the keys don't fit the new grid, a short notification appears and nothing is deleted.</p>
+          <h3>Fit to connected device</h3>
+          <figure class="g-fig g-fig-small">
+            <img src="assets/images/app/fit-portrait.webp" alt="Phone screen preview on the PC" loading="lazy">
+          </figure>
+          <ol class="g-steps">
+            <li>Connect your phone.</li>
+            <li>Turn on the <b>Bağlı cihaz ekranına göre</b> (fit to connected device) switch in the top bar. Your phone's real screen appears in the middle area.</li>
+            <li>In the grid settings the column options become <b>Oto (Auto), 2, 3, 4, 5, 6</b>. Rows are worked out from your phone's screen; keys that don't fit move to a new page.</li>
+            <li>The layout you see on the PC is exactly what you get on the phone, with nothing shifting.</li>
+          </ol>
+          <p>If you turn your phone sideways the layout stays put; a notice appears at the top and, if you like, you can rearrange for landscape with <b>Bu duruma göre yeniden düzenle</b> (rearrange for this orientation). Turn the switch off to add as many cells as you like on the PC.</p>
+        </section>
+
+        <!-- ============ CONNECTIONS ============ -->
+        <section class="g-sec" id="entegrasyon">
+          <h2>The Integrations page</h2>
+          <p class="g-lead"><b>Entegrasyonlar</b> (integrations) in the left menu. Every connection has a card; click it to see setup steps, actions, widgets and live events.</p>
+          <ul>
+            <li>Use the filters at the top to show only connected or problematic ones.</li>
+            <li>Keys and passwords are stored only on this PC.</li>
+            <li>If you don't use a service, leave it off; services that are off use no resources.</li>
+          </ul>
+        </section>
+
+        <section class="g-sec" id="obs">
+          <h2>OBS Studio</h2>
+          <p class="g-lead">Scene switching, streaming and recording, hiding sources, intro videos, replay buffer and live health indicators all work through the OBS connection.</p>
+          <ol class="g-steps">
+            <li>In OBS 28 or newer, open <span class="path">Tools → WebSocket Server Settings</span>.</li>
+            <li>Tick <b>Enable WebSocket server</b>. The port is 4455 by default. Copy the password with <b>Show Connect Info</b>.</li>
+            <li>In TikDeck go to <span class="path">Entegrasyonlar → OBS Studio</span>. Address <code>127.0.0.1</code>, port <code>4455</code>, paste the password and connect.</li>
+            <li>Once connected, the OBS widgets start showing live data.</li>
+          </ol>
+          <p>If OBS runs on another computer (dual-PC streaming), enter that computer's local IP instead of the address above.</p>
+          <h3>Intro, outro and BRB videos</h3>
+          <p>In OBS, create a scene called "Intro" with a media source called "Intro Video". The <b>OBS: Intro Videosunu Oynat</b> (play intro video) action switches to the scene and plays the video from the start. There are matching actions for outro and BRB; you can change the scene and source names in the action settings.</p>
+          <h3>Images, text and animations on stream</h3>
+          <p>The <b>OBS: Yayında Görsel / Yazı / Animasyon Göster</b> (show image / text / animation on stream) actions make a source visible for a set time. Use them for a donation thank-you, a "Mic muted" banner or a meme.</p>
+        </section>
+
+        <section class="g-sec" id="twitch">
+          <h2>Twitch</h2>
+          <p class="g-lead">Viewers, followers, subs, bits; live chat, moderation, polls, giveaways, title and category changes, clips, raids and event alerts.</p>
+          <ol class="g-steps">
+            <li>On <a href="https://dev.twitch.tv/console/apps/create" rel="noopener">dev.twitch.tv</a>, choose <b>Register Your Application</b>. Set <b>Client Type</b> to <b>Public</b> and enter <code>http://localhost</code> as the <b>OAuth Redirect URL</b>.</li>
+            <li>Paste the <b>Client ID</b> you get into <span class="path">Entegrasyonlar → Twitch</span> and save.</li>
+            <li>Press <b>Twitch ile bağlan</b> (connect with Twitch). Confirm the code shown on screen at <code>twitch.tv/activate</code>. The connection sets itself up.</li>
+          </ol>
+          <div class="g-warn">Sub count, polls and ads only work on Twitch for Affiliate and Partner channels. Everything else is open to everyone.</div>
+          <h3>Event alerts</h3>
+          <p>In the <b>Olay bildirimleri</b> (event alerts) part of the Twitch panel you can play a sound effect and write to a text source in OBS when a follow, sub, bits or raid comes in. When events arrive back to back, it plays at most once every 15 seconds.</p>
+        </section>
+
+        <section class="g-sec" id="youtube">
+          <h2>YouTube</h2>
+          <p class="g-lead">Live viewers, subscribers, likes; live chat, Super Chats, membership alerts; changing the title, sending chat messages and timeouts.</p>
+          <ol class="g-steps">
+            <li>Create a new project in <a href="https://console.cloud.google.com/" rel="noopener">Google Cloud</a> and enable <b>YouTube Data API v3</b>.</li>
+            <li>Set the OAuth consent screen to <b>External</b> and add your own Google account under <b>Test users</b>.</li>
+            <li>Under <b>Credentials</b>, create an OAuth client and choose <b>TVs and Limited Input devices</b> as the type.</li>
+            <li>Paste the Client ID and Client Secret into <span class="path">Entegrasyonlar → YouTube</span>.</li>
+            <li>Press <b>Kanalını bağla</b> (connect your channel). Enter the code shown at <code>google.com/device</code>. When you see "Google hasn't verified this app", choose <b>Advanced → Continue</b>; the app is yours.</li>
+          </ol>
+          <div class="g-warn">While your app stays in "Testing" mode on Google, the connection has to be renewed every 7 days. The YouTube API has a daily quota: each chat read costs 5 units, while sending a message, a timeout or a title change costs 50. The quota widget shows what's left; don't make the chat read interval too short.</div>
+        </section>
+
+        <section class="g-sec" id="kick">
+          <h2>Kick</h2>
+          <p class="g-lead">Kick chat and events (follows, subs, gifts, hosts, Kicks), viewer count; with your account connected, title, category, messages and timeouts.</p>
+          <ol class="g-steps">
+            <li>In <span class="path">Entegrasyonlar → Kick</span>, enter your channel name (e.g. <code>kick.com/yourchannel</code> or just <code>yourchannel</code>). That's enough for chat and viewer count.</li>
+            <li>To change the title and send messages, create an app in <span class="path">kick.com → Settings → Developer</span>. Copy the redirect address from the TikDeck panel.</li>
+            <li>Paste the Client ID and Client Secret into the panel and connect your account.</li>
+          </ol>
+          <p>The Kick connection is experimental; it may stop working for a while when Kick changes things on their side.</p>
+        </section>
+
+        <section class="g-sec" id="bagis">
+          <h2>Donations (Streamlabs, StreamElements)</h2>
+          <p class="g-lead">Total, latest and highest donation, top donor, a goal bar and donation alerts.</p>
+          <ul>
+            <li><b>Streamlabs:</b> copy <b>Your Socket API Token</b> from <span class="path">Settings → API Settings → API Tokens</span>.</li>
+            <li><b>StreamElements:</b> profile → <b>Channels</b> → <b>Show secrets</b> → copy the <b>JWT Token</b>.</li>
+            <li>Paste both into <span class="path">Entegrasyonlar → Bağışlar</span> (donations). You can use both at once; the totals are combined.</li>
+          </ul>
+        </section>
+
+        <section class="g-sec" id="kopru">
+          <h2>Streamer.bot and Voicemeeter</h2>
+          <h3>Streamer.bot (and Mix It Up)</h3>
+          <p>Turn on the WebSocket server in Streamer.bot (port 8080 by default). In TikDeck, enter the address and port in <span class="path">Entegrasyonlar → Streamer.bot</span>, plus the password if you set one. You can now run Streamer.bot actions from buttons, and reach tools like SAMMI, Nightbot, Wave Link, NVIDIA Broadcast and TikTok LIVE through Streamer.bot. Mix It Up commands (port 8911) are experimental.</p>
+          <h3>Voicemeeter</h3>
+          <ol class="g-steps">
+            <li>In Voicemeeter, open <b>VBAN</b> from the menu and enable an incoming text stream (VBAN-TEXT, e.g. "Command1").</li>
+            <li>In TikDeck, enter the address, port (6980 by default) and stream name in <span class="path">Entegrasyonlar → Voicemeeter</span>.</li>
+          </ol>
+          <p>Buttons for muting strips and buses, gain, A1–B3 routing and restarting the audio engine work. This connection is one-way: TikDeck can't read Voicemeeter's actual state, so toggle buttons remember the last command they sent.</p>
+        </section>
+
+        <section class="g-sec" id="diger">
+          <h2>Spotify, Discord and more</h2>
+          <ul>
+            <li><b>Spotify:</b> play/pause, next and previous track, volume; a music player widget showing the current song and cover.</li>
+            <li><b>Browser media:</b> play/pause, seek, speed, captions and full screen on sites like YouTube, Netflix and Twitch. No extra setup.</li>
+            <li><b>Discord:</b> turning Discord's volume down or muting it through the Windows mixer; with a <b>Discord Webhook</b>, one-tap announcements and stream summaries to a channel.</li>
+            <li><b>Windows system:</b> opening apps and folders, sending shortcuts, moving and resizing windows, screenshots, lock, sleep, shut down.</li>
+            <li><b>Developer tools:</b> Git (status, commit, push, pull, branch), opening projects and files in VS Code / Cursor, starting a local server, Docker and Unity controls.</li>
+            <li><b>Others:</b> Steam and Philips Hue. Their setup steps are on their own cards.</li>
+          </ul>
+        </section>
+
+        <section class="g-sec" id="yapay-zeka">
+          <h2>AI quotas</h2>
+          <p class="g-lead">Watch Claude, Codex, Gemini, Antigravity and Ollama usage, reset times and recent chats live, and send coding prompts with one tap.</p>
+          <figure class="g-fig">
+            <img src="assets/images/app/ai-overview.webp" alt="Quota rings and reset countdown in the AI profile" loading="lazy">
+          </figure>
+          <ul>
+            <li>If these tools are installed on your PC, the data is read automatically; you don't need to log in separately. Unknown values aren't made up; they show as "unknown".</li>
+            <li><b>Claude live quota (optional):</b> if you add your claude.ai session key in <span class="path">Entegrasyonlar → AI Control</span>, you also get the 5-hour, weekly and per-model limits, extra usage credits and remaining resets. The key is stored only on this PC.</li>
+            <li>The <b>Yapay Zeka</b> (AI) profile comes with Overview, Claude, Codex, Antigravity & Gemini and Code Actions folders.</li>
+            <li><b>Code actions:</b> 25 ready-made prompts such as Generate Code, Run Tests, Git Push / Pull, Generate Regex, Format Code and translate to Turkish or English. You fill in the fields in curly braces (e.g. a file name) in the action settings.</li>
+          </ul>
+        </section>
+
+        <!-- ============ GAMES ============ -->
+        <section class="g-sec" id="oyun-verisi">
+          <h2>Where game data comes from</h2>
+          <p class="g-lead">Game widgets read their values from three sources. First turn on the <b>Oyun Telemetrisi</b> (game telemetry) module under <span class="path">Modüller</span>; while it's off it uses no resources.</p>
+          <table class="g-table">
+            <thead><tr><th>Source</th><th>Which games</th><th>What you get</th></tr></thead>
+            <tbody>
+              <tr><td>Valve GSI</td><td>CS2, Dota 2</td><td>Health, armor, ammo, money, kills, deaths, score, active weapon</td></tr>
+              <tr><td>SimHub / UDP</td><td>Racing games</td><td>Speed, RPM, gear, fuel, lap time</td></tr>
+              <tr><td>Screen reading</td><td>Any game (Knight Online, Metin2, GTA V, EA FC, Valorant…)</td><td>Health/mana bars, numbers, whether a skill is ready</td></tr>
+            </tbody>
+          </table>
+        </section>
+
+        <section class="g-sec" id="cs2">
+          <h2>Connecting CS2</h2>
+          <ol class="g-steps">
+            <li>Open <span class="path">Entegrasyonlar → Oyun Telemetrisi</span>.</li>
+            <li>On the <b>CS2 bağlantısı (Valve GSI)</b> card, press <b>CS2 bağlantısını kur</b> (set up CS2 connection). TikDeck finds CS2 in your Steam library and writes the connection file into its cfg folder.</li>
+            <li>If CS2 is open, close and reopen it. When the card says <b>VERİ GELİYOR</b> (data incoming), you're ready.</li>
+          </ol>
+          <figure class="g-fig">
+            <img src="assets/images/app/hud-cs2.webp" alt="Health, armor, ammo and score widgets for CS2" loading="lazy">
+          </figure>
+        </section>
+
+        <section class="g-sec" id="ekran-okuma">
+          <h2>Screen reading: picking game bars</h2>
+          <p class="g-lead">In games that don't provide official data, TikDeck reads the health bar, numbers and skill icons from the screen. You mark the spots to read once.</p>
+          <figure class="g-fig">
+            <img src="assets/images/app/calibrator.webp" alt="The screen reading calibrator with bars marked on a game screenshot" loading="lazy">
+          </figure>
+          <ol class="g-steps">
+            <li>Run the game in <b>borderless windowed</b> mode.</li>
+            <li>In <span class="path">Entegrasyonlar → Ekran Okuma</span> (screen reading), press <b>Yeni oyun ekle</b> (add new game).</li>
+            <li>Pick the game from the <b>Oyun penceresi</b> (game window) list.</li>
+            <li>Pick a <b>template</b>: Knight Online, Generic MMORPG, CS2 (from screen), GTA V, EA SPORTS FC, Generic FPS or Empty. The template brings the values to read with it.</li>
+            <li>Press <b>3 sn sonra</b> (in 3 seconds) and switch to the game within 3 seconds. TikDeck captures the screen, then you can come back to the window.</li>
+            <li>Pick a value from the list on the right (e.g. HP) and draw a box over that bar on the image. Repeat for each value.</li>
+            <li>Save. Reading starts automatically when a saved game is opened.</li>
+          </ol>
+          <h3>Drawing the right box</h3>
+          <ul>
+            <li><b>Pick the bar while it's full</b> and draw the box only over the inside of the bar, leaving the frame out.</li>
+            <li>Choose the direction the bar fills: left to right, right to left, bottom to top (orb) or top to bottom.</li>
+            <li>Save skill icons <b>while they're ready</b> (not greyed out); when the icon darkens it reads as "off".</li>
+            <li>Mouse wheel to zoom, right-click drag to pan. Resize the box with its edge and corner handles; grab it from inside to move it.</li>
+            <li>Arrow keys move the box by 1 pixel; with <kbd>Alt</kbd> they change its size. <kbd>Delete</kbd> clears the selected box.</li>
+            <li>The magnifier shows what's under the cursor pixel by pixel, which helps with thin bars. The <b>Etiketler</b> (labels) switch shows or hides box names.</li>
+          </ul>
+          <div class="g-note">Screen reading only works on Windows. The free plan includes 1 game profile; PRO has unlimited profiles.</div>
+        </section>
+
+        <section class="g-sec" id="oyun-widget">
+          <h2>Game widgets</h2>
+          <ol class="g-steps">
+            <li>Click an empty cell and choose <b>Oyun HUD Barı</b> (game HUD bar), <b>Oyun Değeri</b> (game value), <b>Skill / Pot Butonu</b> (skill / potion button) or <b>FPS HUD</b>.</li>
+            <li>Under <b>Değerlerin kaynağı</b> (value source), pick the GSI fields for CS2, or the values starting with "Ekran:" (screen) for other games.</li>
+            <li>A bar widget can hold up to 4 bars (e.g. HP, MP, XP, stamina). Styles: MMORPG (gold frame), Tactical FPS, Neon, Racing (carbon) or Plain.</li>
+          </ol>
+          <h3>Low health warning</h3>
+          <p>If you set a threshold in the bar settings, the widget flashes red and shows "CAN DÜŞÜK!" (low health) when health drops below it. Optionally the phone vibrates and plays a warning sound.</p>
+          <h3>Skill and potion buttons</h3>
+          <p>You give a skill button a key (e.g. <kbd>F1</kbd>) and a cooldown. When you press it, the key goes to the game and the cooldown counts down. Linked to screen reading, it shows whether the skill is actually ready.</p>
+          <div class="g-warn">TikDeck doesn't play the game for you: it won't set up anything that presses keys on its own based on a value it reads (e.g. auto-potion when health drops). That breaks the rules of most games and can get your account banned.</div>
+        </section>
+
+        <!-- ============ AUTOMATION ============ -->
+        <section class="g-sec" id="yayin-otomasyon">
+          <h2>Stream automations <span class="tag-pro">PRO</span></h2>
+          <p class="g-lead"><span class="path">Otomasyonlar → Yayın Otomasyonları</span> (stream automations). Set a rule once and it runs for the whole stream.</p>
+          <figure class="g-fig">
+            <img src="assets/images/app/automations.webp" alt="The stream automations page" loading="lazy">
+          </figure>
+          <dl class="g-defs">
+            <dt>Event → Action (Olay → Eylem)</dt>
+            <dd>New follower, sub, gift sub, raid, bits/Kicks, Super Chat, donation, stream started/ended. Choose the platform (all, Twitch, YouTube, Kick, donation services), a minimum amount or viewer count and a cooldown, then attach the actions you want or an existing button.</dd>
+            <dt>Stream start / end (Yayın Başla / Bitir)</dt>
+            <dd>Steps to run when you go live, resetting session stats, stopping the OBS recording when the stream ends and a stream summary. There's a grace period so a short internet drop isn't counted as the end. A Discord webhook sends a go-live announcement (<code>{title}</code> and <code>{links}</code> can be used) and an end-of-stream summary.</dd>
+            <dt>Timed messages (Zamanlı Mesajlar)</dt>
+            <dd>Messages to chat at set intervals. On YouTube each message costs 50 API quota units; don't make the interval short.</dd>
+            <dt>Chat commands (Sohbet Komutları)</dt>
+            <dd>Automatic replies to commands like <code>!discord</code>. You can set a cooldown, mods only and platforms. <code>!komutlar</code> (list of commands) comes ready.</dd>
+            <dt>Auto-moderation (Otomatik Moderasyon)</dt>
+            <dd>Filters for links (except allowed domains), caps, repeated messages and banned words. The penalty can be delete, timeout or warn; subscribers can be exempt.</dd>
+            <dt>Health alerts (Sağlık Uyarıları)</dt>
+            <dd>Dropped frames, low bitrate, high ping, packet loss and a silent mic. The alert shows as a notification on your PC and phone and can also switch the OBS scene.</dd>
+            <dt>Goal celebrations (Hedef Kutlamaları)</dt>
+            <dd>A celebration action when you reach a follower, sub, bits, donation or viewer goal.</dd>
+          </dl>
+          <p>The <b>Test et</b> (test) button next to each rule tries it without waiting for a real event.</p>
+        </section>
+
+        <section class="g-sec" id="akilli-profil">
+          <h2>Smart Profiles</h2>
+          <p class="g-lead">The right profile opens by itself for whichever app is in front: design keys when you switch to Photoshop, game keys when you launch a game.</p>
+          <ol class="g-steps">
+            <li>Open <b>Smart Profiles</b> in the top bar and turn on <b>Otomatik Geçiş</b> (auto switch).</li>
+            <li>Choose <b>Yeni Uygulama Eşleştirmesi Ekle</b> (add new app match). Pick the match type: EXE name (e.g. <code>Photoshop.exe</code>), full file path, window title or a multi-rule match.</li>
+            <li>Choose the <b>Hedef Profil</b> (target profile).</li>
+            <li>Optionally turn on "go back to the previous profile when the app closes" and "switch to the default profile when you return to the desktop".</li>
+          </ol>
+        </section>
+
+        <section class="g-sec" id="zincir">
+          <h2>Action chains and scripts</h2>
+          <p>You build buttons that do several things in order in the <a href="#buton">button editor</a>. If you'll use the same sequence in many places, save it on the <b>Betikler</b> (scripts) page with <b>Yeni Betik Oluştur</b> (new script), then attach it to any button with the <b>Kayıtlı betiği / makroyu çalıştır</b> (run saved script / macro) action. When you change the script, every button that uses it is updated.</p>
+          <p>The <b>Mantık</b> (logic) category has Wait, If / Else, Switch, Repeat and While loops; the <b>Klavye</b> (keyboard) and <b>Fare</b> (mouse) categories have macro steps such as typing text, key sequences, clicking and dragging.</p>
+          <div class="g-warn">Keyboard and mouse macros that repeat on their own can break the rules in games. Use macros for work outside games.</div>
+        </section>
+
+        <!-- ============ WHO IT'S FOR ============ -->
+        <section class="g-sec g-persona" id="yayincilar">
+          <h2>For streamers</h2>
+          <p class="g-lead">Start with the ready-made <b>Yayıncı Stüdyo</b> (Streamer Studio) profile: Stream, Twitch, Chat & Mod, YouTube & Kick, Scenes & Media, Audio, Tools, Performance and Donations & Bridges folders come set up.</p>
+          <h3>Setup order</h3>
+          <ol class="g-steps">
+            <li>Connect <a href="#obs">OBS</a>. The time, bitrate and dropped frames in the Stream folder fill in.</li>
+            <li>Connect the platforms you stream on: <a href="#twitch">Twitch</a>, <a href="#youtube">YouTube</a>, <a href="#kick">Kick</a>.</li>
+            <li>Connect your <a href="#bagis">donation</a> service.</li>
+            <li>If your OBS scene names are different, double-click the scene buttons and pick your own scene name.</li>
+            <li>Connect your phone and turn on <a href="#izgara">fit to connected device</a>.</li>
+          </ol>
+          <h3>Most used keys</h3>
+          <ul class="g-chips">
+            <li>Scene switching</li><li>Mic on/off</li><li>Camera on/off</li><li>Clip it (replay buffer)</li><li>Twitch clip and marker</li><li>Title / category preset</li><li>30 s ad</li><li>Shoutout and raid</li><li>Clear chat</li><li>Time out last sender</li><li>Slow mode</li><li>Poll and giveaway</li><li>Intro / BRB video</li><li>Sound effects</li><li>Emergency stop</li>
+          </ul>
+          <h3>Setups you might not think of</h3>
+          <div class="g-recipes">
+            <article class="recipe">
+              <h4>One-tap coffee break</h4>
+              <p>On one button, in order: switch the OBS scene to "BRB", mute the mic, play Spotify, post "back in 5 minutes" to chat. Put the reverse on a long press: back to the game scene, mic on, music off.</p>
+            </article>
+            <article class="recipe">
+              <h4>Automatic "technical difficulties" scene if your connection drops</h4>
+              <p>In <span class="path">Stream automations → Health alerts</span>, set a dropped frame and bitrate threshold and enter your "Technical Difficulties" scene in the switch scene field. Viewers see a notice instead of a frozen picture, and you get the alert on your phone.</p>
+            </article>
+            <article class="recipe">
+              <h4>A heads-up if your mic stays off</h4>
+              <p>Set the "silent mic" time in health alerts to 60 seconds. If the mic picks up no sound for a whole minute (left muted, or the cable came out), a notification pops up on your phone.</p>
+            </article>
+            <article class="recipe">
+              <h4>Different reactions by donation amount</h4>
+              <p>Set up three donation rules under Event → Action: at least 20 for a short sound, at least 100 for an on-screen animation, at least 500 for a celebration scene and a confetti video. A 500 donation runs all three rules, so the reactions stack as the amount grows.</p>
+            </article>
+            <article class="recipe">
+              <h4>Automatic welcome for raids</h4>
+              <p>Add a minimum of 10 viewers to the "Raid / host" event. Actions: a shoutout, a "Welcome" sound effect and a welcome message on screen for a few seconds.</p>
+            </article>
+            <article class="recipe">
+              <h4>Everything on its own when you go live</h4>
+              <p>Add the "Starting Soon" scene and a Spotify play action to the stream start steps and turn on the Discord announcement. When the stream ends, recording stops and the summary goes to Discord.</p>
+            </article>
+            <article class="recipe">
+              <h4>One screen for multistreaming</h4>
+              <p>If you're live on Twitch, YouTube and Kick at once, make the <b>multi-chat & events</b> widget 2×2. Messages from all three platforms flow into one box with coloured tags; put the title change buttons next to it.</p>
+            </article>
+            <article class="recipe">
+              <h4>Automatic studio with Smart Profiles</h4>
+              <p>In Smart Profiles, match <code>obs64.exe</code> to the Streamer Studio profile. The moment you open OBS, your phone turns into your stream desk.</p>
+            </article>
+          </div>
+        </section>
+
+        <section class="g-sec g-persona" id="oyuncular">
+          <h2>For gamers</h2>
+          <p class="g-lead">With the ready-made <b>Oyun HUD</b> (Game HUD) profile, your phone becomes a second game screen: health, ammo, money, score and skill keys.</p>
+          <h3>Setup order</h3>
+          <ol class="g-steps">
+            <li>Turn on Game Telemetry under <span class="path">Modüller</span>.</li>
+            <li>If you play CS2, set up the <a href="#cs2">CS2 connection</a>; for other games, mark the bars with <a href="#ekran-okuma">screen reading</a>. For racing games, open SimHub.</li>
+            <li>Add <a href="#oyun-widget">game widgets</a> and choose their sources.</li>
+          </ol>
+          <h3>Most used</h3>
+          <ul class="g-chips">
+            <li>Health / mana bar</li><li>FPS HUD</li><li>Score and money</li><li>Skill and potion keys</li><li>Save last 30 seconds</li><li>Discord volume</li><li>Mute notifications in game</li><li>Game volume slider</li><li>Screenshot</li>
+          </ul>
+          <h3>Setups you might not think of</h3>
+          <div class="g-recipes">
+            <article class="recipe">
+              <h4>A phone that buzzes when your health drops</h4>
+              <p>Set the HUD bar's "low health" threshold to 25% and turn on vibration. Your eyes stay on the screen while the phone buzzes on the desk; you won't miss the danger.</p>
+            </article>
+            <article class="recipe">
+              <h4>Switch to game mode when you launch a game</h4>
+              <p>In Smart Profiles, match the game's EXE to the Game HUD profile. Put the "Oyun Sırasında Bildirimleri Aç / Kapat" (notifications during games on/off) action on a button and mute Windows notifications with one tap when you start playing.</p>
+            </article>
+            <article class="recipe">
+              <h4>Never miss a great moment</h4>
+              <p>Keep the replay buffer on in OBS. Put "Son 30 Saniyeyi Kaydet" (save the last 30 seconds) on a double press; tap it after a kill streak and the clip is ready.</p>
+            </article>
+            <article class="recipe">
+              <h4>Shift light for racing</h4>
+              <p>With SimHub running, make the <b>RPM LED / tachometer</b> widget 2×1. Catch the shift point from the light strip on your phone; put fuel and lap time next to it.</p>
+            </article>
+            <article class="recipe">
+              <h4>Potion tracking in MMORPGs</h4>
+              <p>Use screen reading to mark the HP and MP bars and whether your potion icons are ready. The skill / potion buttons show when they're ready; pressing them stays up to you.</p>
+            </article>
+            <article class="recipe">
+              <h4>Balance game and Discord audio</h4>
+              <p>Put two app sliders in the Audio folder: one for the game, one for Discord. You don't need to alt-tab to turn your friends down in the middle of a fight.</p>
+            </article>
+          </div>
+        </section>
+
+        <section class="g-sec g-persona" id="yazilimcilar">
+          <h2>For developers</h2>
+          <p class="g-lead">Start with the <b>Yapay Zeka</b> (AI) profile and the <b>Developer</b> pack under Modules.</p>
+          <ul class="g-chips">
+            <li>Quota rings</li><li>Reset countdown</li><li>Last chat</li><li>Generate code</li><li>Run tests</li><li>Git commit, push, pull</li><li>Start/stop local server</li><li>Docker containers</li><li>Go to line in editor</li>
+          </ul>
+          <h3>Setups you might not think of</h3>
+          <div class="g-recipes">
+            <article class="recipe">
+              <h4>Take a break before the quota runs out</h4>
+              <p>Put the reset countdown widget in a large cell. When the 5-hour window is nearly used up, take a break and come back to a full quota after the reset.</p>
+            </article>
+            <article class="recipe">
+              <h4>Three prompts on one key</h4>
+              <p>Put Generate Code on a short press, Format Code on a long press and Run Tests on a double press. One cell, three jobs.</p>
+            </article>
+            <article class="recipe">
+              <h4>Open the project with one tap</h4>
+              <p>Chain: open project in editor, start local server, Git status. Start the day with one tap; in the evening, stop the local server and Git commit.</p>
+            </article>
+          </div>
+        </section>
+
+        <section class="g-sec g-persona" id="dj">
+          <h2>DJs and music</h2>
+          <p class="g-lead">The <b>Sound Mixer (DJ)</b> profile opens a two-deck mixer. Your music is read from the Music folder in Windows.</p>
+          <figure class="g-fig">
+            <img src="assets/images/app/dj-vinyl.webp" alt="Two-deck DJ mixer" loading="lazy">
+          </figure>
+          <ul>
+            <li>Scratch by spinning the platter; pick a position from the waveform.</li>
+            <li>EQ (high, mid, low), filter, bass boost and echo.</li>
+            <li>Beat-matched loops (8 – 1/4), IN / OUT, 6 hot cues.</li>
+            <li>Pitch, BPM detection and SYNC; transitions with the crossfader.</li>
+            <li>Sampler pads and REC: your mix is saved to the Music folder.</li>
+          </ul>
+          <div class="g-note"><b>Idea:</b> If you play music on stream, put a Spotify slider in the Audio folder and press a "music to 20%" button when you start talking. Manual ducking.</div>
+        </section>
+
+        <section class="g-sec g-persona" id="ofis">
+          <h2>Design, editing and office</h2>
+          <p class="g-lead">Under <span class="path">Modüller</span>, the Graphic Designer, Video Editor, Teacher, Accountant, Office Worker and Social Media Manager packs come with ready-made keys.</p>
+          <div class="g-recipes">
+            <article class="recipe">
+              <h4>Keys that change with the program</h4>
+              <p>Use Smart Profiles to link separate profiles to Photoshop, Premiere and Excel. Whatever program you're in, its shortcuts are on your phone.</p>
+            </article>
+            <article class="recipe">
+              <h4>Snap windows into place</h4>
+              <p>Use the "move window to other monitor" and "move window to X / Y position" actions to set up your workspace with one key: chat on the right monitor, editor on the left.</p>
+            </article>
+            <article class="recipe">
+              <h4>Focus time</h4>
+              <p>Use the streamer tool widget in Pomodoro mode and put "mute notifications" and "lock screen" keys next to it.</p>
+            </article>
+            <article class="recipe">
+              <h4>Before sharing your screen</h4>
+              <p>Put a <b>Yayıncı modunu aç / kapat</b> (streamer mode on/off) button on your screen. The mode also mutes notifications; when you share your screen in a meeting, your email, IP address and incoming notifications stay hidden.</p>
+            </article>
+          </div>
+        </section>
+
+        <!-- ============ MORE ============ -->
+        <section class="g-sec" id="yayinci-modu">
+          <h2>Streamer mode and privacy</h2>
+          <p>While <b>Yayıncı Modu</b> (streamer mode) in the top bar is on, IP addresses, bridge links, tokens and email addresses are hidden on screen and Windows notifications are muted. Turn it on when you share your screen on stream. A purple strip reminds you the mode is on.</p>
+          <p>All keys and passwords are stored only on your own PC.</p>
+        </section>
+
+        <section class="g-sec" id="ses">
+          <h2>Audio mixer</h2>
+          <p><b>Ses Mikseri</b> (audio mixer) in the top bar: set the volume of each open app, choose the output and microphone device, listen to your mic (monitoring) and turn on noise suppression. On the phone it opens from the audio button on the remote screen.</p>
+        </section>
+
+        <section class="g-sec" id="yedek">
+          <h2>Backup and moving</h2>
+          <ul>
+            <li><kbd>Ctrl</kbd>+<kbd>K</kbd> → <b>Profilleri dışa aktar (JSON)</b> (export profiles). Keep the file or send it to a friend.</li>
+            <li>On another PC, restore it with <b>Profilleri içe aktar</b> (import profiles). The import can also be undone with <kbd>Ctrl</kbd>+<kbd>Z</kbd>.</li>
+            <li>Connection keys aren't included in the backup; you set the connections up again on the new PC.</li>
+          </ul>
+        </section>
+
+        <section class="g-sec" id="pro-plan">
+          <h2>Free and PRO</h2>
+          <p>The free plan has 6 keys per folder and 1 main profile, basic media and audio actions, keyboard shortcuts, opening folders, Wi-Fi connection and screen reading for 1 game. PRO unlocks unlimited keys and profiles, OBS, Twitch, YouTube, Kick and every action category, stream automations, the DJ mixer, the AI studio, unlimited screen reading and scripts. Details and prices are on the <a href="./?lang=en#pro">home page</a>. PRO is bought inside the app.</p>
+        </section>
+
+        <section class="g-sec" id="sorun">
+          <h2>Troubleshooting</h2>
+          <div class="g-faq">
+            <details>
+              <summary>My phone won't connect to my PC</summary>
+              <ul>
+                <li>Are both on the same Wi-Fi network? Guest networks keep devices apart.</li>
+                <li>Did you give TikDeck private network permission in Windows Firewall?</li>
+                <li>If your PC is wired or the network is "Public", use the <a href="#telefon">HTTPS bridge</a>.</li>
+                <li>If your PC has several network adapters (VPN, virtual machines), pick the right IP in the connection window.</li>
+              </ul>
+            </details>
+            <details>
+              <summary>OBS won't connect</summary>
+              <p>Check that the WebSocket server is enabled in OBS, the port is 4455 and you copied the password correctly. Update OBS if it's older than version 28.</p>
+            </details>
+            <details>
+              <summary>Sub count or polls don't work on Twitch</summary>
+              <p>On Twitch these features only exist for Affiliate and Partner channels. If you see "some permissions are missing", disconnect and connect again.</p>
+            </details>
+            <details>
+              <summary>The YouTube connection drops every few days</summary>
+              <p>Because your app on Google is in "Testing" mode, the session has to be renewed every 7 days. Reconnect your channel; you don't need verification for your own use.</p>
+            </details>
+            <details>
+              <summary>No data from CS2</summary>
+              <p>Check that the Game Telemetry module is on, set up the CS2 connection file and close and reopen CS2. If the card says "CS2 BULUNAMADI" (CS2 not found), your Steam library may be on a different drive.</p>
+            </details>
+            <details>
+              <summary>Screen reading shows the wrong value</summary>
+              <p>Run the game in borderless windowed mode, re-mark the bar while it's full and draw the box inside the bar without the frame. If you changed the game's UI scale or resolution, redraw the boxes.</p>
+            </details>
+            <details>
+              <summary>Keys are arranged differently on my phone than on my PC</summary>
+              <p>Turn on <a href="#izgara">fit to connected device</a>. The layout is built from your phone's real screen and looks the same on both.</p>
+            </details>
+            <details>
+              <summary>I want to see what happens when I press a button</summary>
+              <p><span class="path">Geliştirici araçları</span> (developer tools) shows the history and errors of every action from buttons, automations and the phone.</p>
+            </details>
+          </div>
+          <p class="g-more">Didn't find your answer? Check the <a href="./?lang=en#sss">FAQ</a> or message us on <a href="https://www.instagram.com/whitecloudworks/" rel="noopener">Instagram</a>.</p>
+        </section>
+
+      </div>
+    </div>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap foot-row">
+      <span>© <span id="year">2026</span> TikDeck</span>
+      <span class="foot-links">
+        <a href="./?lang=en">Home</a>
+        <a href="https://github.com/eraser25" rel="noopener">GitHub</a>
+        <a href="https://www.instagram.com/whitecloudworks/" rel="noopener">Instagram</a>
+      </span>
+    </div>
+  </footer>
+
+  <script src="assets/js/guide.js?v=20261202-2" defer></script>
+</body>
+</html>

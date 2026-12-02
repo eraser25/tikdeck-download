@@ -3,10 +3,23 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>
+    // Site İngilizceye ayarlıysa İngilizce kılavuza geç (aynı başlık korunur)
+    (function () {
+      try {
+        var q = new URLSearchParams(location.search).get('lang');
+        var s = localStorage.getItem('tikdeck_site_lang');
+        var nav = (navigator.language || 'tr').toLowerCase().indexOf('tr') === 0;
+        if (q === 'en' || (q !== 'tr' && (s === 'en' || (!s && !nav)))) location.replace('guide.html' + location.hash);
+      } catch (e) {}
+    })();
+  </script>
   <title>TikDeck kullanım kılavuzu: kurulum, bağlantılar, butonlar ve widget'lar</title>
   <meta name="description" content="TikDeck kullanım kılavuzu: kurulum, telefonu bağlama, buton ve widget ekleme, OBS, Twitch, YouTube, Kick bağlantıları, oyun barları, otomasyonlar ve yayıncılar, oyuncular, yazılımcılar için hazır kurgular.">
   <meta name="theme-color" content="#EDF0F5">
   <link rel="canonical" href="https://tikdeck.download/kilavuz">
+  <link rel="alternate" hreflang="tr" href="https://tikdeck.download/kilavuz">
+  <link rel="alternate" hreflang="en" href="https://tikdeck.download/guide">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="TikDeck">
   <meta property="og:title" content="TikDeck kullanım kılavuzu">
@@ -17,8 +30,8 @@
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
   <link rel="apple-touch-icon" href="/assets/images/brand/apple-touch-icon.png">
   <link rel="preload" href="assets/fonts/bricolage-grotesque-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/css/style.css?v=20261202-3">
-  <link rel="stylesheet" href="assets/css/guide.css?v=20261202-1">
+  <link rel="stylesheet" href="assets/css/style.css?v=20261202-4">
+  <link rel="stylesheet" href="assets/css/guide.css?v=20261202-2">
 </head>
 <body class="guide-page">
   <a class="skip" href="#kilavuz">İçeriğe geç</a>
@@ -37,6 +50,7 @@
         <a href="./#sss">SSS</a>
       </nav>
       <div class="top-actions">
+        <a class="lang" href="guide.html" data-switch-lang="en" aria-label="English guide">EN</a>
         <a class="btn btn-small" href="./#indir">İndir</a>
         <button type="button" class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="nav" aria-label="Menüyü aç">
           <span></span><span></span>
@@ -792,6 +806,6 @@
     </div>
   </footer>
 
-  <script src="assets/js/guide.js?v=20261202-1" defer></script>
+  <script src="assets/js/guide.js?v=20261202-2" defer></script>
 </body>
 </html>

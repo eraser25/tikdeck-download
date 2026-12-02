@@ -18,7 +18,7 @@ window.TIKDECK_I18N = {
   dictionaries: {
     en: {
       'nav.stream': 'Streamers',
-      'nav.guide': 'User guide (Turkish)',
+      'nav.guide': 'User guide',
       'hero.stream': 'See streamer features',
       'stream.title': 'For streamers: your whole stream on your phone.',
       'stream.lead': 'Scenes, Twitch, YouTube and Kick chat, moderation, donations, intro videos and automations. Run it all from the keys on your phone without reaching for the keyboard mid-stream.',

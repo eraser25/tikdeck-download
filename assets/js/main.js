@@ -49,6 +49,7 @@
     }
     var btn = $('#lang-toggle');
     if (btn) btn.textContent = state.lang === 'tr' ? 'EN' : 'TR';
+    $$('a[data-guide]').forEach(function (a) { a.href = state.lang === 'en' ? 'guide.html' : 'kilavuz.html'; });
     renderPads();
     renderStream();
     showMode(state.mode, true);

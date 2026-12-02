@@ -5,6 +5,16 @@
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var EN = document.documentElement.lang === 'en';
+
+  /* ---------- Dil değiştirme: tercihi kaydet, aynı başlıkla diğer kılavuza geç ---------- */
+  $$('[data-switch-lang]').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      e.preventDefault();
+      try { localStorage.setItem('tikdeck_site_lang', a.getAttribute('data-switch-lang')); } catch (err) { /* yok say */ }
+      location.href = a.getAttribute('href') + location.hash;
+    });
+  });
 
   // Türkçe karakterleri sadeleştir: "çalma" ile "calma" aynı sonucu versin
   function norm(s) {
@@ -131,7 +141,9 @@
       return;
     }
     if (!res.length) {
-      box.innerHTML = '<p class="g-empty">"' + esc(q) + '" için sonuç yok. Daha kısa bir kelime dene ya da soldaki başlıklara göz at.</p>';
+      box.innerHTML = EN
+        ? '<p class="g-empty">No results for "' + esc(q) + '". Try a shorter word or browse the contents on the left.</p>'
+        : '<p class="g-empty">"' + esc(q) + '" için sonuç yok. Daha kısa bir kelime dene ya da soldaki başlıklara göz at.</p>';
     } else {
       box.innerHTML = res.map(function (r, i) {
         return '<a class="g-result" role="option" id="g-opt-' + i + '" href="#' + r.it.id + '" data-terms="' + esc(r.terms.join(' ')) + '">' +
