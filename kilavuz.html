@@ -1,0 +1,797 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TikDeck kullanım kılavuzu: kurulum, bağlantılar, butonlar ve widget'lar</title>
+  <meta name="description" content="TikDeck kullanım kılavuzu: kurulum, telefonu bağlama, buton ve widget ekleme, OBS, Twitch, YouTube, Kick bağlantıları, oyun barları, otomasyonlar ve yayıncılar, oyuncular, yazılımcılar için hazır kurgular.">
+  <meta name="theme-color" content="#EDF0F5">
+  <link rel="canonical" href="https://tikdeck.download/kilavuz">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="TikDeck">
+  <meta property="og:title" content="TikDeck kullanım kılavuzu">
+  <meta property="og:description" content="Kurulumdan otomasyonlara kadar TikDeck'in her bölümü, adım adım.">
+  <meta property="og:url" content="https://tikdeck.download/kilavuz">
+  <meta property="og:image" content="https://tikdeck.download/assets/images/og/og-image.png">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+  <link rel="apple-touch-icon" href="/assets/images/brand/apple-touch-icon.png">
+  <link rel="preload" href="assets/fonts/bricolage-grotesque-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/style.css?v=20261202-3">
+  <link rel="stylesheet" href="assets/css/guide.css?v=20261202-1">
+</head>
+<body class="guide-page">
+  <a class="skip" href="#kilavuz">İçeriğe geç</a>
+
+  <header class="top">
+    <div class="wrap top-row">
+      <a class="brand" href="./" aria-label="TikDeck ana sayfa">
+        <img src="assets/images/brand/tikdeck-icon-128.webp" width="30" height="30" alt="">
+        <span>TikDeck</span>
+      </a>
+      <nav class="nav" id="nav" aria-label="Ana menü">
+        <a href="./#yayinci">Yayıncılar</a>
+        <a href="./#modlar">Ne yapar</a>
+        <a href="./#pro">Ücretsiz ve PRO</a>
+        <a href="kilavuz.html" class="is-active" aria-current="page">Kılavuz</a>
+        <a href="./#sss">SSS</a>
+      </nav>
+      <div class="top-actions">
+        <a class="btn btn-small" href="./#indir">İndir</a>
+        <button type="button" class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="nav" aria-label="Menüyü aç">
+          <span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="kilavuz">
+    <div class="g-hero">
+      <div class="wrap">
+        <h1>Kullanım kılavuzu</h1>
+        <p class="g-hero-lead">Kurulumdan otomasyonlara kadar TikDeck'in her bölümü. Aradığını yaz ya da soldaki başlıklardan git.</p>
+        <div class="g-search" role="search">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <label class="sr-only" for="g-q">Kılavuzda ara</label>
+          <input id="g-q" type="search" placeholder="Örn. OBS şifresi, can barı, QR, bağış, sütun…" autocomplete="off" spellcheck="false" aria-controls="g-results" aria-expanded="false">
+          <kbd class="g-key" aria-hidden="true">/</kbd>
+          <div class="g-results" id="g-results" role="listbox" hidden></div>
+        </div>
+        <ul class="g-start" aria-label="Hızlı başlangıç">
+          <li><a href="#kurulum">Kurulum</a></li>
+          <li><a href="#telefon">Telefonu bağla</a></li>
+          <li><a href="#buton">İlk butonun</a></li>
+          <li><a href="#obs">OBS bağlantısı</a></li>
+          <li><a href="#ekran-okuma">Oyun barları</a></li>
+          <li><a href="#yayincilar">Yayıncılar için</a></li>
+          <li><a href="#oyuncular">Oyuncular için</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="wrap g-layout">
+      <nav class="g-toc" id="g-toc" aria-label="Kılavuz başlıkları">
+        <details class="g-toc-box" open>
+          <summary>Başlıklar</summary>
+          <div class="g-toc-groups">
+            <p class="g-toc-group">Başlarken</p>
+            <a href="#kurulum">Kurulum</a>
+            <a href="#telefon">Telefonu bağlama</a>
+            <a href="#arayuz">Ekranı tanıyalım</a>
+            <a href="#profil">Profiller ve klasörler</a>
+            <a href="#buton">Buton ekleme</a>
+            <a href="#widget">Widget ekleme</a>
+            <a href="#izgara">Izgara ve telefon düzeni</a>
+            <p class="g-toc-group">Bağlantılar</p>
+            <a href="#entegrasyon">Entegrasyonlar sayfası</a>
+            <a href="#obs">OBS Studio</a>
+            <a href="#twitch">Twitch</a>
+            <a href="#youtube">YouTube</a>
+            <a href="#kick">Kick</a>
+            <a href="#bagis">Bağışlar</a>
+            <a href="#kopru">Streamer.bot ve Voicemeeter</a>
+            <a href="#diger">Spotify, Discord ve diğerleri</a>
+            <a href="#yapay-zeka">Yapay zeka kotaları</a>
+            <p class="g-toc-group">Oyunlar</p>
+            <a href="#oyun-verisi">Oyun verisi nereden gelir</a>
+            <a href="#cs2">CS2 bağlantısı</a>
+            <a href="#ekran-okuma">Ekran okuma: barları seçmek</a>
+            <a href="#oyun-widget">Oyun widget'ları</a>
+            <p class="g-toc-group">Otomasyon</p>
+            <a href="#yayin-otomasyon">Yayın otomasyonları</a>
+            <a href="#akilli-profil">Smart Profiles</a>
+            <a href="#zincir">Eylem zincirleri ve betikler</a>
+            <p class="g-toc-group">Kim için</p>
+            <a href="#yayincilar">Yayıncılar için</a>
+            <a href="#oyuncular">Oyuncular için</a>
+            <a href="#yazilimcilar">Yazılımcılar için</a>
+            <a href="#dj">DJ ve müzik</a>
+            <a href="#ofis">Tasarım, kurgu ve ofis</a>
+            <p class="g-toc-group">Diğer</p>
+            <a href="#yayinci-modu">Yayıncı modu ve gizlilik</a>
+            <a href="#ses">Ses mikseri</a>
+            <a href="#yedek">Yedekleme ve taşıma</a>
+            <a href="#pro-plan">Ücretsiz ve PRO</a>
+            <a href="#sorun">Sorun giderme</a>
+          </div>
+        </details>
+      </nav>
+
+      <div class="g-content">
+
+        <!-- ============ BAŞLARKEN ============ -->
+        <section class="g-sec" id="kurulum">
+          <h2>Kurulum</h2>
+          <p class="g-lead">TikDeck iki parçadan oluşur: bilgisayarda çalışan masaüstü uygulaması ve telefonda açtığın kumanda ekranı. Önce bilgisayara kurarsın, sonra telefonu bağlarsın.</p>
+
+          <h3>Gerekenler</h3>
+          <ul>
+            <li>Windows 10 ya da Windows 11, 64 bit.</li>
+            <li>Telefonda Android uygulaması ya da herhangi bir güncel tarayıcı (Chrome, Safari, Samsung Internet). iPhone tarayıcıdan çalışır.</li>
+            <li>Telefon ve bilgisayarın aynı Wi-Fi ağında olması en kolay yoldur. Olmuyorsa HTTPS köprüsü ya da USB kablo da var (<a href="#telefon">Telefonu bağlama</a>).</li>
+          </ul>
+
+          <h3>Windows'a kurmak</h3>
+          <ol class="g-steps">
+            <li><a href="./#indir">İndirme bölümünden</a> <b>TikDeck Setup</b> dosyasını indir.</li>
+            <li>Dosyayı çalıştır. Windows "Bilgisayarınız korundu" uyarısı gösterirse <b>Ek bilgi → Yine de çalıştır</b> de. Bu uyarı imzası yeni olan uygulamalarda çıkar.</li>
+            <li>Kurulum klasörünü seç ya da varsayılanı bırak. Masaüstü ve Başlat menüsü kısayolu kendiliğinden oluşur.</li>
+            <li>TikDeck'i aç. İlk açılışta Windows Güvenlik Duvarı izin isterse <b>Özel ağlar</b> kutusunu işaretleyip izin ver. Telefonun bilgisayara ulaşabilmesi için bu gerekli.</li>
+          </ol>
+          <div class="g-note"><b>İpucu:</b> TikDeck açıkken bilgisayarda küçük bir sunucu çalışır (3001 numaralı port). Telefon bu sunucuya bağlanır. Uygulamayı kapatırsan telefondaki tuşlar da durur.</div>
+
+          <h3>Güncellemek</h3>
+          <p>Yeni sürümü indirip üzerine kur. Profillerin, butonların ve bağlantı ayarların yerinde kalır. Emin olmak istersen önce <a href="#yedek">profillerini dışa aktar</a>.</p>
+        </section>
+
+        <section class="g-sec" id="telefon">
+          <h2>Telefonu bağlama</h2>
+          <p class="g-lead">Bilgisayarda sağ üstteki <b>Wi-Fi simgesine</b> tıkla. <b>Mobil Cihaz Bağlantı Merkezi</b> açılır. Üç yol var; çoğu kişi için ilki yeterli.</p>
+
+          <h3>1. QR ve Wi-Fi (önerilen)</h3>
+          <ol class="g-steps">
+            <li>Telefonu bilgisayarla aynı Wi-Fi ağına bağla.</li>
+            <li><b>QR & Wi-Fi</b> sekmesindeki QR kodu telefon kamerasıyla okut. Android uygulamasında QR okutma düğmesi de var.</li>
+            <li>Açılan sayfa kumanda ekranıdır. Bağlandığında bilgisayardaki listede <b>Bağlı Mobil Cihazlar</b> altında telefonun görünür.</li>
+          </ol>
+          <p>QR okutamıyorsan, pencerede yazan yerel adresi (ör. <code>http://192.168.1.34:3001/?mode=mobile</code>) telefon tarayıcısına elle yaz. Bilgisayarında birden çok ağ bağdaştırıcısı varsa doğru IP'yi pencereden seçebilirsin.</p>
+
+          <h3>2. HTTPS köprüsü (ağ engeli varsa)</h3>
+          <p>Bilgisayar modeme kabloyla bağlıysa ya da Windows ağın "Herkese açık" olarak işaretliyse, modem Wi-Fi ile kablolu cihazlar arasındaki trafiği engelleyebilir. Bu durumda <b>Evrensel HTTPS Köprüsü</b>'nü aç. TikDeck güvenli bir bağlantı adresi oluşturur ve QR kodu bu adrese göre değişir. Bu adres mobil veriyle (4.5G/5G) de çalışır, yani evden uzaktayken bile bilgisayarını yönetebilirsin.</p>
+          <div class="g-warn"><b>Dikkat:</b> Köprü adresini bilen herkes kumandana ulaşabilir. Adresi paylaşma; yayında ekranda görünüyorsa <a href="#yayinci-modu">Yayıncı modu</a> onu gizler. Uygulama yeniden başladığında adres değişebilir.</div>
+
+          <h3>3. USB kablo (en düşük gecikme)</h3>
+          <ol class="g-steps">
+            <li>Telefonda geliştirici seçeneklerini aç: <span class="path">Ayarlar → Telefon Hakkında → Yazılım Bilgileri → Yapım Numarası</span>'na 7 kez dokun.</li>
+            <li><span class="path">Ayarlar → Geliştirici Seçenekleri → USB Hata Ayıklama</span>'yı aç.</li>
+            <li>Telefonu USB ile bilgisayara tak, telefonda çıkan <b>USB hata ayıklamaya izin ver</b> sorusuna <b>İzin ver</b> de.</li>
+            <li>Bağlantı penceresinde <b>USB Kablo</b> sekmesinde <b>Telefonda Otomatik Aç (USB)</b> düğmesine bas. Kumanda telefonda kendiliğinden açılır.</li>
+          </ol>
+
+          <h3>Telefonda kumanda ekranı</h3>
+          <ul>
+            <li>Sağ alttaki menü düğmesi <b>Profil</b>, <b>Klasör</b> ve <b>Görünüm</b> ayarlarını açar. Klasörler arasında buradan geçersin.</li>
+            <li>Bir klasör ekrana sığmazsa sayfalara bölünür. Sola-sağa kaydırarak sayfa değiştir, alttaki noktalar hangi sayfada olduğunu gösterir.</li>
+            <li><b>Görünüm</b>'den sütun sayısını, kaydırma yönünü, "İlk dokunuşta tam ekran" seçeneğini ve ekranın açık kalmasını ayarlayabilirsin.</li>
+            <li>Açılır menüyü aşağı kaydırarak kapatabilirsin.</li>
+          </ul>
+          <div class="g-note"><b>İpucu:</b> Tarayıcıdan kullanıyorsan sayfayı ana ekrana ekle (Chrome: menü → Ana ekrana ekle, Safari: Paylaş → Ana Ekrana Ekle). Uygulama gibi tam ekran açılır.</div>
+        </section>
+
+        <section class="g-sec" id="arayuz">
+          <h2>Ekranı tanıyalım</h2>
+          <figure class="g-fig">
+            <img src="assets/images/app/folder-yayin.webp" width="1400" height="760" alt="TikDeck masaüstü uygulamasında Yayın klasörü" loading="lazy">
+            <figcaption>Ortada aktif klasörün tuşları, sağda klasör listesi.</figcaption>
+          </figure>
+          <h3>Üst çubuk</h3>
+          <ul>
+            <li><b>Profil seçici</b> (sol üst): Yayıncı Stüdyo, Oyun HUD, Yapay Zeka gibi profiller arasında geçiş, yeni profil, yeniden adlandırma ve sıfırlama.</li>
+            <li><b>Ara</b> (<kbd>Ctrl</kbd> + <kbd>K</kbd>): komut paleti. Sayfalara git, buton ekle, tema değiştir, profilleri içe veya dışa aktar.</li>
+            <li><b>Smart Profiles</b>: açık uygulamaya göre profili kendiliğinden değiştirir (<a href="#akilli-profil">ayrıntı</a>).</li>
+            <li><b>Ses Mikseri</b>: uygulama bazında ses, mikrofon dinleme ve gürültü engelleme.</li>
+            <li><b>Modüller</b>: meslek paketleri (Geliştirici, Oyuncu, Eğitmen, Video Editörü, Tasarımcı, Muhasebe, Ofis, Sosyal Medya, DJ) ve isteğe bağlı servisler.</li>
+            <li><b>Yayıncı Modu</b>: kişisel bilgileri ekranda gizler (<a href="#yayinci-modu">ayrıntı</a>).</li>
+            <li><b>Bağlı cihaz ekranına göre</b> anahtarı, tema düğmesi ve sağdaki Wi-Fi simgesi (telefon bağlama).</li>
+          </ul>
+          <h3>Sol menü</h3>
+          <p><b>Deck</b> (tuşlar), <b>Betikler</b>, <b>Otomasyonlar</b>, <b>Değişkenler</b>, <b>Entegrasyonlar</b>, <b>Kitaplık</b> (ikon paketleri, yazı tipleri), <b>Mağaza</b>; altta <b>Bildirimler</b>, <b>Geliştirici araçları</b> (her tuşa basmanın kaydı, bağlantı testleri) ve <b>Ayarlar</b>.</p>
+          <h3>Tuşlarla çalışmak</h3>
+          <table class="g-table">
+            <thead><tr><th>Ne yapmak istiyorsun</th><th>Nasıl</th></tr></thead>
+            <tbody>
+              <tr><td>Boş kareye buton ya da widget eklemek</td><td>Boş kareye tıkla</td></tr>
+              <tr><td>Butonu düzenlemek</td><td>Çift tıkla ya da sağ tık → Düzenle</td></tr>
+              <tr><td>Taşımak</td><td>Sürükle bırak</td></tr>
+              <tr><td>Kopyala, yapıştır, çoğalt</td><td><kbd>Ctrl</kbd>+<kbd>C</kbd>, <kbd>Ctrl</kbd>+<kbd>V</kbd>, <kbd>Ctrl</kbd>+<kbd>D</kbd></td></tr>
+              <tr><td>Silmek</td><td><kbd>Delete</kbd> ya da sağ tık → Sil</td></tr>
+              <tr><td>Geri almak, yinelemek</td><td><kbd>Ctrl</kbd>+<kbd>Z</kbd>, <kbd>Ctrl</kbd>+<kbd>Y</kbd></td></tr>
+              <tr><td>Boyut değiştirmek (1×1, 1×2, 2×1, 2×2)</td><td>Sağ tık → boyut</td></tr>
+              <tr><td>Yanlışlıkla taşımayı önlemek</td><td>Sağ üstteki <b>Kilitle</b></td></tr>
+            </tbody>
+          </table>
+        </section>
+
+        <section class="g-sec" id="profil">
+          <h2>Profiller ve klasörler</h2>
+          <p class="g-lead">Profil, bir iş için hazırlanmış tuş takımıdır (ör. Yayıncı Stüdyo). Her profilin içinde klasörler, her klasörün içinde tuşlar olur.</p>
+          <h3>Profil işlemleri</h3>
+          <ul>
+            <li><b>Yeni profil</b>: profil seçiciden. Hazır profiller de buradadır: Yayıncı Stüdyo, Oyun HUD, Yapay Zeka, Sound Mixer (DJ) ve meslek paketleri.</li>
+            <li><b>Yeniden adlandırma, sıfırlama, silme</b>: profil seçicide profilin üzerine gelince çıkan düğmelerle. Sıfırla, hazır profili ilk hâline döndürür; boş profillerde tuşları temizler. Her işlem <kbd>Ctrl</kbd>+<kbd>Z</kbd> ile geri alınabilir.</li>
+          </ul>
+          <h3>Klasörler</h3>
+          <ul>
+            <li>Sağdaki listenin altındaki <b>Yeni klasör</b> ile ekle. Klasör adına tıklayarak geç.</li>
+            <li>Telefonda klasörler arasında sağ alttaki menüden (<b>Klasör</b>) geçersin.</li>
+            <li>Her klasörün kendi ızgara boyutu vardır. Az tuşlu bir "Hızlı" klasörü büyük tuşlarla, kalabalık bir "Ses" klasörü küçük tuşlarla kurabilirsin.</li>
+          </ul>
+          <div class="g-note"><b>Kurgu:</b> Yayın sırasında en çok bastığın 6 tuşu ayrı bir "Canlı" klasörüne koy, ızgarayı 3×2 yap. Telefonda tuşlar kocaman olur, bakmadan basarsın.</div>
+        </section>
+
+        <section class="g-sec" id="buton">
+          <h2>Buton ekleme</h2>
+          <p class="g-lead">Bir butona bir ya da birden çok eylem bağlarsın: kısayol göndermek, uygulama açmak, OBS sahnesi değiştirmek, Twitch'te klip almak gibi.</p>
+          <ol class="g-steps">
+            <li>Boş bir kareye tıkla, <b>Eylem Düğmesi</b>'ni seç.</li>
+            <li><b>Eylem Seçin</b> listesinden kategoriye gir (Sistem, Klavye, Fare, OBS & Yayın, Medya, Twitch, Geliştirici…) ya da arama kutusuna yaz. Sık kullandıkların <b>★ Favoriler</b> ve <b>Son Kullanılanlar</b>'da toplanır.</li>
+            <li>Eylemin ayarlarını doldur. Örneğin <b>Klavye kısayolu</b> için <b>Kısayol Tuşu Kaydet</b>'e basıp tuşlara bas.</li>
+            <li><b>Görünüm</b> bölümünden etiket, alt etiket, simge, emoji ya da kendi görselini/GIF'ini ve rengini seç. Önizleme sağda anında değişir.</li>
+            <li><b>Kaydet</b>. Butona hem bilgisayarda hem telefonda basabilirsin.</li>
+          </ol>
+
+          <h3>Bir butona birden çok eylem (zincir)</h3>
+          <p><b>Eylem ekle</b> ile alt alta eylemler ekle. Her adımda <b>Öncesi Bekleme (ms)</b> ile araya süre koyabilir, <b>Hata Durumunda</b> "Zinciri Durdur" ya da "Sonraki Eyleme Devam Et" seçebilirsin.</p>
+          <div class="g-example">
+            <p class="g-example-title">Örnek: "Yayına başla" butonu</p>
+            <ol>
+              <li>OBS: Sahne Değiştir → "Starting Soon"</li>
+              <li>Spotify: Oynat / Duraklat</li>
+              <li>3000 ms bekle, OBS: Yayını Başlat</li>
+            </ol>
+          </div>
+
+          <h3>Kısa, uzun ve çift basma</h3>
+          <p>Eylem düzenleyicinin sağındaki sekmeler: <b>Kısa basma</b>, <b>Uzun basma</b>, <b>Çift basma</b>. Her birine ayrı eylem zinciri bağlanır. Tek tuşa üç iş sığar.</p>
+          <div class="g-note"><b>Kurgu:</b> Tehlikeli işleri (yayını durdur, bilgisayarı kapat) <b>uzun basmaya</b> bağla. Yanlışlıkla dokunmakla tetiklenmez.</div>
+
+          <h3>Kaydırıcı (slider) ve dial</h3>
+          <p>Boş karede <b>Kaydırıcı</b> ya da <b>Dairesel Dial</b> seçersen sistem sesi, mikrofon seviyesi ya da tek bir uygulamanın (Spotify, Discord, oyun) sesini parmağınla ayarlarsın. <b>Mutlak</b> mod değeri doğrudan ayarlar, <b>Göreli</b> mod mevcut değeri artırıp azaltır.</p>
+
+          <h3>Butonun üzerinde canlı değer</h3>
+          <p>Etiketlere çift süslü parantezle değer yazabilirsin. Örneğin <code>{{vars.cpu_usage}}%</code> etiketi işlemci kullanımını canlı gösterir. Kullanılabilenler: <code>vars.system_volume_percent</code>, <code>vars.system_input_volume_percent</code>, <code>vars.cpu_usage</code>, <code>vars.ram_usage</code>, <code>vars.media_title</code>, <code>vars.media_artist</code>, <code>vars.obs_fps</code>, <code>vars.obs_streaming</code>, <code>vars.phone_battery</code>, <code>vars.slider_value</code>.</p>
+        </section>
+
+        <section class="g-sec" id="widget">
+          <h2>Widget ekleme</h2>
+          <p class="g-lead">Widget, bilgi gösteren karedir: yayın süresi, izleyici sayısı, sohbet, can barı, kota halkası. Bazıları dokunulduğunda bir iş de yapar.</p>
+          <ol class="g-steps">
+            <li>Boş bir kareye tıkla ve widget türünü seç (aşağıdaki liste).</li>
+            <li>Widget'ın ayarlarını yap: hangi değer, hangi platform, renk, eşikler.</li>
+            <li>Gerekirse sağ tıkla büyüt: 2×1 geniş, 1×2 uzun, 2×2 büyük. Widget'lar boyuta göre daha fazla ayrıntı gösterir.</li>
+          </ol>
+          <h3>Hangi widget nerede</h3>
+          <div class="g-cols">
+            <div>
+              <h4>Yayın</h4>
+              <ul>
+                <li>OBS Durum, Yayın Sayacı, Bitrate, FPS, Dropped Frames, Kayıt & Replay</li>
+                <li>OBS Sahne Değiştirici</li>
+                <li>Ses Seviyesi Ölçer (mikrofon ya da OBS kaynağı)</li>
+                <li>Ağ Sağlığı (ping, paket kaybı)</li>
+                <li>Twitch İstatistik, Akış (sohbet, olaylar, soru-cevap), Hedef Çubuğu, Sohbet Modu, Anket, Çekiliş</li>
+                <li>YouTube / Kick İstatistik, Çoklu Sohbet & Olaylar</li>
+                <li>Bağış İstatistiği ve Bağış Akışı</li>
+                <li>Yayıncı Aracı: geri sayım, kronometre, pomodoro, çark, sayaç, notlar, QR</li>
+              </ul>
+            </div>
+            <div>
+              <h4>Oyun</h4>
+              <ul>
+                <li>Oyun HUD Barı (can, mana, stamina)</li>
+                <li>Oyun Değeri (skor, para, öldürme)</li>
+                <li>Skill / Pot Butonu (bekleme süresiyle)</li>
+                <li>FPS HUD (can, zırh, mermi, silah)</li>
+                <li>Oyun Telemetrisi (hız, RPM, vites, yakıt)</li>
+              </ul>
+              <h4>Sistem ve medya</h4>
+              <ul>
+                <li>CPU & RAM halkası, CPU grafiği, donanım sıcaklıkları, internet hızı</li>
+                <li>Müzik Oynatıcı (Spotify, YouTube Music)</li>
+                <li>Saat ve kronometre, ilerleme takipçisi, telefon pili</li>
+              </ul>
+              <h4>Yapay zeka</h4>
+              <ul>
+                <li>Kota Barları, Kota Halkası, Sıfırlanma Geri Sayımı, Son Sohbet, Tüm Kotalar</li>
+              </ul>
+            </div>
+          </div>
+          <div class="g-note"><b>İpucu:</b> Widget çalışmıyor ve "bağlı değil" yazıyorsa önce ilgili bağlantıyı kur (OBS, Twitch…). Bağlantı kurulunca widget kendiliğinden dolar.</div>
+        </section>
+
+        <section class="g-sec" id="izgara">
+          <h2>Izgara ve telefon düzeni</h2>
+          <p class="g-lead">Bilgisayarda kaç sütun ve satır olacağını, telefonda nasıl görüneceğini buradan ayarlarsın.</p>
+          <h3>Izgara boyutu</h3>
+          <p>Klasör başlığındaki <b>⋮</b> menüsünden ya da sağ tık → <b>Izgara ve görünüm ayarları</b>'ndan sütun ve satır sayısını seç. Tuşlar yeni ızgaraya sığmazsa kısa bir bildirim çıkar, hiçbir şey silinmez.</p>
+          <h3>Bağlı cihaz ekranına göre</h3>
+          <figure class="g-fig g-fig-small">
+            <img src="assets/images/app/fit-portrait.webp" alt="Bilgisayarda telefon ekranı önizlemesi" loading="lazy">
+          </figure>
+          <ol class="g-steps">
+            <li>Telefonu bağla.</li>
+            <li>Üst çubuktaki <b>Bağlı cihaz ekranına göre</b> anahtarını aç. Orta alanda telefonunun gerçek ekranı görünür.</li>
+            <li>Izgara ayarlarında sütun seçeneği <b>Oto, 2, 3, 4, 5, 6</b> olur. Satırlar telefonun ekranına göre kendiliğinden hesaplanır; sığmayan tuşlar yeni sayfaya geçer.</li>
+            <li>Bilgisayarda gördüğün dizilim telefonda birebir aynı olur, kayma yapmaz.</li>
+          </ol>
+          <p>Telefonu yan çevirirsen düzen bozulmaz; üstte bir uyarı çıkar ve istersen <b>Bu duruma göre yeniden düzenle</b> ile yatay ekrana göre düzenlersin. Anahtarı kapatınca bilgisayarda istediğin kadar kare ekleyebilirsin.</p>
+        </section>
+
+        <!-- ============ BAĞLANTILAR ============ -->
+        <section class="g-sec" id="entegrasyon">
+          <h2>Entegrasyonlar sayfası</h2>
+          <p class="g-lead">Sol menüde <b>Entegrasyonlar</b>. Her bağlantının kartı var; karta tıklayınca kurulum adımları, eylemleri, widget'ları ve canlı olayları görürsün.</p>
+          <ul>
+            <li>Üstteki filtrelerle <b>Bağlı</b> ya da <b>Sorunlu</b> olanları ayır.</li>
+            <li>Anahtarlar ve şifreler yalnızca bu bilgisayarda saklanır.</li>
+            <li>Bir servisi kullanmıyorsan kapalı bırak; kapalı servisler kaynak harcamaz.</li>
+          </ul>
+        </section>
+
+        <section class="g-sec" id="obs">
+          <h2>OBS Studio</h2>
+          <p class="g-lead">Sahne değiştirme, yayın ve kayıt, kaynak gizleme, intro videoları, replay buffer ve canlı sağlık göstergeleri OBS bağlantısıyla çalışır.</p>
+          <ol class="g-steps">
+            <li>OBS 28 ya da daha yeni sürümde <span class="path">Araçlar → WebSocket Sunucu Ayarları</span>'nı aç.</li>
+            <li><b>WebSocket sunucusunu etkinleştir</b> kutusunu işaretle. Port varsayılan olarak 4455'tir. <b>Bağlantı bilgisini göster</b> ile şifreyi kopyala.</li>
+            <li>TikDeck'te <span class="path">Entegrasyonlar → OBS Studio</span>. Adres <code>127.0.0.1</code>, port <code>4455</code>, şifreyi yapıştır ve bağlan.</li>
+            <li>Bağlanınca OBS widget'ları canlı veri göstermeye başlar.</li>
+          </ol>
+          <p>OBS başka bilgisayardaysa (çift PC yayın) adres yerine o bilgisayarın yerel IP'sini yaz.</p>
+          <h3>Intro, outro ve BRB videoları</h3>
+          <p>OBS'te "Intro" adında bir sahne ve içinde "Intro Video" adında bir medya kaynağı oluştur. <b>OBS: Intro Videosunu Oynat</b> eylemi sahneye geçer ve videoyu baştan oynatır. Outro ve BRB için de aynı eylemler var; sahne ve kaynak adlarını eylem ayarından değiştirebilirsin.</p>
+          <h3>Ekranda görsel, yazı, animasyon</h3>
+          <p><b>OBS: Yayında Görsel / Yazı / Animasyon Göster</b> eylemleri bir kaynağı belirli süre görünür yapar. Bağış teşekkürü, "Mikrofon kapalı" yazısı ya da bir meme için kullanılır.</p>
+        </section>
+
+        <section class="g-sec" id="twitch">
+          <h2>Twitch</h2>
+          <p class="g-lead">İzleyici, takipçi, abone, bits; canlı sohbet, moderasyon, anket, çekiliş, başlık ve kategori değişimi, klip, raid ve olay bildirimleri.</p>
+          <ol class="g-steps">
+            <li><a href="https://dev.twitch.tv/console/apps/create" rel="noopener">dev.twitch.tv</a>'de <b>Register Your Application</b>. <b>Client Type</b> olarak <b>Public</b> seç, <b>OAuth Redirect URL</b> alanına <code>http://localhost</code> yaz.</li>
+            <li>Oluşan <b>Client ID</b>'yi <span class="path">Entegrasyonlar → Twitch</span>'e yapıştır ve kaydet.</li>
+            <li><b>Twitch ile bağlan</b>'a bas. Ekranda çıkan kodu <code>twitch.tv/activate</code> sayfasında onayla. Bağlantı kendiliğinden kurulur.</li>
+          </ol>
+          <div class="g-warn">Abone sayısı, anket ve reklam özellikleri Twitch'te yalnızca Affiliate ve Partner kanallarda çalışır. Diğer her şey herkes için açıktır.</div>
+          <h3>Olay bildirimleri</h3>
+          <p>Twitch panelindeki <b>Olay bildirimleri</b> bölümünden takip, abone, bits ve raid geldiğinde ses efekti çaldırabilir ve OBS'teki bir metin kaynağına yazdırabilirsin. Art arda gelen olaylarda en fazla 15 saniyede bir çalar.</p>
+        </section>
+
+        <section class="g-sec" id="youtube">
+          <h2>YouTube</h2>
+          <p class="g-lead">Canlı izleyici, abone, beğeni; canlı sohbet, Super Chat, üyelik bildirimleri; başlık değiştirme, sohbete mesaj ve susturma.</p>
+          <ol class="g-steps">
+            <li><a href="https://console.cloud.google.com/" rel="noopener">Google Cloud</a>'da yeni proje aç ve <b>YouTube Data API v3</b>'ü etkinleştir.</li>
+            <li>OAuth izin ekranını <b>Harici</b> yap, kendi Google hesabını <b>Test kullanıcıları</b>'na ekle.</li>
+            <li><b>Kimlik bilgileri</b>'nden OAuth istemcisi oluştur, tür olarak <b>TV ve Sınırlı Giriş Cihazları</b>'nı seç.</li>
+            <li>Client ID ve Client Secret'ı <span class="path">Entegrasyonlar → YouTube</span>'a yapıştır.</li>
+            <li><b>Kanalını bağla</b>. Çıkan kodu <code>google.com/device</code> sayfasına gir. "Google bu uygulamayı doğrulamadı" uyarısında <b>Gelişmiş → Devam et</b> de; uygulama senin.</li>
+          </ol>
+          <div class="g-warn">Uygulaman Google'da "Test" modunda kaldıkça bağlantı 7 günde bir yenilenmelidir. YouTube API'nin günlük kotası vardır: sohbet okumak her seferinde 5 birim, mesaj gönderme, susturma ve başlık değiştirme 50 birim harcar. Kota widget'ı kalan kotayı gösterir; sohbet okuma aralığını çok kısaltma.</div>
+        </section>
+
+        <section class="g-sec" id="kick">
+          <h2>Kick</h2>
+          <p class="g-lead">Kick sohbeti ve olayları (takip, abone, hediye, host, Kicks), izleyici sayısı; hesap bağlanınca başlık, kategori, mesaj ve susturma.</p>
+          <ol class="g-steps">
+            <li><span class="path">Entegrasyonlar → Kick</span>'te kanal adını yaz (ör. <code>kick.com/kanaladi</code> ya da sadece <code>kanaladi</code>). Sohbet ve izleyici sayısı için bu yeterli.</li>
+            <li>Başlık değiştirmek ve mesaj göndermek için <span class="path">kick.com → Ayarlar → Geliştirici</span>'de uygulama oluştur. Yönlendirme adresini TikDeck'teki panelden kopyala.</li>
+            <li>Client ID ve Client Secret'ı panele yapıştır, hesabını bağla.</li>
+          </ol>
+          <p>Kick bağlantısı deneyseldir; Kick tarafındaki değişikliklerde geçici olarak çalışmayabilir.</p>
+        </section>
+
+        <section class="g-sec" id="bagis">
+          <h2>Bağışlar (Streamlabs, StreamElements)</h2>
+          <p class="g-lead">Toplam, son ve en yüksek bağış, en çok bağış yapan, hedef çubuğu ve bağış bildirimi.</p>
+          <ul>
+            <li><b>Streamlabs:</b> <span class="path">Ayarlar → API Settings → API Tokens</span>'tan <b>Your Socket API Token</b>'ı kopyala.</li>
+            <li><b>StreamElements:</b> profil → <b>Kanallar</b> → <b>Show secrets</b> → <b>JWT Token</b>'ı kopyala.</li>
+            <li>İkisini de <span class="path">Entegrasyonlar → Bağışlar</span>'a yapıştır. İkisini aynı anda kullanabilirsin; toplamlar birleşir.</li>
+          </ul>
+        </section>
+
+        <section class="g-sec" id="kopru">
+          <h2>Streamer.bot ve Voicemeeter</h2>
+          <h3>Streamer.bot (ve Mix It Up)</h3>
+          <p>Streamer.bot'ta WebSocket sunucusunu aç (varsayılan port 8080). TikDeck'te <span class="path">Entegrasyonlar → Streamer.bot</span>'ta adresi ve portu yaz, şifre koyduysan gir. Artık Streamer.bot eylemlerini butonla çalıştırırsın. SAMMI, Nightbot, Wave Link, NVIDIA Broadcast ve TikTok LIVE gibi araçlara da Streamer.bot üzerinden ulaşabilirsin. Mix It Up komutları (port 8911) deneyseldir.</p>
+          <h3>Voicemeeter</h3>
+          <ol class="g-steps">
+            <li>Voicemeeter'da menüden <b>VBAN</b>'ı aç ve gelen metin akışını (VBAN-TEXT, ör. "Command1") etkinleştir.</li>
+            <li>TikDeck'te <span class="path">Entegrasyonlar → Voicemeeter</span>'da adres, port (varsayılan 6980) ve akış adını yaz.</li>
+          </ol>
+          <p>Kanal ve bus susturma, kazanç ayarı, A1–B3 yönlendirme ve ses motorunu yeniden başlatma butonları çalışır. Bu bağlantı tek yönlüdür: TikDeck Voicemeeter'daki gerçek durumu okuyamaz, "aç/kapat" butonları son gönderdiği komutu hatırlar.</p>
+        </section>
+
+        <section class="g-sec" id="diger">
+          <h2>Spotify, Discord ve diğerleri</h2>
+          <ul>
+            <li><b>Spotify:</b> oynat/duraklat, sonraki ve önceki şarkı, ses; çalan şarkıyı ve kapağı gösteren müzik oynatıcı widget'ı.</li>
+            <li><b>Tarayıcı medyası:</b> YouTube, Netflix, Twitch gibi sitelerde oynat/duraklat, ileri-geri sar, hız, altyazı, tam ekran. Ek kurulum gerekmez.</li>
+            <li><b>Discord:</b> Discord'un sesini Windows mikserinden kısma ya da kapatma; <b>Discord Webhook</b> ile tek dokunuşla kanala duyuru ve yayın özeti.</li>
+            <li><b>Windows Sistemi:</b> uygulama ve klasör açma, kısayol gönderme, pencere taşıma ve boyutlandırma, ekran görüntüsü, kilit, uyku, kapatma.</li>
+            <li><b>Geliştirici araçları:</b> Git (status, commit, push, pull, branch), VS Code / Cursor'da proje ve dosya açma, yerel sunucu başlatma, Docker ve Unity kontrolleri.</li>
+            <li><b>Diğerleri:</b> Steam ve Philips Hue. Kurulum adımları kendi kartlarında yazar.</li>
+          </ul>
+        </section>
+
+        <section class="g-sec" id="yapay-zeka">
+          <h2>Yapay zeka kotaları</h2>
+          <p class="g-lead">Claude, Codex, Gemini, Antigravity ve Ollama kullanımını, sıfırlanma sürelerini ve son sohbetleri canlı izlersin; tek dokunuşla kod istemleri gönderirsin.</p>
+          <figure class="g-fig">
+            <img src="assets/images/app/ai-overview.webp" alt="Yapay Zeka profilinde kota halkaları ve sıfırlanma sayacı" loading="lazy">
+          </figure>
+          <ul>
+            <li>Bu araçlar bilgisayarında kuruluysa veriler kendiliğinden okunur; ayrıca giriş yapman gerekmez. Bilinmeyen değerler uydurulmaz, "bilinmiyor" yazar.</li>
+            <li><b>Claude canlı kota (isteğe bağlı):</b> <span class="path">Entegrasyonlar → AI Control</span>'de claude.ai oturum anahtarını eklersen 5 saatlik, haftalık ve model bazlı sınırlar, ek kullanım kredileri ve kalan sıfırlama hakkı da gelir. Anahtar yalnızca bu bilgisayarda saklanır.</li>
+            <li><b>Yapay Zeka</b> profilinde Genel Bakış, Claude, Codex, Antigravity & Gemini ve Kod Eylemleri klasörleri hazır gelir.</li>
+            <li><b>Kod eylemleri:</b> Kod Oluştur, Testleri Çalıştır, Git Push / Pull, Regex Oluştur, Kod Formatla, Türkçeye ve İngilizceye Çevir gibi 25 hazır istem. İstemdeki süslü parantezli alanları (ör. dosya adı) eylem ayarından doldurursun.</li>
+          </ul>
+        </section>
+
+        <!-- ============ OYUNLAR ============ -->
+        <section class="g-sec" id="oyun-verisi">
+          <h2>Oyun verisi nereden gelir</h2>
+          <p class="g-lead">Oyun widget'ları değerlerini üç kaynaktan okur. Önce <span class="path">Modüller</span>'den <b>Oyun Telemetrisi</b> modülünü aç; kapalıyken kaynak harcamaz.</p>
+          <table class="g-table">
+            <thead><tr><th>Kaynak</th><th>Hangi oyunlar</th><th>Neler gelir</th></tr></thead>
+            <tbody>
+              <tr><td>Valve GSI</td><td>CS2, Dota 2</td><td>Can, zırh, mermi, para, öldürme, ölüm, skor, aktif silah</td></tr>
+              <tr><td>SimHub / UDP</td><td>Yarış oyunları</td><td>Hız, RPM, vites, yakıt, tur zamanı</td></tr>
+              <tr><td>Ekran okuma</td><td>Her oyun (Knight Online, Metin2, GTA V, EA FC, Valorant…)</td><td>Can/mana barları, sayılar, skill hazır mı</td></tr>
+            </tbody>
+          </table>
+        </section>
+
+        <section class="g-sec" id="cs2">
+          <h2>CS2 bağlantısı</h2>
+          <ol class="g-steps">
+            <li><span class="path">Entegrasyonlar → Oyun Telemetrisi</span>'ni aç.</li>
+            <li><b>CS2 bağlantısı (Valve GSI)</b> kartında <b>CS2 bağlantısını kur</b>'a bas. TikDeck Steam kütüphanende CS2'yi bulur ve bağlantı dosyasını cfg klasörüne yazar.</li>
+            <li>CS2 açıksa kapatıp yeniden aç. Kartta <b>VERİ GELİYOR</b> yazınca hazırsın.</li>
+          </ol>
+          <figure class="g-fig">
+            <img src="assets/images/app/hud-cs2.webp" alt="CS2 için can, zırh, mermi ve skor widget'ları" loading="lazy">
+          </figure>
+        </section>
+
+        <section class="g-sec" id="ekran-okuma">
+          <h2>Ekran okuma: oyun barlarını seçmek</h2>
+          <p class="g-lead">Resmî veri vermeyen oyunlarda TikDeck ekrandaki can barını, sayıları ve skill ikonlarını okur. Okunacak yerleri bir kez işaretlersin.</p>
+          <figure class="g-fig">
+            <img src="assets/images/app/calibrator.webp" alt="Ekran okuma kalibratörü, oyun görüntüsü üzerinde işaretlenmiş barlar" loading="lazy">
+          </figure>
+          <ol class="g-steps">
+            <li>Oyunu <b>pencereli tam ekran (borderless)</b> modda aç.</li>
+            <li><span class="path">Entegrasyonlar → Ekran Okuma</span>'da <b>Yeni oyun ekle</b>.</li>
+            <li><b>Oyun penceresi</b> listesinden oyunu seç.</li>
+            <li><b>Şablon</b> seç: Knight Online, Genel MMORPG, CS2 (ekrandan), GTA V, EA SPORTS FC, Genel FPS ya da Boş. Şablon okunacak değerleri hazır getirir.</li>
+            <li><b>3 sn sonra</b>'ya bas ve 3 saniye içinde oyuna geç. TikDeck ekranı yakalar, sonra pencereye dönebilirsin.</li>
+            <li>Sağdaki listeden bir değer seç (ör. HP), görüntüde o barın üzerine kutu çiz. Her değer için tekrarla.</li>
+            <li>Kaydet. Kayıtlı oyun açıldığında okuma kendiliğinden başlar.</li>
+          </ol>
+          <h3>Doğru kutuyu çizmek</h3>
+          <ul>
+            <li><b>Barı dolu iken seç</b> ve kutuyu barın sadece iç kısmına çiz, çerçeveyi dahil etme.</li>
+            <li>Barın dolma yönünü seç: soldan sağa, sağdan sola, aşağıdan yukarı (küre) ya da yukarıdan aşağı.</li>
+            <li>Skill ikonlarını <b>hazırken</b> (kararmamışken) kaydet; ikon karardığında "kapalı" okunur.</li>
+            <li>Yakınlaştırmak için fare tekerleği, kaydırmak için sağ tık sürükle. Kutuyu kenar ve köşe tutamaçlarıyla boyutlandır, içinden tutup taşı.</li>
+            <li>Ok tuşları kutuyu 1 piksel taşır, <kbd>Alt</kbd> ile birlikte boyutunu değiştirir. <kbd>Delete</kbd> seçili kutuyu temizler.</li>
+            <li>Büyüteç, imlecin altını piksel piksel gösterir; ince barlarda işini kolaylaştırır. <b>Etiketler</b> anahtarıyla kutu adlarını göster ya da gizle.</li>
+          </ul>
+          <div class="g-note">Ekran okuma yalnızca Windows'ta çalışır. Ücretsiz planda 1 oyun profili, PRO'da sınırsız profil vardır.</div>
+        </section>
+
+        <section class="g-sec" id="oyun-widget">
+          <h2>Oyun widget'ları</h2>
+          <ol class="g-steps">
+            <li>Boş kareye tıkla, <b>Oyun HUD Barı</b>, <b>Oyun Değeri</b>, <b>Skill / Pot Butonu</b> ya da <b>FPS HUD</b>'u seç.</li>
+            <li><b>Değerlerin kaynağı</b>'ndan CS2 için GSI alanlarını, diğer oyunlar için "Ekran:" ile başlayan değerleri seç.</li>
+            <li>Bar widget'ına en fazla 4 bar koyabilirsin (ör. HP, MP, XP, stamina). Görünüm: MMORPG (altın çerçeve), Taktik FPS, Neon, Yarış (karbon) ya da Sade.</li>
+          </ol>
+          <h3>Can düşük uyarısı</h3>
+          <p>Bar ayarlarında eşik belirlersen can o seviyenin altına inince widget kırmızı yanıp söner ve "CAN DÜŞÜK!" yazar. İstersen telefon titreşir ve uyarı sesi çalar.</p>
+          <h3>Skill ve pot butonları</h3>
+          <p>Skill butonuna bir tuş (ör. <kbd>F1</kbd>) ve bekleme süresi verirsin. Bastığında tuş oyuna gider ve süre geri sayar. Ekran okumayla bağlarsan gerçek hazır durumunu gösterir.</p>
+          <div class="g-warn">TikDeck oyunu senin yerine oynamaz: okunan değere göre kendiliğinden tuşa basan (ör. can azalınca otomatik pot) kurgular yapmaz. Bu çoğu oyunda kurallara aykırıdır ve hesabının kapanmasına yol açabilir.</div>
+        </section>
+
+        <!-- ============ OTOMASYON ============ -->
+        <section class="g-sec" id="yayin-otomasyon">
+          <h2>Yayın otomasyonları <span class="tag-pro">PRO</span></h2>
+          <p class="g-lead"><span class="path">Otomasyonlar → Yayın Otomasyonları</span>. Kuralı bir kez kurarsın, yayın boyunca kendisi çalışır.</p>
+          <figure class="g-fig">
+            <img src="assets/images/app/automations.webp" alt="Yayın otomasyonları sayfası" loading="lazy">
+          </figure>
+          <dl class="g-defs">
+            <dt>Olay → Eylem</dt>
+            <dd>Yeni takipçi, abone, hediye abonelik, raid, bits/Kicks, Super Chat, bağış, yayın başladı/bitti. Platform seç (hepsi, Twitch, YouTube, Kick, bağış servisleri), en az tutar ya da izleyici sayısı ve bekleme süresi ver; istediğin eylemleri ya da hazır bir butonu bağla.</dd>
+            <dt>Yayın Başla / Bitir</dt>
+            <dd>Yayın açılınca çalışacak adımlar, oturum istatistiklerini sıfırlama, yayın bitince OBS kaydını durdurma ve yayın özeti. İnternet kısa süre koparsa yayın bitmiş sayılmasın diye bekleme süresi var. Discord webhook ile yayın başlayınca duyuru (<code>{title}</code> ve <code>{links}</code> kullanılabilir) ve yayın sonu özeti gönderilir.</dd>
+            <dt>Zamanlı Mesajlar</dt>
+            <dd>Belirli aralıklarla sohbete mesaj. YouTube'da her mesaj 50 API kotası harcar; aralığı kısa tutma.</dd>
+            <dt>Sohbet Komutları</dt>
+            <dd><code>!discord</code> gibi komutlara otomatik cevap. Bekleme süresi, sadece moderatörler ve platform seçilebilir. <code>!komutlar</code> hazır gelir.</dd>
+            <dt>Otomatik Moderasyon</dt>
+            <dd>Link (izin verilen alan adları hariç), büyük harf, tekrar eden mesaj ve yasaklı kelime filtresi. Ceza olarak sil, sustur ya da uyar; abonelere muafiyet.</dd>
+            <dt>Sağlık Uyarıları</dt>
+            <dd>Kare kaybı, düşük bitrate, yüksek ping, paket kaybı ve sessiz mikrofon. Uyarı bilgisayarda ve telefonda bildirim olarak çıkar; istersen OBS sahnesini de değiştirir.</dd>
+            <dt>Hedef Kutlamaları</dt>
+            <dd>Takipçi, abone, bits, bağış ya da izleyici hedefine ulaşınca kutlama eylemi.</dd>
+          </dl>
+          <p>Her kuralın yanındaki <b>Test et</b> düğmesi kuralı gerçek olay beklemeden dener.</p>
+        </section>
+
+        <section class="g-sec" id="akilli-profil">
+          <h2>Smart Profiles</h2>
+          <p class="g-lead">Hangi uygulama öndeyse ona uygun profil kendiliğinden açılır. Photoshop'a geçince tasarım tuşları, oyuna girince oyun tuşları.</p>
+          <ol class="g-steps">
+            <li>Üst çubukta <b>Smart Profiles</b>'ı aç, <b>Otomatik Geçiş</b>'i etkinleştir.</li>
+            <li><b>Yeni Uygulama Eşleştirmesi Ekle</b>. Eşleşme türünü seç: EXE adı (ör. <code>Photoshop.exe</code>), tam dosya yolu, pencere başlığı ya da çoklu kural.</li>
+            <li><b>Hedef Profil</b>'i seç.</li>
+            <li>İstersen "Eşleşen uygulama kapandığında önceki profile geri dön" ve "Masaüstüne dönüldüğünde varsayılan profile geç" seçeneklerini aç.</li>
+          </ol>
+        </section>
+
+        <section class="g-sec" id="zincir">
+          <h2>Eylem zincirleri ve betikler</h2>
+          <p>Birden çok işi sırayla yapan butonları <a href="#buton">buton düzenleyicide</a> kurarsın. Aynı diziyi birçok yerde kullanacaksan <b>Betikler</b> sayfasında <b>Yeni Betik Oluştur</b> ile kaydet; sonra herhangi bir butona <b>Kayıtlı betiği / makroyu çalıştır</b> eylemiyle bağla. Betiği değiştirdiğinde onu kullanan bütün butonlar güncellenir.</p>
+          <p><b>Mantık</b> kategorisinde Bekle, Eğer / Yoksa, Seçim, Tekrarla ve While döngüsü; <b>Klavye</b> ve <b>Fare</b> kategorilerinde metin yazma, tuş dizisi, tıklama, sürükleme gibi makro adımları var.</p>
+          <div class="g-warn">Oyunlarda kendiliğinden tekrarlayan tuş ve fare makroları kurallara aykırı olabilir. Makroları oyun dışı işlerde kullan.</div>
+        </section>
+
+        <!-- ============ KİM İÇİN ============ -->
+        <section class="g-sec g-persona" id="yayincilar">
+          <h2>Yayıncılar için</h2>
+          <p class="g-lead">Hazır <b>Yayıncı Stüdyo</b> profiliyle başla: Yayın, Twitch, Sohbet & Mod, YouTube & Kick, Sahne & Medya, Ses, Araçlar, Performans, Bağış & Köprüler klasörleri kurulu gelir.</p>
+          <h3>Kurulum sırası</h3>
+          <ol class="g-steps">
+            <li><a href="#obs">OBS</a>'i bağla. Yayın klasöründeki süre, bitrate ve kare kaybı dolar.</li>
+            <li>Yayın yaptığın platformları bağla: <a href="#twitch">Twitch</a>, <a href="#youtube">YouTube</a>, <a href="#kick">Kick</a>.</li>
+            <li><a href="#bagis">Bağış</a> servisini bağla.</li>
+            <li>OBS'teki sahne adların farklıysa sahne butonlarını çift tıklayıp kendi sahne adını seç.</li>
+            <li>Telefonu bağla, <a href="#izgara">Bağlı cihaz ekranına göre</a>'yi aç.</li>
+          </ol>
+          <h3>En sık kullanılan tuşlar</h3>
+          <ul class="g-chips">
+            <li>Sahne geçişleri</li><li>Mikrofon aç/kapat</li><li>Kamera aç/kapat</li><li>Klip al (replay buffer)</li><li>Twitch klip ve işaretçi</li><li>Başlık / kategori hazır ayarı</li><li>Reklam 30 sn</li><li>Shoutout ve raid</li><li>Sohbeti temizle</li><li>Son yazanı sustur</li><li>Yavaş mod</li><li>Anket ve çekiliş</li><li>Intro / BRB videosu</li><li>Ses efektleri</li><li>Acil durdur</li>
+          </ul>
+          <h3>Akla gelmeyecek kurgular</h3>
+          <div class="g-recipes">
+            <article class="recipe">
+              <h4>Tek tuşla kahve molası</h4>
+              <p>Bir butona sırayla: OBS sahnesini "Ara"ya geçir, mikrofonu kapat, Spotify'ı oynat, sohbete "5 dakikaya dönüyorum" yaz. Uzun basmaya tersini bağla: oyun sahnesine dön, mikrofonu aç, müziği durdur.</p>
+            </article>
+            <article class="recipe">
+              <h4>Bağlantı koparsa otomatik "teknik sorun" sahnesi</h4>
+              <p><span class="path">Yayın Otomasyonları → Sağlık Uyarıları</span>'nda kare kaybı ve bitrate eşiği gir, "Sahne değiştir" alanına "Teknik Sorun" sahneni yaz. İzleyici donmuş görüntü yerine bilgilendirme görür, sen de telefonda uyarıyı alırsın.</p>
+            </article>
+            <article class="recipe">
+              <h4>Mikrofonun kapalı kaldıysa haber ver</h4>
+              <p>Sağlık uyarılarında "sessiz mikrofon" süresini 60 saniye yap. Mikrofon bir dakika boyunca hiç ses almazsa (kapalı kaldıysa ya da kablo çıktıysa) telefonda bildirim çıkar.</p>
+            </article>
+            <article class="recipe">
+              <h4>Bağış tutarına göre farklı tepki</h4>
+              <p>Olay → Eylem'de üç bağış kuralı kur: en az 20 TL kısa bir ses, en az 100 TL ekranda animasyon, en az 500 TL kutlama sahnesi ve konfeti videosu. 500 TL'lik bir bağış üç kuralı da çalıştırır; tepkiler tutar büyüdükçe üst üste biner.</p>
+            </article>
+            <article class="recipe">
+              <h4>Raid gelince otomatik karşılama</h4>
+              <p>"Raid / host geldi" olayına en az 10 izleyici şartı koy. Eylemler: shoutout, "Hoş geldiniz" ses efekti ve ekranda birkaç saniyelik bir karşılama yazısı.</p>
+            </article>
+            <article class="recipe">
+              <h4>Yayın başında her şey kendiliğinden</h4>
+              <p>Yayın Başla adımlarına "Starting Soon" sahnesini ve Spotify'ı oynat eylemini ekle, Discord duyurusunu aç. Yayın bitince kayıt durur ve özet Discord'a gider.</p>
+            </article>
+            <article class="recipe">
+              <h4>Çoklu yayında tek ekran</h4>
+              <p>Twitch, YouTube ve Kick'te aynı anda yayındaysan <b>Çoklu Sohbet & Olaylar</b> widget'ını 2×2 yap. Üç platformun mesajları renkli etiketlerle tek kutuda akar; başlık değiştirme butonlarını yanına koy.</p>
+            </article>
+            <article class="recipe">
+              <h4>Smart Profile ile otomatik stüdyo</h4>
+              <p>Smart Profiles'ta <code>obs64.exe</code>'yi Yayıncı Stüdyo profiline eşle. OBS'i açtığın an telefonun yayın masasına döner.</p>
+            </article>
+          </div>
+        </section>
+
+        <section class="g-sec g-persona" id="oyuncular">
+          <h2>Oyuncular için</h2>
+          <p class="g-lead">Hazır <b>Oyun HUD</b> profiliyle telefonun ikinci bir oyun ekranı olur: can, mermi, para, skor ve skill tuşları.</p>
+          <h3>Kurulum sırası</h3>
+          <ol class="g-steps">
+            <li><span class="path">Modüller</span>'den Oyun Telemetrisi'ni aç.</li>
+            <li>CS2 oynuyorsan <a href="#cs2">CS2 bağlantısını</a> kur; diğer oyunlar için <a href="#ekran-okuma">ekran okumayla</a> barları işaretle. Yarış oyunlarında SimHub'ı aç.</li>
+            <li><a href="#oyun-widget">Oyun widget'larını</a> ekle, kaynaklarını seç.</li>
+          </ol>
+          <h3>En sık kullanılanlar</h3>
+          <ul class="g-chips">
+            <li>Can / mana barı</li><li>FPS HUD</li><li>Skor ve para</li><li>Skill ve pot tuşları</li><li>Son 30 saniyeyi kaydet</li><li>Discord sesi</li><li>Oyun içi bildirimleri kapat</li><li>Oyun sesi kaydırıcısı</li><li>Ekran görüntüsü</li>
+          </ul>
+          <h3>Akla gelmeyecek kurgular</h3>
+          <div class="g-recipes">
+            <article class="recipe">
+              <h4>Can azalınca titreşen telefon</h4>
+              <p>HUD barının "can düşük" eşiğini %25 yap, titreşimi aç. Göz ekranda, telefon masada titrer; tehlikeyi gözün kaçırmaz.</p>
+            </article>
+            <article class="recipe">
+              <h4>Oyuna girince oyun moduna geç</h4>
+              <p>Smart Profiles'ta oyunun EXE'sini Oyun HUD profiline eşle. "Oyun Sırasında Bildirimleri Aç / Kapat" eylemini bir butona koy; oyuna başlarken tek dokunuşla Windows bildirimlerini sustur.</p>
+            </article>
+            <article class="recipe">
+              <h4>Efsane anı kaçırma</h4>
+              <p>OBS'te replay buffer'ı açık tut. "Son 30 Saniyeyi Kaydet" butonunu çift basmaya bağla; öldürme serisinden sonra bas, klip hazır.</p>
+            </article>
+            <article class="recipe">
+              <h4>Yarışta vites ışığı</h4>
+              <p>SimHub açıkken <b>RPM LED / Takometre</b> widget'ını 2×1 yap. Vites değiştirme anını telefondaki ışık şeridinden yakala; yanına yakıt ve tur zamanı koy.</p>
+            </article>
+            <article class="recipe">
+              <h4>MMORPG'de pot takibi</h4>
+              <p>Ekran okumayla HP ve MP barlarını, pot ikonlarının hazır durumunu işaretle. Skill / Pot butonları ne zaman hazır olduğunu gösterir; basmak senin elinde.</p>
+            </article>
+            <article class="recipe">
+              <h4>Oyun ve Discord sesini dengele</h4>
+              <p>Ses klasörüne iki uygulama kaydırıcısı koy: biri oyuna, biri Discord'a bağlı. Çatışma anında arkadaşlarını kısmak için alt-tab gerekmez.</p>
+            </article>
+          </div>
+        </section>
+
+        <section class="g-sec g-persona" id="yazilimcilar">
+          <h2>Yazılımcılar için</h2>
+          <p class="g-lead"><b>Yapay Zeka</b> profili ve Modüller'deki <b>Developer</b> paketiyle başla.</p>
+          <ul class="g-chips">
+            <li>Kota halkaları</li><li>Sıfırlanma geri sayımı</li><li>Son sohbet</li><li>Kod oluştur</li><li>Testleri çalıştır</li><li>Git commit, push, pull</li><li>Yerel sunucu başlat/durdur</li><li>Docker container</li><li>Editörde satıra git</li>
+          </ul>
+          <h3>Akla gelmeyecek kurgular</h3>
+          <div class="g-recipes">
+            <article class="recipe">
+              <h4>Kota bitmeden mola</h4>
+              <p>Sıfırlanma Geri Sayımı widget'ını büyük kareye koy. 5 saatlik pencere dolmak üzereyken mola ver, sıfırlanınca tam kotayla dön.</p>
+            </article>
+            <article class="recipe">
+              <h4>Bir tuşa üç istem</h4>
+              <p>Kod Oluştur'u kısa basmaya, Kod Formatla'yı uzun basmaya, Testleri Çalıştır'ı çift basmaya bağla. Tek kare, üç iş.</p>
+            </article>
+            <article class="recipe">
+              <h4>Projeyi tek dokunuşla aç</h4>
+              <p>Zincir: Editörde Proje Aç, Local Server Başlat, Git: Status Kontrol Et. Güne tek dokunuşla başlarsın; akşam da Local Server Durdur ve Git: Commit.</p>
+            </article>
+          </div>
+        </section>
+
+        <section class="g-sec g-persona" id="dj">
+          <h2>DJ ve müzik</h2>
+          <p class="g-lead"><b>Sound Mixer (DJ)</b> profili iki deck'li bir mikser açar. Müziklerin Windows'taki Müzik klasöründen okunur.</p>
+          <figure class="g-fig">
+            <img src="assets/images/app/dj-vinyl.webp" alt="İki deck'li DJ mikser" loading="lazy">
+          </figure>
+          <ul>
+            <li>Plağı çevirerek sar (scratch), dalga formundan konum seç.</li>
+            <li>EQ (tiz, orta, bas), filtre, bas güçlendirme ve eko.</li>
+            <li>Vuruşa göre döngü (8 – 1/4), IN / OUT, 6 hot cue.</li>
+            <li>Pitch, BPM tahmini ve SYNC; crossfader ile geçiş.</li>
+            <li>Sampler pad'leri ve REC: mixin Müzik klasörüne kaydedilir.</li>
+          </ul>
+          <div class="g-note"><b>Kurgu:</b> Yayında müzik çalıyorsan Ses klasörüne Spotify kaydırıcısı koy ve konuşmaya başlarken "müziği %20'ye indir" butonuna bas. Ducking'in elle hâli.</div>
+        </section>
+
+        <section class="g-sec g-persona" id="ofis">
+          <h2>Tasarım, kurgu ve ofis</h2>
+          <p class="g-lead"><span class="path">Modüller</span>'de Graphic Designer, Video Editor, Teacher, Accountant, Office Worker ve Social Media Manager paketleri hazır tuşlarla gelir.</p>
+          <div class="g-recipes">
+            <article class="recipe">
+              <h4>Programa göre değişen tuşlar</h4>
+              <p>Smart Profiles ile Photoshop, Premiere ve Excel'e ayrı profiller bağla. Hangi programdaysan telefonda onun kısayolları durur.</p>
+            </article>
+            <article class="recipe">
+              <h4>Pencereleri yerine oturt</h4>
+              <p>"Pencereyi diğer monitöre taşı" ve "Pencere X / Y konumuna taşı" eylemleriyle çalışma düzenini tek tuşla kur: sohbet sağ monitöre, editör sola.</p>
+            </article>
+            <article class="recipe">
+              <h4>Odak zamanı</h4>
+              <p>Yayıncı Aracı widget'ını Pomodoro modunda kullan; yanına "bildirimleri sustur" ve "ekranı kilitle" tuşlarını koy.</p>
+            </article>
+            <article class="recipe">
+              <h4>Ekran paylaşmadan önce</h4>
+              <p>Ekranına <b>Yayıncı modunu aç / kapat</b> butonu koy. Bu mod bildirimleri de susturur; toplantıda ekranını paylaşırken e-postan, IP adresin ve gelen bildirimler görünmez.</p>
+            </article>
+          </div>
+        </section>
+
+        <!-- ============ DİĞER ============ -->
+        <section class="g-sec" id="yayinci-modu">
+          <h2>Yayıncı modu ve gizlilik</h2>
+          <p>Üst çubuktaki <b>Yayıncı Modu</b> açıkken IP adresleri, köprü bağlantıları, token ve e-posta bilgileri ekranda gizlenir, Windows bildirimleri susturulur. Ekranı yayında paylaşırken aç. Mor şerit modun açık olduğunu hatırlatır.</p>
+          <p>Bütün anahtarlar ve şifreler yalnızca kendi bilgisayarında saklanır.</p>
+        </section>
+
+        <section class="g-sec" id="ses">
+          <h2>Ses mikseri</h2>
+          <p>Üst çubuktaki <b>Ses Mikseri</b>: açık uygulamaların seslerini ayrı ayrı ayarla, çıkış ve mikrofon cihazını seç, mikrofonu dinle (monitörleme) ve gürültü engellemeyi aç. Telefonda da kumanda ekranındaki ses düğmesinden açılır.</p>
+        </section>
+
+        <section class="g-sec" id="yedek">
+          <h2>Yedekleme ve taşıma</h2>
+          <ul>
+            <li><kbd>Ctrl</kbd>+<kbd>K</kbd> → <b>Profilleri dışa aktar (JSON)</b>. Dosyayı sakla ya da arkadaşına gönder.</li>
+            <li>Başka bilgisayarda <b>Profilleri içe aktar</b> ile geri yükle. İçe aktarmayı da <kbd>Ctrl</kbd>+<kbd>Z</kbd> ile geri alabilirsin.</li>
+            <li>Bağlantı anahtarları yedeğe girmez; yeni bilgisayarda bağlantıları yeniden kurarsın.</li>
+          </ul>
+        </section>
+
+        <section class="g-sec" id="pro-plan">
+          <h2>Ücretsiz ve PRO</h2>
+          <p>Ücretsiz planda klasör başına 6 tuş ve 1 ana profil, temel medya ve ses eylemleri, klavye kısayolu, klasör açma, Wi-Fi bağlantısı ve 1 oyun için ekran okuma vardır. PRO; sınırsız tuş ve profil, OBS, Twitch, YouTube, Kick ve tüm eylem kategorileri, yayın otomasyonları, DJ mikser, yapay zeka stüdyosu, sınırsız ekran okuma ve betikleri açar. Ayrıntı ve fiyatlar <a href="./#pro">ana sayfada</a>. PRO uygulamanın içinden alınır.</p>
+        </section>
+
+        <section class="g-sec" id="sorun">
+          <h2>Sorun giderme</h2>
+          <div class="g-faq">
+            <details>
+              <summary>Telefon bilgisayara bağlanmıyor</summary>
+              <ul>
+                <li>İkisi aynı Wi-Fi ağında mı? Misafir ağları cihazları birbirinden ayırır.</li>
+                <li>Windows Güvenlik Duvarı'nda TikDeck'e özel ağ izni verdin mi?</li>
+                <li>Bilgisayar kabloyla bağlıysa ya da ağ "Herkese açık" ise <a href="#telefon">HTTPS köprüsünü</a> kullan.</li>
+                <li>Bilgisayarda birden çok ağ bağdaştırıcısı (VPN, sanal makine) varsa bağlantı penceresinden doğru IP'yi seç.</li>
+              </ul>
+            </details>
+            <details>
+              <summary>OBS bağlanmıyor</summary>
+              <p>OBS'te WebSocket sunucusunun açık olduğunu, portun 4455 olduğunu ve şifreyi doğru kopyaladığını kontrol et. OBS 28'den eskiyse güncelle.</p>
+            </details>
+            <details>
+              <summary>Twitch'te abone sayısı ya da anket çalışmıyor</summary>
+              <p>Bu özellikler Twitch'te yalnızca Affiliate ve Partner kanallarda vardır. "Bazı izinler eksik" uyarısı görüyorsan bağlantıyı kesip yeniden bağlan.</p>
+            </details>
+            <details>
+              <summary>YouTube bağlantısı birkaç günde bir kopuyor</summary>
+              <p>Google'daki uygulaman "Test" modunda olduğu için oturum 7 günde bir yenilenmelidir. Kanalını yeniden bağla; kendi kullanımın için doğrulama gerekmez.</p>
+            </details>
+            <details>
+              <summary>CS2'den veri gelmiyor</summary>
+              <p>Oyun Telemetrisi modülünün açık olduğunu kontrol et, CS2 bağlantı dosyasını kur ve CS2'yi kapatıp yeniden aç. Kart "CS2 BULUNAMADI" diyorsa Steam kütüphanen farklı bir sürücüde olabilir.</p>
+            </details>
+            <details>
+              <summary>Ekran okuma yanlış değer gösteriyor</summary>
+              <p>Oyunu pencereli tam ekranda aç, barı dolu iken yeniden işaretle ve kutuyu çerçeve olmadan barın içine çiz. Oyunun arayüz ölçeğini ya da çözünürlüğünü değiştirdiysen kutuları yeniden çiz.</p>
+            </details>
+            <details>
+              <summary>Telefonda tuşlar bilgisayardakinden farklı diziliyor</summary>
+              <p><a href="#izgara">Bağlı cihaz ekranına göre</a> anahtarını aç. Düzen telefonun gerçek ekranına göre kurulur ve iki tarafta aynı görünür.</p>
+            </details>
+            <details>
+              <summary>Bir butona bastığımda ne olduğunu görmek istiyorum</summary>
+              <p><span class="path">Geliştirici araçları</span> her butondan, otomasyondan ve telefondan gelen işlemin geçmişini ve hatalarını gösterir.</p>
+            </details>
+          </div>
+          <p class="g-more">Cevabını bulamadın mı? <a href="./#sss">Sık sorulan sorulara</a> bak ya da <a href="https://www.instagram.com/whitecloudworks/" rel="noopener">Instagram</a>'dan yaz.</p>
+        </section>
+
+      </div>
+    </div>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap foot-row">
+      <span>© <span id="year">2026</span> TikDeck</span>
+      <span class="foot-links">
+        <a href="./">Ana sayfa</a>
+        <a href="https://github.com/eraser25" rel="noopener">GitHub</a>
+        <a href="https://www.instagram.com/whitecloudworks/" rel="noopener">Instagram</a>
+      </span>
+    </div>
+  </footer>
+
+  <script src="assets/js/guide.js?v=20261202-1" defer></script>
+</body>
+</html>
