@@ -1,624 +1,307 @@
 <!DOCTYPE html>
-<html lang="tr" data-theme="dark">
+<html lang="tr">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>TikDeck — Bilgisayarını telefonundan kontrol et | Resmî İndirme</title>
-  <meta name="description" content="TikDeck ile bilgisayarını telefonundan veya tabletinden kontrol et. Yayınlarını yönet, sesi ayarla, uygulamaları çalıştır ve tüm iş akışını tek bir kontrol panelinde birleştir. Windows için resmî indirme sayfası.">
-  <meta name="keywords" content="TikDeck, stream deck alternatifi, telefondan bilgisayar kontrolü, OBS kontrol, makro paneli, ses mikseri, Windows">
-  <meta name="author" content="whitecloudworks">
-  <meta name="theme-color" content="#07070a">
-  <meta name="color-scheme" content="dark">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TikDeck — Telefonun, bilgisayarının kumandası | Resmî İndirme</title>
+  <meta name="description" content="TikDeck telefonunu bilgisayarın için dokunmatik bir kumandaya çevirir: yayın, oyun HUD, DJ mikser, yapay zeka kotaları, ses ve kısayollar. Windows için ücretsiz indir.">
+  <meta name="theme-color" content="#EDF0F5">
   <link rel="canonical" href="https://tikdeck.download/">
   <link rel="alternate" hreflang="tr" href="https://tikdeck.download/">
   <link rel="alternate" hreflang="en" href="https://tikdeck.download/?lang=en">
   <link rel="alternate" hreflang="x-default" href="https://tikdeck.download/">
-
-  <!-- Open Graph / Twitter -->
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="TikDeck">
-  <meta property="og:title" content="TikDeck — Your PC. Your Control.">
-  <meta property="og:description" content="Bilgisayarını telefonundan kontrol et. Yayın, ses, uygulamalar ve iş akışların tek bir kontrol panelinde.">
+  <meta property="og:title" content="TikDeck — Telefonun, bilgisayarının kumandası">
+  <meta property="og:description" content="Yayın, oyun HUD, DJ mikser, yapay zeka kotaları ve kısayollar — telefonundan.">
   <meta property="og:url" content="https://tikdeck.download/">
   <meta property="og:image" content="https://tikdeck.download/assets/images/og/og-image.png">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta property="og:locale" content="tr_TR">
-  <meta property="og:locale:alternate" content="en_US">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="TikDeck — Your PC. Your Control.">
-  <meta name="twitter:description" content="Bilgisayarını telefonundan kontrol et.">
-  <meta name="twitter:image" content="https://tikdeck.download/assets/images/og/og-image.png">
-
-  <!-- Icons -->
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
   <link rel="apple-touch-icon" href="/assets/images/brand/apple-touch-icon.png">
   <link rel="manifest" href="/site.webmanifest">
-
-  <link rel="preload" href="/assets/images/brand/tikdeck-icon-128.webp" as="image" type="image/webp">
-  <link rel="stylesheet" href="/assets/css/style.css?v=20261130-1">
-
+  <link rel="preload" href="assets/fonts/bricolage-grotesque-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/style.css?v=20261202-1">
+  <link rel="preload" as="image" href="assets/images/app/hero-desktop.webp">
   <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
-    "name": "TikDeck",
-    "operatingSystem": "Windows 10, Windows 11",
-    "applicationCategory": "UtilitiesApplication",
-    "description": "Bilgisayarını telefonundan veya tabletinden kontrol etmeni sağlayan kontrol paneli uygulaması.",
-    "url": "https://tikdeck.download/",
-    "image": "https://tikdeck.download/assets/images/og/og-image.png",
-    "author": { "@type": "Organization", "name": "whitecloudworks", "url": "https://www.instagram.com/whitecloudworks/" }
-  }
+  {"@context":"https://schema.org","@type":"SoftwareApplication","name":"TikDeck","operatingSystem":"Windows 10, Windows 11, Android","applicationCategory":"UtilitiesApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"TRY"},"url":"https://tikdeck.download/"}
   </script>
-
-  <script src="/assets/js/site-config.js?v=20261130-1" defer></script>
-  <script src="/assets/js/i18n.js?v=20261130-1" defer></script>
-  <script src="/assets/js/main.js?v=20261130-1" defer></script>
 </head>
 <body>
-  <!-- ============ SVG ICON SPRITE ============ -->
-  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
-    <defs>
-      <linearGradient id="g-brand" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a78bfa"/><stop offset="1" stop-color="#38bdf8"/></linearGradient>
-    </defs>
-    <symbol id="i-profiles" viewBox="0 0 24 24"><path d="M12 3 3 8l9 5 9-5-9-5Z"/><path d="m3 13 9 5 9-5"/><path d="m3 17.5 9 5 9-5" opacity=".5"/></symbol>
-    <symbol id="i-obs" viewBox="0 0 24 24"><circle cx="12" cy="12" r="2.5"/><path d="M5.6 5.6a9 9 0 0 0 0 12.8M18.4 5.6a9 9 0 0 1 0 12.8M8.5 8.5a5 5 0 0 0 0 7M15.5 8.5a5 5 0 0 1 0 7"/></symbol>
-    <symbol id="i-mixer" viewBox="0 0 24 24"><path d="M6 4v16M12 4v16M18 4v16"/><rect x="4" y="13" width="4" height="3" rx="1"/><rect x="10" y="7" width="4" height="3" rx="1"/><rect x="16" y="15" width="4" height="3" rx="1"/></symbol>
-    <symbol id="i-telemetry" viewBox="0 0 24 24"><path d="M3.5 17a8.5 8.5 0 1 1 17 0"/><path d="m12 17 4-5.5"/><circle cx="12" cy="17" r="1.4"/><path d="M7 12.5l1 .8M12 8.5v1.3"/></symbol>
-    <symbol id="i-widgets" viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="5" rx="2"/><rect x="13" y="10" width="8" height="11" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/></symbol>
-    <symbol id="i-code" viewBox="0 0 24 24"><path d="m8 8-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/></symbol>
-    <symbol id="i-gamepad" viewBox="0 0 24 24"><path d="M7.5 6h9A5.5 5.5 0 0 1 22 11.5v1.8a3.7 3.7 0 0 1-6.7 2.2L14.5 14h-5l-.8 1.5A3.7 3.7 0 0 1 2 13.3v-1.8A5.5 5.5 0 0 1 7.5 6Z"/><path d="M6.5 10v3M5 11.5h3"/><circle cx="15.5" cy="10.5" r=".6"/><circle cx="17.5" cy="12.5" r=".6"/></symbol>
-    <symbol id="i-brush" viewBox="0 0 24 24"><path d="M19.5 3.5 10 13l1.5 1.5L21 5a1 1 0 0 0-1.5-1.5Z"/><path d="M9.5 14.5c-2 0-3.5 1.4-3.5 3.3 0 1-.7 1.9-2 2.2 3.7 1.3 7.5 0 7.5-3.5Z"/></symbol>
-    <symbol id="i-system" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></symbol>
-    <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 7.5A2.5 2.5 0 0 1 5.5 5H9l2 2h7.5A2.5 2.5 0 0 1 21 9.5v7a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 16.5Z"/></symbol>
-    <symbol id="i-edu" viewBox="0 0 24 24"><path d="m2 9 10-5 10 5-10 5Z"/><path d="M6 11v5c3 2 9 2 12 0v-5M22 9v5"/></symbol>
-    <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11 12 4l9 7"/><path d="M5 9.5V20h14V9.5"/><path d="M12 13.5a2 2 0 1 0 0 .01M9.5 17.5h5"/></symbol>
-    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></symbol>
-    <symbol id="i-windows" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M3 5.3 10.4 4.3v7.1H3Zm8.4-1.1L21 3v8.4h-9.6ZM3 12.6h7.4v7.1L3 18.7Zm8.4 0H21V21l-9.6-1.3Z"/></symbol>
-    <symbol id="i-android" viewBox="0 0 24 24"><path d="M5 10a7 7 0 0 1 14 0v7H5Z"/><path d="M7.5 4.5 9 7M16.5 4.5 15 7"/><circle cx="9.5" cy="9.5" r=".6"/><circle cx="14.5" cy="9.5" r=".6"/></symbol>
-    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
-    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
-    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
-    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
-    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.7 5.6 3.7 9s-1.2 6.4-3.7 9c-2.5-2.6-3.7-5.6-3.7-9S9.5 5.6 12 3Z"/></symbol>
-    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
-    <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2.5"/><circle cx="9" cy="9.5" r="1.6"/><path d="m21 15.5-4.5-4.5L7 20"/></symbol>
-    <symbol id="i-play" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M10 8.5v7l5.5-3.5Z"/></symbol>
-    <symbol id="i-qr" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="6" height="6" rx="1"/><rect x="14.5" y="3.5" width="6" height="6" rx="1"/><rect x="3.5" y="14.5" width="6" height="6" rx="1"/><path d="M14.5 14.5h2.5v2.5M20.5 14.5v.01M17 20.5h3.5V18M14.5 20.5v.01"/></symbol>
-    <symbol id="i-wifi" viewBox="0 0 24 24"><path d="M2.5 9a14 14 0 0 1 19 0M5.5 12.5a9.5 9.5 0 0 1 13 0M8.7 16a5 5 0 0 1 6.6 0"/><circle cx="12" cy="19.2" r=".8"/></symbol>
-    <symbol id="i-usb" viewBox="0 0 24 24"><path d="M12 3v15"/><circle cx="12" cy="19.5" r="1.8"/><path d="M12 14 7 10.5V8M12 11.5l5-3V6.5"/><rect x="5.6" y="6" width="2.8" height="2.4" rx=".4"/><circle cx="17" cy="5.6" r="1.1"/><path d="M10.2 5 12 3l1.8 2"/></symbol>
-    <symbol id="i-cloud" viewBox="0 0 24 24"><path d="M7 18.5a4.5 4.5 0 0 1-.6-9 6 6 0 0 1 11.5 1.6A3.8 3.8 0 0 1 17.5 18.5Z"/></symbol>
-    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 4.5 6v5.5c0 4.6 3.1 8.2 7.5 9.5 4.4-1.3 7.5-4.9 7.5-9.5V6Z"/><path d="m9 12 2.2 2.2L15.5 10"/></symbol>
-    <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 3 5 13.5h6L10 21l8-10.5h-6Z"/></symbol>
-    <symbol id="i-user-off" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M5 20a7 7 0 0 1 14 0"/></symbol>
-    <symbol id="i-github" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 2.5a9.5 9.5 0 0 0-3 18.5c.5.1.7-.2.7-.5v-1.7c-2.7.6-3.2-1.2-3.2-1.2-.4-1.1-1.1-1.4-1.1-1.4-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.3 1.1 2.9.8.1-.6.3-1.1.6-1.3-2.1-.2-4.4-1.1-4.4-4.7 0-1 .4-1.9 1-2.6-.1-.2-.4-1.2.1-2.5 0 0 .8-.3 2.6 1a9 9 0 0 1 4.8 0c1.8-1.3 2.6-1 2.6-1 .5 1.3.2 2.3.1 2.5.6.7 1 1.5 1 2.6 0 3.7-2.3 4.5-4.4 4.7.3.3.7.9.7 1.8v2.6c0 .3.2.6.7.5A9.5 9.5 0 0 0 12 2.5Z"/></symbol>
-    <symbol id="i-instagram" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".7" fill="currentColor"/></symbol>
-    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></symbol>
-    <symbol id="i-external" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v4.5A1.5 1.5 0 0 1 16.5 20h-11A1.5 1.5 0 0 1 4 18.5v-11A1.5 1.5 0 0 1 5.5 6H10"/></symbol>
-  </svg>
+  <a class="skip" href="#icerik" data-i18n="a11y.skip">İçeriğe geç</a>
 
-  <a class="skip-link" href="#main" data-i18n="a11y.skip">İçeriğe geç</a>
-
-  <!-- ============ HEADER ============ -->
-  <header class="site-header" id="top">
-    <div class="container header-inner">
-      <a class="brand" href="#top" aria-label="TikDeck ana sayfa">
-        <img src="/assets/images/brand/tikdeck-icon-128.webp" width="34" height="34" alt="" decoding="async">
+  <header class="top">
+    <div class="wrap top-row">
+      <a class="brand" href="#" aria-label="TikDeck ana sayfa">
+        <img src="assets/images/brand/tikdeck-icon-128.webp" width="30" height="30" alt="">
         <span>TikDeck</span>
       </a>
-
-      <nav class="main-nav" id="main-nav" aria-label="Ana menü">
-        <ul>
-          <li><a href="#ozellikler" data-i18n="nav.features">Özellikler</a></li>
-          <li><a href="#entegrasyonlar" data-i18n="nav.integrations">Entegrasyonlar</a></li>
-          <li><a href="#nasil-calisir" data-i18n="nav.how">Nasıl Çalışır?</a></li>
-          <li><a href="#sss" data-i18n="nav.faq">SSS</a></li>
-        </ul>
+      <nav class="nav" id="nav" aria-label="Ana menü">
+        <a href="#modlar" data-i18n="nav.modes">Ne yapar</a>
+        <a href="#yeni" data-i18n="nav.new">Bu sürümde</a>
+        <a href="#telefon" data-i18n="nav.fit">Telefonuna göre</a>
+        <a href="#pro" data-i18n="nav.pro">Ücretsiz ve PRO</a>
+        <a href="#sss" data-i18n="nav.faq">SSS</a>
       </nav>
-
-      <div class="header-actions">
-        <div class="lang-switch">
-          <button class="icon-btn lang-btn" type="button" aria-haspopup="listbox" aria-expanded="false" aria-controls="lang-menu" aria-label="Dil seçimi" data-i18n-aria="a11y.language">
-            <svg class="ic" aria-hidden="true"><use href="#i-globe"/></svg>
-            <span class="lang-current">TR</span>
-          </button>
-          <ul class="lang-menu" id="lang-menu" role="listbox" aria-label="Dil" hidden>
-            <li role="option" tabindex="-1" data-lang="tr" aria-selected="true">Türkçe</li>
-            <li role="option" tabindex="-1" data-lang="en" aria-selected="false">English</li>
-          </ul>
-        </div>
-        <a class="btn btn-primary btn-sm header-cta" href="#indir">
-          <svg class="ic" aria-hidden="true"><use href="#i-download"/></svg>
-          <span data-i18n="nav.download">İndir</span>
-        </a>
-        <button class="icon-btn menu-toggle" type="button" aria-controls="mobile-menu" aria-expanded="false" aria-label="Menüyü aç" data-i18n-aria="a11y.menu">
-          <svg class="ic ic-open" aria-hidden="true"><use href="#i-menu"/></svg>
-          <svg class="ic ic-close" aria-hidden="true"><use href="#i-close"/></svg>
+      <div class="top-actions">
+        <button type="button" class="lang" id="lang-toggle" aria-label="Dili değiştir" data-i18n-aria="a11y.language">EN</button>
+        <a class="btn btn-small" href="#indir" data-i18n="nav.download">İndir</a>
+        <button type="button" class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="nav" aria-label="Menüyü aç" data-i18n-aria="a11y.menu">
+          <span></span><span></span>
         </button>
       </div>
     </div>
-
-    <div class="mobile-menu" id="mobile-menu" hidden>
-      <nav aria-label="Mobil menü">
-        <a href="#ozellikler" data-i18n="nav.features">Özellikler</a>
-        <a href="#entegrasyonlar" data-i18n="nav.integrations">Entegrasyonlar</a>
-        <a href="#nasil-calisir" data-i18n="nav.how">Nasıl Çalışır?</a>
-        <a href="#sss" data-i18n="nav.faq">SSS</a>
-        <a class="btn btn-primary" href="#indir">
-          <svg class="ic" aria-hidden="true"><use href="#i-windows"/></svg>
-          <span data-i18n="hero.ctaDownload">Windows İçin İndir</span>
-        </a>
-      </nav>
-    </div>
   </header>
 
-  <main id="main">
-    <!-- ============ HERO ============ -->
+  <main id="icerik">
+    <!-- HERO: telefondaki tuşa bas, bilgisayar ekranı değişsin -->
     <section class="hero" aria-labelledby="hero-title">
-      <div class="hero-bg" aria-hidden="true"></div>
-      <div class="container hero-inner">
-        <div class="hero-copy reveal">
-          <p class="eyebrow"><span class="dot" aria-hidden="true"></span><span data-i18n="hero.eyebrow">Telefonun artık bir kontrol paneli</span></p>
-          <h1 id="hero-title" class="hero-title">Your PC.<br><span class="grad-text">Your Control.</span></h1>
-          <p class="hero-lead" data-i18n="hero.lead">Bilgisayarını telefonundan kontrol et. Yayınlarını yönet, sesini ayarla, uygulamalarını çalıştır ve tüm iş akışını tek bir kontrol panelinde birleştir.</p>
-          <div class="hero-ctas">
-            <a class="btn btn-primary btn-lg" href="#indir">
-              <svg class="ic" aria-hidden="true"><use href="#i-windows"/></svg>
-              <span data-i18n="hero.ctaDownload">Windows İçin İndir</span>
-            </a>
-            <a class="btn btn-ghost btn-lg" href="#ozellikler">
-              <span data-i18n="hero.ctaFeatures">Özellikleri Keşfet</span>
-              <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg>
-            </a>
+      <div class="wrap hero-copy">
+        <h1 id="hero-title" data-i18n="hero.title">Telefonun, bilgisayarının kumandası.</h1>
+        <p class="hero-lead" data-i18n="hero.lead">Yayını yönet, oyunun canını takip et, iki deck’le mix yap, yapay zeka kotanı izle. Hepsi cebindeki ekrandan, tek dokunuşla.</p>
+        <div class="hero-cta">
+          <a class="btn btn-primary dl-win" href="#indir" id="hero-dl">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5.5 10 4.5v7H3zm8-1.2L21 3v8.5H11zM3 12.5h7v7l-7-1zm8 0h10V21l-10-1.4z"/></svg>
+            <span data-i18n="hero.download">Windows için ücretsiz indir</span>
+          </a>
+          <span class="hero-meta" id="hero-meta" data-i18n="hero.meta">Windows 10 ve 11 için. Telefonda Android uygulaması ya da herhangi bir tarayıcı.</span>
+        </div>
+      </div>
+
+      <div class="wrap rig" id="rig">
+        <div class="rig-phone" aria-label="Telefon kumandası" data-i18n-aria="rig.phone">
+          <div class="rig-phone-top"><span class="dot-live"></span><span data-i18n="rig.phoneTitle">Telefonun</span></div>
+          <div class="rig-pads" role="tablist" aria-label="Mod seç" data-i18n-aria="rig.modes" id="rig-pads"></div>
+          <p class="rig-hint" data-i18n="rig.hint">Bir tuşa bas</p>
+        </div>
+        <svg class="rig-wire" viewBox="0 0 100 20" preserveAspectRatio="none" aria-hidden="true">
+          <path id="wire-path" d="M0 10 C 30 10, 30 4, 50 10 S 70 16, 100 10" />
+          <circle id="wire-pulse" r="2.4" cx="0" cy="10" />
+        </svg>
+        <figure class="rig-screen">
+          <div class="screen-bezel">
+            <img id="rig-img" src="assets/images/app/hero-desktop.webp" width="1600" height="1000" alt="TikDeck yayın masası ekranı" fetchpriority="high">
           </div>
-          <ul class="hero-badges">
-            <li><svg class="ic" aria-hidden="true"><use href="#i-windows"/></svg><span data-i18n="hero.badge1">Windows 10 / 11</span></li>
-            <li><svg class="ic" aria-hidden="true"><use href="#i-user-off"/></svg><span data-i18n="hero.badge2">Hesap gerekmez</span></li>
-            <li><svg class="ic" aria-hidden="true"><use href="#i-bolt"/></svg><span data-i18n="hero.badge3">Yerel ağda anında tepki</span></li>
-          </ul>
-        </div>
-
-        <div class="hero-visual reveal" aria-label="Ürün görselleri">
-          <figure class="media-slot media-desktop" data-slot="heroDesktop"></figure>
-          <figure class="media-slot media-phone" data-slot="heroPhone"></figure>
-        </div>
+          <figcaption>
+            <strong id="rig-title">Yayın masası</strong>
+            <span id="rig-text">OBS sahneleri, canlı süre, bitrate ve kopan kare tek bakışta.</span>
+          </figcaption>
+        </figure>
       </div>
     </section>
 
-    <!-- ============ AUDIENCE STRIP ============ -->
-    <section class="audience" aria-label="Kimler için">
-      <div class="container">
-        <p class="audience-title" data-i18n="audience.title">Her iş akışı için hazır profiller</p>
-        <ul class="audience-list">
-          <li data-i18n="audience.streamer">Yayıncılar</li>
-          <li data-i18n="audience.dev">Geliştiriciler</li>
-          <li data-i18n="audience.gamer">Oyuncular</li>
-          <li data-i18n="audience.designer">Tasarımcılar</li>
-          <li data-i18n="audience.editor">Video editörleri</li>
-          <li data-i18n="audience.dj">DJ &amp; müzisyenler</li>
-          <li data-i18n="audience.teacher">Eğitmenler</li>
-          <li data-i18n="audience.social">Sosyal medya yöneticileri</li>
-          <li data-i18n="audience.office">Ofis çalışanları</li>
-        </ul>
-      </div>
-    </section>
-
-    <!-- ============ FEATURES ============ -->
-    <section class="section" id="ozellikler" aria-labelledby="features-title">
-      <div class="container">
-        <header class="section-head reveal">
-          <p class="kicker" data-i18n="features.kicker">Özellikler</p>
-          <h2 id="features-title" data-i18n="features.title">Tek panel. Sınırsız kontrol.</h2>
-          <p class="section-lead" data-i18n="features.lead">Yayından koda, oyundan akıllı eve kadar tüm araçlarını tek bir dokunmatik panelde topla.</p>
-        </header>
-
-        <div class="feature-grid">
-          <article class="feature-card reveal">
-            <span class="feature-icon"><svg class="ic" aria-hidden="true"><use href="#i-profiles"/></svg></span>
-            <h3>Smart Profiles</h3>
-            <p data-i18n="f.profiles">Açık olan uygulamaya göre doğru paneli otomatik getirir. Oyuna geçtiğinde oyun tuşları, editöre geçtiğinde kod kısayolları hazır.</p>
+    <!-- MODLAR -->
+    <section class="band" id="modlar" aria-labelledby="modes-title">
+      <div class="wrap">
+        <h2 id="modes-title" data-i18n="modes.title">Hangi işin varsa, ona göre bir masa</h2>
+        <p class="section-lead" data-i18n="modes.lead">TikDeck’te her iş için hazır bir profil var. Aç, istersen tuşları değiştir, kullanmaya başla.</p>
+        <div class="modes">
+          <article class="mode">
+            <h3 data-i18n="modes.stream.t">Yayıncılar</h3>
+            <p data-i18n="modes.stream.d">Sahne geçişi, mikrofon, kamera, klip kaydı ve acil durdur. Canlı süre, bitrate ve sohbet kartlarıyla birlikte.</p>
           </article>
-          <article class="feature-card reveal">
-            <span class="feature-icon"><svg class="ic" aria-hidden="true"><use href="#i-obs"/></svg></span>
-            <h3>OBS Studio Integration</h3>
-            <p data-i18n="f.obs">Sahne değiştir, yayını ve kaydı başlat, mikrofonu sustur, replay buffer kaydet. OBS WebSocket ile doğrudan ve anında.</p>
+          <article class="mode">
+            <h3 data-i18n="modes.game.t">Oyuncular</h3>
+            <p data-i18n="modes.game.d">Oyunun HUD’u ikinci ekranda: can, mermi, para, skor. Silah ve beceri tuşları dokunmatik.</p>
           </article>
-          <article class="feature-card reveal">
-            <span class="feature-icon"><svg class="ic" aria-hidden="true"><use href="#i-mixer"/></svg></span>
-            <h3>Advanced Audio Mixer</h3>
-            <p data-i18n="f.audio">Ana sesi ve her uygulamanın sesini ayrı ayrı yönet. Sürgüler, sessize alma ve soundboard parmağının ucunda.</p>
+          <article class="mode">
+            <h3 data-i18n="modes.dev.t">Yazılımcılar</h3>
+            <p data-i18n="modes.dev.d">Claude ve Codex’e tek dokunuşla test, commit, README ya da güvenlik taraması yaptır; kotanı izle.</p>
           </article>
-          <article class="feature-card reveal">
-            <span class="feature-icon"><svg class="ic" aria-hidden="true"><use href="#i-telemetry"/></svg></span>
-            <h3>Game Telemetry</h3>
-            <p data-i18n="f.telemetry">Yarış oyunlarından hız, devir, vites ve yakıt verisini canlı göster. Ping ve FPS gibi değerleri de takip et.</p>
+          <article class="mode">
+            <h3 data-i18n="modes.dj.t">DJ ve müzik</h3>
+            <p data-i18n="modes.dj.d">İki deck’li mikser, Spotify ve tarayıcı medyası, uygulama bazında ses seviyesi.</p>
           </article>
-          <article class="feature-card reveal">
-            <span class="feature-icon"><svg class="ic" aria-hidden="true"><use href="#i-widgets"/></svg></span>
-            <h3>Custom Widgets</h3>
-            <p data-i18n="f.widgets">Saat, sistem durumu, sayaçlar ve canlı göstergelerle panelini bir kontrol odasına dönüştür.</p>
-          </article>
-          <article class="feature-card reveal">
-            <span class="feature-icon"><svg class="ic" aria-hidden="true"><use href="#i-code"/></svg></span>
-            <h3>Developer Controls</h3>
-            <p data-i18n="f.dev">Git komutları, geliştirme sunucuları, Unity oynatma kısayolları ve terminal görevleri tek dokunuşta.</p>
-          </article>
-          <article class="feature-card reveal">
-            <span class="feature-icon"><svg class="ic" aria-hidden="true"><use href="#i-gamepad"/></svg></span>
-            <h3>Gamer Controls</h3>
-            <p data-i18n="f.gamer">Oyun içi makrolar, Discord kısayolları, ses ve kayıt kontrolleri oyundan çıkmadan elinin altında.</p>
-          </article>
-          <article class="feature-card reveal">
-            <span class="feature-icon"><svg class="ic" aria-hidden="true"><use href="#i-brush"/></svg></span>
-            <h3>Creative Applications</h3>
-            <p data-i18n="f.creative">Photoshop, Figma ve DaVinci Resolve gibi araçlar için hazır kısayol profilleriyle daha hızlı üret.</p>
-          </article>
-          <article class="feature-card reveal">
-            <span class="feature-icon"><svg class="ic" aria-hidden="true"><use href="#i-system"/></svg></span>
-            <h3>System Controls</h3>
-            <p data-i18n="f.system">Uygulama başlat, pencere yönet, medya tuşlarını kullan, ekranı kilitle. Windows senin komutunda.</p>
-          </article>
-          <article class="feature-card reveal">
-            <span class="feature-icon"><svg class="ic" aria-hidden="true"><use href="#i-folder"/></svg></span>
-            <h3>File Management</h3>
-            <p data-i18n="f.files">Sık kullandığın klasörleri ve dosyaları anında aç, projelerine tek dokunuşla ulaş.</p>
-          </article>
-          <article class="feature-card reveal">
-            <span class="feature-icon"><svg class="ic" aria-hidden="true"><use href="#i-edu"/></svg></span>
-            <h3>Education &amp; Social Media</h3>
-            <p data-i18n="f.edu">Ders sunumlarını yönet, içerik araçlarına hızla geç. Eğitmenler ve içerik üreticileri için hazır profiller.</p>
-          </article>
-          <article class="feature-card reveal">
-            <span class="feature-icon"><svg class="ic" aria-hidden="true"><use href="#i-home"/></svg></span>
-            <h3>Smart Home Integrations</h3>
-            <p data-i18n="f.home">Philips Hue, Home Assistant, Nanoleaf ve OpenRGB ile ışıklarını ve odanın atmosferini panelden kontrol et.</p>
+          <article class="mode">
+            <h3 data-i18n="modes.office.t">Ofis ve günlük</h3>
+            <p data-i18n="modes.office.d">Uygulama aç, klasöre git, kısayol gönder, ekranı kilitle. Açık uygulamaya göre profil kendiliğinden değişir.</p>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- ============ SHOWCASE ============ -->
-    <section class="section section-alt" aria-labelledby="showcase-title">
-      <div class="container">
-        <header class="section-head reveal">
-          <p class="kicker" data-i18n="showcase.kicker">İş başında</p>
-          <h2 id="showcase-title" data-i18n="showcase.title">Yayında, işte ve oyunda aynı akıcılık</h2>
-        </header>
-
-        <div class="showcase">
-          <div class="showcase-copy reveal">
-            <h3 data-i18n="showcase.s1title">Yayınını tek elle yönet</h3>
-            <p data-i18n="showcase.s1text">Sahne geçişleri, mikrofon, kayıt ve müzik aynı ekranda. Klavyeye uzanmadan, yayının akışını bozmadan.</p>
-            <ul class="check-list">
-              <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="showcase.s1a">OBS sahne ve kaynak kontrolü</span></li>
-              <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="showcase.s1b">Uygulama bazlı ses mikseri</span></li>
-              <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="showcase.s1c">Spotify ve soundboard</span></li>
-            </ul>
+    <!-- BU SÜRÜMDE -->
+    <section class="band band-ink" id="yeni" aria-labelledby="new-title">
+      <div class="wrap">
+        <h2 id="new-title" data-i18n="new.title">Bu sürümde neler var</h2>
+        <p class="section-lead" data-i18n="new.lead">Son güncellemede gelen beş büyük yenilik. Görüntüler uygulamanın kendisinden.</p>
+        <div class="explorer">
+          <div class="explorer-tabs" role="tablist" aria-label="Yenilikler" data-i18n-aria="new.tabs" id="explorer-tabs"></div>
+          <div class="explorer-panel" id="explorer-panel" role="tabpanel" tabindex="0">
+            <div class="explorer-shots">
+              <img id="ex-img" src="assets/images/app/dj-vinyl.webp" width="1600" height="1000" alt="" loading="lazy">
+              <button type="button" class="ex-swap" id="ex-swap" hidden data-i18n="new.other">Diğer ekranı göster</button>
+            </div>
+            <div class="explorer-text">
+              <h3 id="ex-title"></h3>
+              <p id="ex-lead"></p>
+              <ul id="ex-points"></ul>
+            </div>
           </div>
-          <figure class="media-slot media-wide reveal" data-slot="showcaseStream"></figure>
-        </div>
-
-        <div class="showcase showcase-reverse">
-          <div class="showcase-copy reveal">
-            <h3 data-i18n="showcase.s2title">Panel, çalıştığın uygulamaya uyum sağlar</h3>
-            <p data-i18n="showcase.s2text">Smart Profiles öndeki uygulamayı algılar ve ilgili sayfayı açar. Her meslek için hazır paketlerle dakikalar içinde başla.</p>
-            <ul class="check-list">
-              <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="showcase.s2a">Otomatik profil geçişi</span></li>
-              <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="showcase.s2b">Hazır meslek paketleri</span></li>
-              <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="showcase.s2c">Sürükle-bırak buton düzeni</span></li>
-            </ul>
-          </div>
-          <figure class="media-slot media-wide reveal" data-slot="showcaseWork"></figure>
-        </div>
-
-        <div class="video-wrap reveal">
-          <div class="video-slot" id="video-slot"></div>
         </div>
       </div>
     </section>
 
-    <!-- ============ HOW IT WORKS ============ -->
-    <section class="section" id="nasil-calisir" aria-labelledby="how-title">
-      <div class="container">
-        <header class="section-head reveal">
-          <p class="kicker" data-i18n="how.kicker">Nasıl çalışır?</p>
-          <h2 id="how-title" data-i18n="how.title">Üç adımda kontrol sende</h2>
-          <p class="section-lead" data-i18n="how.lead">Kurulum birkaç dakika sürer. Hesap açmana gerek yok.</p>
-        </header>
+    <!-- TELEFONUNA GÖRE -->
+    <section class="band" id="telefon" aria-labelledby="fit-title">
+      <div class="wrap fit">
+        <div class="fit-copy">
+          <h2 id="fit-title" data-i18n="fit.title">Bilgisayarda ne dizersen, telefonda o</h2>
+          <p data-i18n="fit.lead">Telefon bağlanınca ekran boyutunu TikDeck’e bildirir. “Bağlı cihaz ekranına göre” açıkken bilgisayardaki ızgara telefonun ekranına döner: kaç sütun seçersen o kadar satır sığar, sığmayanlar yeni sayfaya geçer.</p>
+          <div class="seg" role="radiogroup" aria-label="Sütun sayısı" data-i18n-aria="fit.cols" id="fit-seg"></div>
+          <p class="fit-readout" id="fit-readout" aria-live="polite"></p>
+          <p class="fit-note" data-i18n="fit.note">Kapatınca ızgara serbest kalır; istediğin kadar tuş eklersin. Ücretsiz planda da var.</p>
+        </div>
+        <div class="fit-demo" aria-hidden="true">
+          <div class="mini-phone">
+            <div class="mini-grid" id="fit-grid"></div>
+            <div class="mini-dots" id="fit-dots"></div>
+          </div>
+          <img class="fit-shot" src="assets/images/app/fit-portrait.webp" width="1600" height="1000" alt="" loading="lazy">
+        </div>
+      </div>
+    </section>
 
+    <!-- NASIL -->
+    <section class="band band-soft" id="nasil" aria-labelledby="how-title">
+      <div class="wrap">
+        <h2 id="how-title" data-i18n="how.title">Üç adımda hazır</h2>
         <ol class="steps">
-          <li class="step reveal">
-            <figure class="media-slot media-step" data-slot="stepInstall"></figure>
-            <div class="step-body">
-              <span class="step-num" aria-hidden="true">01</span>
-              <h3 data-i18n="how.s1title">Bilgisayarına kur</h3>
-              <p data-i18n="how.s1text">TikDeck'i Windows bilgisayarına indir ve kur. Uygulama arka planda küçük bir yerel sunucu çalıştırır.</p>
-            </div>
+          <li>
+            <img src="assets/images/how-it-works/stepInstall.webp" alt="TikDeck Windows kurulumu" loading="lazy">
+            <h3 data-i18n="how.1.t">Bilgisayara kur</h3>
+            <p data-i18n="how.1.d">Kurulum dosyasını indir ve çalıştır. Hesap açman gerekmez.</p>
           </li>
-          <li class="step reveal">
-            <figure class="media-slot media-step" data-slot="stepConnect"></figure>
-            <div class="step-body">
-              <span class="step-num" aria-hidden="true">02</span>
-              <h3 data-i18n="how.s2title">Telefonunu veya tabletini bağla</h3>
-              <p data-i18n="how.s2text">Ekrandaki QR kodu okut ya da USB ile bağlan. Panel tarayıcıda veya Android uygulamasında açılır.</p>
-            </div>
+          <li>
+            <img src="assets/images/how-it-works/stepConnect.webp" alt="Telefonu QR, USB veya uzak bağlantıyla eşleştirme" loading="lazy">
+            <h3 data-i18n="how.2.t">Telefonu eşleştir</h3>
+            <p data-i18n="how.2.d">QR kodu okut. Aynı Wi-Fi, USB kablosu ya da uzak bağlantı, hangisi uygunsa.</p>
           </li>
-          <li class="step reveal">
-            <figure class="media-slot media-step" data-slot="stepControl"></figure>
-            <div class="step-body">
-              <span class="step-num" aria-hidden="true">03</span>
-              <h3 data-i18n="how.s3title">Panelini oluştur, kontrol et</h3>
-              <p data-i18n="how.s3text">Butonlarını, sayfalarını ve widget'larını düzenle. Dokun, bilgisayarın anında tepki versin.</p>
-            </div>
+          <li>
+            <img src="assets/images/app/phone-land.webp" alt="Telefonda TikDeck yayın paneli" loading="lazy">
+            <h3 data-i18n="how.3.t">Dokun</h3>
+            <p data-i18n="how.3.d">Hazır profillerden birini seç ya da kendi tuşlarını yap. Değişiklik telefona anında gider.</p>
           </li>
         </ol>
+      </div>
+    </section>
 
-        <div class="connect-modes reveal">
-          <h3 class="connect-title" data-i18n="how.modesTitle">Bağlantı seçenekleri</h3>
-          <ul>
-            <li><span class="cm-icon"><svg class="ic" aria-hidden="true"><use href="#i-qr"/></svg></span><div><strong data-i18n="how.m1">QR ile yerel ağ</strong><span data-i18n="how.m1d">Aynı Wi-Fi ağında saniyeler içinde eşleş.</span></div></li>
-            <li><span class="cm-icon"><svg class="ic" aria-hidden="true"><use href="#i-usb"/></svg></span><div><strong data-i18n="how.m2">USB kablo (ADB)</strong><span data-i18n="how.m2d">Wi-Fi olmadan, kablo ile kararlı bağlantı.</span></div></li>
-            <li><span class="cm-icon"><svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg></span><div><strong data-i18n="how.m3">HTTPS köprü</strong><span data-i18n="how.m3d">Tarayıcı izinleri gereken özellikler için güvenli bağlantı.</span></div></li>
-            <li><span class="cm-icon"><svg class="ic" aria-hidden="true"><use href="#i-cloud"/></svg></span><div><strong data-i18n="how.m4">Uzak ağ</strong><span data-i18n="how.m4d">Kendi VPN veya tünel çözümünle farklı ağlardan bağlan.</span></div></li>
-          </ul>
+    <!-- ENTEGRASYONLAR -->
+    <section class="band" id="entegrasyonlar" aria-labelledby="int-title">
+      <div class="wrap">
+        <h2 id="int-title" data-i18n="int.title">Kullandığın araçlarla konuşur</h2>
+        <div class="int-tools">
+          <label class="search">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+            <input type="search" id="int-search" placeholder="Ara: OBS, Spotify, Claude…" data-i18n-placeholder="int.search" aria-label="Entegrasyon ara">
+          </label>
+          <div class="chips" id="int-filters" role="group" aria-label="Kategori">
+            <button type="button" data-f="all" aria-pressed="true" data-i18n="int.all">Hepsi</button>
+            <button type="button" data-f="stream" aria-pressed="false" data-i18n="int.stream">Yayın</button>
+            <button type="button" data-f="game" aria-pressed="false" data-i18n="int.game">Oyun</button>
+            <button type="button" data-f="media" aria-pressed="false" data-i18n="int.media">Müzik ve ses</button>
+            <button type="button" data-f="ai" aria-pressed="false" data-i18n="int.ai">Yapay zeka</button>
+            <button type="button" data-f="system" aria-pressed="false" data-i18n="int.system">Sistem</button>
+          </div>
+        </div>
+        <ul class="int-list" id="int-list"></ul>
+        <p class="int-empty" id="int-empty" hidden data-i18n="int.empty">Bu aramayla eşleşen entegrasyon yok. Kısayol ve makrolarla hemen her uygulamayı yine de kontrol edebilirsin.</p>
+      </div>
+    </section>
+
+    <!-- PRO -->
+    <section class="band band-soft" id="pro" aria-labelledby="pro-title">
+      <div class="wrap">
+        <h2 id="pro-title" data-i18n="pro.title">Ücretsiz başla, gerekince PRO’ya geç</h2>
+        <div class="period" role="radiogroup" aria-label="Ödeme dönemi" data-i18n-aria="pro.period" id="pro-period">
+          <button type="button" role="radio" aria-checked="false" data-p="m" data-i18n="pro.m">Aylık</button>
+          <button type="button" role="radio" aria-checked="true" data-p="y" data-i18n="pro.y">Yıllık</button>
+          <button type="button" role="radio" aria-checked="false" data-p="l" data-i18n="pro.l">Ömür boyu</button>
+        </div>
+        <div class="plans">
+          <div class="plan">
+            <h3 data-i18n="pro.free">Ücretsiz</h3>
+            <p class="price"><span>0 ₺</span></p>
+            <ul>
+              <li data-i18n="pro.f1">Klasör başına 6 tuş, 1 ana profil</li>
+              <li data-i18n="pro.f2">Oynat / durdur, sonraki şarkı, ses ve mikrofon</li>
+              <li data-i18n="pro.f3">Klavye kısayolu ve klasör açma</li>
+              <li data-i18n="pro.f4">Wi-Fi ile bağlantı</li>
+              <li data-i18n="pro.f5">1 oyun için ekran okuma</li>
+              <li data-i18n="pro.f6">Bağlı cihaz ekranına göre düzen</li>
+            </ul>
+          </div>
+          <div class="plan plan-pro">
+            <h3>TikDeck PRO</h3>
+            <p class="price"><span id="pro-price">699 ₺</span> <small id="pro-unit" data-i18n="pro.unitY">/ yıl</small></p>
+            <p class="price-note" id="pro-note" data-i18n="pro.noteY">Aylık 58 ₺’ye gelir.</p>
+            <ul>
+              <li data-i18n="pro.p1">Sınırsız tuş, klasör ve profil</li>
+              <li data-i18n="pro.p2">Yayın otomasyonları: Discord duyurusu, komutlar, moderasyon</li>
+              <li data-i18n="pro.p3">DJ mikser: iki deck, döngü, hot cue, kayıt</li>
+              <li data-i18n="pro.p4">Yapay zeka stüdyosu ve 25 kod eylemi, MCP sunucusu</li>
+              <li data-i18n="pro.p5">Oyun HUD ve sınırsız ekran okuma profili</li>
+              <li data-i18n="pro.p6">OBS, Twitch, YouTube, Kick ve tüm eylem kategorileri</li>
+              <li data-i18n="pro.p7">Betikler, otomasyon kuralları, USB ile gecikmesiz bağlantı</li>
+            </ul>
+            <p class="plan-foot" data-i18n="pro.foot">PRO uygulamanın içinden alınır.</p>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- ============ INTEGRATIONS ============ -->
-    <section class="section section-alt" id="entegrasyonlar" aria-labelledby="int-title">
-      <div class="container">
-        <header class="section-head reveal">
-          <p class="kicker" data-i18n="int.kicker">Entegrasyonlar</p>
-          <h2 id="int-title" data-i18n="int.title">Kullandığın araçlarla birlikte çalışır</h2>
-          <p class="section-lead" data-i18n="int.lead">Bazı uygulamalara doğrudan bağlanır, bazılarını hazır kısayol profilleriyle yönetir. Yeni entegrasyonlar sürekli ekleniyor.</p>
-        </header>
-
-        <ul class="status-legend reveal" aria-label="Durum açıklamaları">
-          <li><span class="status status-native" data-i18n="int.native">Yerleşik</span><span data-i18n="int.nativeD">Uygulamaya doğrudan bağlanır</span></li>
-          <li><span class="status status-shortcut" data-i18n="int.shortcut">Kısayol profili</span><span data-i18n="int.shortcutD">Hazır klavye kısayollarıyla çalışır</span></li>
-          <li><span class="status status-dev" data-i18n="int.dev">Geliştiriliyor</span><span data-i18n="int.devD">Yakında veya deneysel</span></li>
-        </ul>
-
-        <div class="int-filters reveal" role="group" aria-label="Kategori filtresi">
-          <button type="button" class="chip is-active" data-filter="all" aria-pressed="true" data-i18n="int.all">Tümü</button>
-          <button type="button" class="chip" data-filter="stream" aria-pressed="false" data-i18n="int.cStream">Yayın &amp; İletişim</button>
-          <button type="button" class="chip" data-filter="audio" aria-pressed="false" data-i18n="int.cAudio">Müzik &amp; Ses</button>
-          <button type="button" class="chip" data-filter="creative" aria-pressed="false" data-i18n="int.cCreative">Yaratıcı</button>
-          <button type="button" class="chip" data-filter="dev" aria-pressed="false" data-i18n="int.cDev">Geliştirici</button>
-          <button type="button" class="chip" data-filter="game" aria-pressed="false" data-i18n="int.cGame">Oyun</button>
-          <button type="button" class="chip" data-filter="home" aria-pressed="false" data-i18n="int.cHome">Akıllı Ev</button>
-          <button type="button" class="chip" data-filter="system" aria-pressed="false" data-i18n="int.cSystem">Sistem &amp; Verimlilik</button>
+    <!-- İNDİR -->
+    <section class="band band-ink" id="indir" aria-labelledby="dl-title">
+      <div class="wrap download">
+        <div>
+          <h2 id="dl-title" data-i18n="dl.title">TikDeck’i indir</h2>
+          <p data-i18n="dl.lead">Önce bilgisayara kur, sonra telefonu bağla.</p>
+          <dl class="facts">
+            <div><dt data-i18n="dl.version">Sürüm</dt><dd data-release="version">—</dd></div>
+            <div><dt data-i18n="dl.size">Boyut</dt><dd data-release="fileSize">—</dd></div>
+            <div><dt data-i18n="dl.date">Yayın tarihi</dt><dd data-release="releaseDate">—</dd></div>
+            <div><dt data-i18n="dl.req">Gereksinim</dt><dd data-i18n="dl.reqv">Windows 10 / 11, 64 bit</dd></div>
+          </dl>
         </div>
-
-        <ul class="int-grid" id="int-grid">
-          <!-- Yayın & İletişim -->
-          <li class="int-card" data-cat="stream"><span class="int-logo" style="--c:#6e56cf">OB</span><div><h3>OBS Studio</h3><p data-i18n="int.cStream">Yayın &amp; İletişim</p></div><span class="status status-native" data-i18n="int.native">Yerleşik</span></li>
-          <li class="int-card" data-cat="stream"><span class="int-logo" style="--c:#5865f2">DC</span><div><h3>Discord</h3><p data-i18n="int.cStream">Yayın &amp; İletişim</p></div><span class="status status-shortcut" data-i18n="int.shortcut">Kısayol profili</span></li>
-          <li class="int-card" data-cat="stream"><span class="int-logo" style="--c:#9146ff">TW</span><div><h3>Twitch</h3><p data-i18n="int.cStream">Yayın &amp; İletişim</p></div><span class="status status-dev" data-i18n="int.dev">Geliştiriliyor</span></li>
-          <li class="int-card" data-cat="stream"><span class="int-logo" style="--c:#e5484d">YT</span><div><h3>YouTube Studio</h3><p data-i18n="int.cStream">Yayın &amp; İletişim</p></div><span class="status status-dev" data-i18n="int.dev">Geliştiriliyor</span></li>
-          <!-- Müzik & Ses -->
-          <li class="int-card" data-cat="audio"><span class="int-logo" style="--c:#1db954">SP</span><div><h3>Spotify</h3><p data-i18n="int.cAudio">Müzik &amp; Ses</p></div><span class="status status-native" data-i18n="int.native">Yerleşik</span></li>
-          <li class="int-card" data-cat="audio"><span class="int-logo" style="--c:#0ea5e9">WA</span><div><h3 data-i18n="int.winAudio">Windows Ses Mikseri</h3><p data-i18n="int.cAudio">Müzik &amp; Ses</p></div><span class="status status-native" data-i18n="int.native">Yerleşik</span></li>
-          <li class="int-card" data-cat="audio"><span class="int-logo" style="--c:#f59e0b">SB</span><div><h3>Soundboard</h3><p data-i18n="int.cAudio">Müzik &amp; Ses</p></div><span class="status status-native" data-i18n="int.native">Yerleşik</span></li>
-          <li class="int-card" data-cat="audio"><span class="int-logo" style="--c:#64748b">FB</span><div><h3>foobar2000 / DeaDBeeF</h3><p data-i18n="int.cAudio">Müzik &amp; Ses</p></div><span class="status status-dev" data-i18n="int.dev">Geliştiriliyor</span></li>
-          <!-- Yaratıcı -->
-          <li class="int-card" data-cat="creative"><span class="int-logo" style="--c:#31a8ff">PS</span><div><h3>Adobe Photoshop</h3><p data-i18n="int.cCreative">Yaratıcı</p></div><span class="status status-shortcut" data-i18n="int.shortcut">Kısayol profili</span></li>
-          <li class="int-card" data-cat="creative"><span class="int-logo" style="--c:#a259ff">FG</span><div><h3>Figma</h3><p data-i18n="int.cCreative">Yaratıcı</p></div><span class="status status-shortcut" data-i18n="int.shortcut">Kısayol profili</span></li>
-          <li class="int-card" data-cat="creative"><span class="int-logo" style="--c:#e8613c">DR</span><div><h3>DaVinci Resolve</h3><p data-i18n="int.cCreative">Yaratıcı</p></div><span class="status status-shortcut" data-i18n="int.shortcut">Kısayol profili</span></li>
-          <!-- Geliştirici -->
-          <li class="int-card" data-cat="dev"><span class="int-logo" style="--c:#f05032">GT</span><div><h3>Git</h3><p data-i18n="int.cDev">Geliştirici</p></div><span class="status status-native" data-i18n="int.native">Yerleşik</span></li>
-          <li class="int-card" data-cat="dev"><span class="int-logo" style="--c:#9ca3af">UN</span><div><h3>Unity</h3><p data-i18n="int.cDev">Geliştirici</p></div><span class="status status-shortcut" data-i18n="int.shortcut">Kısayol profili</span></li>
-          <li class="int-card" data-cat="dev"><span class="int-logo" style="--c:#d97757">AI</span><div><h3 data-i18n="int.ai">Yapay zekâ kodlama araçları</h3><p data-i18n="int.cDev">Geliştirici</p></div><span class="status status-dev" data-i18n="int.dev">Geliştiriliyor</span></li>
-          <!-- Oyun -->
-          <li class="int-card" data-cat="game"><span class="int-logo" style="--c:#ef4444">F1</span><div><h3 data-i18n="int.udp">F1 &amp; Forza telemetrisi</h3><p data-i18n="int.cGame">Oyun</p></div><span class="status status-native" data-i18n="int.native">Yerleşik</span></li>
-          <li class="int-card" data-cat="game"><span class="int-logo" style="--c:#22c55e">SH</span><div><h3 data-i18n="int.simhub">SimHub köprüsü (AC, iRacing, ETS2)</h3><p data-i18n="int.cGame">Oyun</p></div><span class="status status-native" data-i18n="int.native">Yerleşik</span></li>
-          <li class="int-card" data-cat="game"><span class="int-logo" style="--c:#1b2838">ST</span><div><h3>Steam</h3><p data-i18n="int.cGame">Oyun</p></div><span class="status status-dev" data-i18n="int.dev">Geliştiriliyor</span></li>
-          <!-- Akıllı Ev -->
-          <li class="int-card" data-cat="home"><span class="int-logo" style="--c:#f2b705">HU</span><div><h3>Philips Hue</h3><p data-i18n="int.cHome">Akıllı Ev</p></div><span class="status status-native" data-i18n="int.native">Yerleşik</span></li>
-          <li class="int-card" data-cat="home"><span class="int-logo" style="--c:#18bcf2">HA</span><div><h3>Home Assistant</h3><p data-i18n="int.cHome">Akıllı Ev</p></div><span class="status status-native" data-i18n="int.native">Yerleşik</span></li>
-          <li class="int-card" data-cat="home"><span class="int-logo" style="--c:#3ddc84">NL</span><div><h3>Nanoleaf</h3><p data-i18n="int.cHome">Akıllı Ev</p></div><span class="status status-native" data-i18n="int.native">Yerleşik</span></li>
-          <li class="int-card" data-cat="home"><span class="int-logo" style="--c:#ec4899">RG</span><div><h3>OpenRGB</h3><p data-i18n="int.cHome">Akıllı Ev</p></div><span class="status status-native" data-i18n="int.native">Yerleşik</span></li>
-          <!-- Sistem -->
-          <li class="int-card" data-cat="system"><span class="int-logo" style="--c:#0078d4">WN</span><div><h3>Windows</h3><p data-i18n="int.cSystem">Sistem &amp; Verimlilik</p></div><span class="status status-native" data-i18n="int.native">Yerleşik</span></li>
-          <li class="int-card" data-cat="system"><span class="int-logo" style="--c:#3ddc84">AD</span><div><h3 data-i18n="int.adb">Android USB (ADB)</h3><p data-i18n="int.cSystem">Sistem &amp; Verimlilik</p></div><span class="status status-native" data-i18n="int.native">Yerleşik</span></li>
-          <li class="int-card" data-cat="system"><span class="int-logo" style="--c:#334155">AH</span><div><h3>AutoHotkey</h3><p data-i18n="int.cSystem">Sistem &amp; Verimlilik</p></div><span class="status status-dev" data-i18n="int.dev">Geliştiriliyor</span></li>
-          <li class="int-card" data-cat="system"><span class="int-logo" style="--c:#4285f4">GC</span><div><h3>Google Calendar</h3><p data-i18n="int.cSystem">Sistem &amp; Verimlilik</p></div><span class="status status-dev" data-i18n="int.dev">Geliştiriliyor</span></li>
-          <li class="int-card" data-cat="system"><span class="int-logo" style="--c:#0f6cbd">OL</span><div><h3>Outlook</h3><p data-i18n="int.cSystem">Sistem &amp; Verimlilik</p></div><span class="status status-dev" data-i18n="int.dev">Geliştiriliyor</span></li>
-          <li class="int-card" data-cat="system"><span class="int-logo" style="--c:#68bc71">AG</span><div><h3>AdGuard Home</h3><p data-i18n="int.cSystem">Sistem &amp; Verimlilik</p></div><span class="status status-dev" data-i18n="int.dev">Geliştiriliyor</span></li>
-        </ul>
-        <p class="int-note reveal" data-i18n="int.note">Ürün adları ve markalar ilgili sahiplerine aittir. TikDeck bu şirketlerle bağlantılı değildir ve onlar tarafından onaylanmamıştır.</p>
-      </div>
-    </section>
-
-    <!-- ============ DOWNLOAD ============ -->
-    <section class="section" id="indir" aria-labelledby="dl-title">
-      <div class="container">
-        <header class="section-head reveal">
-          <p class="kicker" data-i18n="dl.kicker">İndir</p>
-          <h2 id="dl-title" data-i18n="dl.title">TikDeck'i şimdi edin</h2>
-          <p class="section-lead" data-i18n="dl.lead">Önce bilgisayarına kur, sonra telefonunu bağla.</p>
-        </header>
-
-        <div class="dl-grid">
-          <article class="dl-card dl-main reveal">
-            <div class="dl-head">
-              <span class="dl-os"><svg class="ic" aria-hidden="true"><use href="#i-windows"/></svg></span>
-              <div>
-                <h3 data-i18n="dl.winTitle">TikDeck for Windows</h3>
-                <p class="muted" data-i18n="dl.winSub">Masaüstü uygulaması ve yerel sunucu</p>
-              </div>
-            </div>
-
-            <dl class="dl-meta">
-              <div><dt data-i18n="dl.version">Sürüm</dt><dd data-release="version">—</dd></div>
-              <div><dt data-i18n="dl.size">Dosya boyutu</dt><dd data-release="fileSize">—</dd></div>
-              <div><dt data-i18n="dl.date">Yayın tarihi</dt><dd data-release="releaseDate">—</dd></div>
-            </dl>
-
-            <div class="dl-actions">
-              <a class="btn btn-primary btn-lg is-disabled" id="dl-windows" href="#indir" aria-disabled="true">
-                <svg class="ic" aria-hidden="true"><use href="#i-download"/></svg>
-                <span class="dl-label" data-i18n="dl.soon">Yakında indirilebilir</span>
-              </a>
-              <a class="btn btn-ghost" id="dl-releases" href="#indir" hidden>
-                <svg class="ic" aria-hidden="true"><use href="#i-github"/></svg>
-                <span data-i18n="dl.allReleases">Tüm sürümler (GitHub)</span>
-              </a>
-            </div>
-            <p class="dl-file muted" id="dl-file" hidden></p>
-            <p class="dl-hint muted" data-i18n="dl.safe">Kurulum dosyasını yalnızca bu sayfadan veya resmî GitHub Releases sayfasından indir.</p>
-
-            <div class="dl-split">
-              <div>
-                <h4 data-i18n="dl.reqTitle">Sistem gereksinimleri</h4>
-                <ul class="check-list compact">
-                  <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="dl.req1">Windows 10 veya Windows 11 (64-bit)</span></li>
-                  <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="dl.req2">Güncel tarayıcıya sahip telefon veya tablet</span></li>
-                  <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="dl.req3">Aynı Wi-Fi ağı veya USB kablosu</span></li>
-                  <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="dl.req4">OBS kontrolü için OBS Studio 28 veya üzeri</span></li>
-                </ul>
-              </div>
-              <div>
-                <h4 data-i18n="dl.instTitle">Kurulum</h4>
-                <ol class="num-list">
-                  <li data-i18n="dl.inst1">Kurulum dosyasını indir ve çalıştır.</li>
-                  <li data-i18n="dl.inst2">Kurulum sihirbazındaki adımları izle.</li>
-                  <li data-i18n="dl.inst3">Windows Güvenlik Duvarı sorarsa özel ağ erişimine izin ver.</li>
-                  <li data-i18n="dl.inst4">TikDeck'teki QR kodu telefonunla okut.</li>
-                </ol>
-              </div>
-            </div>
-          </article>
-
-          <aside class="dl-side">
-            <article class="dl-card reveal">
-              <div class="dl-head">
-                <span class="dl-os dl-os-android"><svg class="ic" aria-hidden="true"><use href="#i-android"/></svg></span>
-                <div>
-                  <h3 data-i18n="dl.andTitle">Android uygulaması</h3>
-                  <p class="muted" data-i18n="dl.andSub">QR veya USB ile tek dokunuşta eşleşme</p>
-                </div>
-              </div>
-              <a class="btn btn-ghost btn-block is-disabled" id="dl-android" href="#indir" aria-disabled="true">
-                <span class="dl-label" data-i18n="dl.soonShort">Yakında</span>
-              </a>
-            </article>
-            <article class="dl-card reveal">
-              <div class="dl-head">
-                <span class="dl-os dl-os-web"><svg class="ic" aria-hidden="true"><use href="#i-globe"/></svg></span>
-                <div>
-                  <h3 data-i18n="dl.webTitle">Tarayıcıdan panel</h3>
-                  <p class="muted" data-i18n="dl.webSub">iPhone, iPad ve tüm cihazlarda kurulum gerektirmeden çalışır. QR kodu okutman yeterli.</p>
-                </div>
-              </div>
-            </article>
-            <article class="dl-card dl-ios reveal">
-              <p class="muted"><strong data-i18n="dl.iosTitle">iOS uygulaması</strong> <span data-i18n="dl.iosText">üzerinde çalışıyoruz. O zamana kadar paneli Safari'den kullanabilirsin.</span></p>
-            </article>
-          </aside>
+        <div class="dl-actions">
+          <a class="btn btn-primary btn-big" id="dl-windows" href="#indir">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5.5 10 4.5v7H3zm8-1.2L21 3v8.5H11zM3 12.5h7v7l-7-1zm8 0h10V21l-10-1.4z"/></svg>
+            <span class="dl-label" data-i18n="dl.windows">Windows için indir</span>
+          </a>
+          <code id="dl-file" hidden></code>
+          <a class="btn btn-ghost" id="dl-android" href="#indir">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 9h10v8a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2zM8.5 5.5 7 3.5M15.5 5.5 17 3.5M7.5 8a4.5 4.5 0 0 1 9 0z"/></svg>
+            <span class="dl-label" data-i18n="dl.android">Android uygulaması</span>
+          </a>
+          <a class="dl-small" id="dl-releases" href="#" hidden data-i18n="dl.all">Tüm sürümler ve değişiklik notları</a>
         </div>
       </div>
     </section>
 
-    <!-- ============ FAQ ============ -->
-    <section class="section section-alt" id="sss" aria-labelledby="faq-title">
-      <div class="container container-narrow">
-        <header class="section-head reveal">
-          <p class="kicker" data-i18n="faq.kicker">SSS</p>
-          <h2 id="faq-title" data-i18n="faq.title">Sık sorulan sorular</h2>
-        </header>
-
-        <div class="faq">
-          <details class="reveal">
-            <summary><span data-i18n="faq.q1">TikDeck'i nasıl kurarım?</span><svg class="ic" aria-hidden="true"><use href="#i-chevron"/></svg></summary>
-            <div class="faq-a"><p data-i18n="faq.a1">İndirme bölümünden Windows kurulum dosyasını indir, çalıştır ve sihirbazı takip et. Kurulumdan sonra TikDeck'i açtığında ekranda telefonunla okutabileceğin bir QR kod görürsün.</p></div>
-          </details>
-          <details class="reveal">
-            <summary><span data-i18n="faq.q2">Telefonumu bilgisayara nasıl bağlarım?</span><svg class="ic" aria-hidden="true"><use href="#i-chevron"/></svg></summary>
-            <div class="faq-a"><p data-i18n="faq.a2">En kolay yol, bilgisayar ve telefon aynı Wi-Fi ağındayken QR kodu okutmak. Wi-Fi yoksa Android telefonunu USB kablosuyla bağlayabilirsin; TikDeck bağlantıyı ADB üzerinden otomatik kurar.</p></div>
-          </details>
-          <details class="reveal">
-            <summary><span data-i18n="faq.q3">Mobil uygulama var mı?</span><svg class="ic" aria-hidden="true"><use href="#i-chevron"/></svg></summary>
-            <div class="faq-a"><p data-i18n="faq.a3">Panel her cihazın tarayıcısında çalışır, ayrıca bir şey kurman gerekmez. Android uygulaması hazırlanıyor ve QR ile hızlı eşleşme, tam ekran kullanım sunuyor. iOS uygulaması ise planlarımızda.</p></div>
-          </details>
-          <details class="reveal">
-            <summary><span data-i18n="faq.q4">Sistem gereksinimleri nelerdir?</span><svg class="ic" aria-hidden="true"><use href="#i-chevron"/></svg></summary>
-            <div class="faq-a"><p data-i18n="faq.a4">Bilgisayarda Windows 10 veya 11 (64-bit), kontrol cihazında güncel bir tarayıcı yeterli. OBS özellikleri için OBS Studio 28 veya üzeri gerekir, çünkü TikDeck OBS'e yerleşik WebSocket ile bağlanır.</p></div>
-          </details>
-          <details class="reveal">
-            <summary><span data-i18n="faq.q5">TikDeck güvenli mi? Verilerim nereye gidiyor?</span><svg class="ic" aria-hidden="true"><use href="#i-chevron"/></svg></summary>
-            <div class="faq-a"><p data-i18n="faq.a5">TikDeck hesap istemez. Komutların doğrudan kendi bilgisayarında çalışan TikDeck sunucusuna gider, panel ve ayarların bilgisayarında saklanır. TikDeck'i yalnızca güvendiğin ağlarda kullan; uzaktan erişim gerekiyorsa kendi VPN'ini veya güvenli tünelini tercih et.</p></div>
-          </details>
-          <details class="reveal">
-            <summary><span data-i18n="faq.q6">Windows "bilinmeyen yayımcı" uyarısı gösterirse ne yapmalıyım?</span><svg class="ic" aria-hidden="true"><use href="#i-chevron"/></svg></summary>
-            <div class="faq-a"><p data-i18n="faq.a6">Yeni yayımlanan uygulamalarda Windows SmartScreen uyarı gösterebilir. Dosyayı bu siteden veya resmî GitHub Releases sayfasından indirdiysen "Ek bilgi" ve ardından "Yine de çalıştır" seçeneğiyle devam edebilirsin.</p></div>
-          </details>
-          <details class="reveal">
-            <summary><span data-i18n="faq.q7">Bağlantı kuruluyor ama butonlar çalışmıyor, ne yapmalıyım?</span><svg class="ic" aria-hidden="true"><use href="#i-chevron"/></svg></summary>
-            <div class="faq-a"><p data-i18n="faq.a7">TikDeck'in bilgisayarda açık olduğundan ve Güvenlik Duvarı'nda özel ağ izni verildiğinden emin ol. Telefonun ve bilgisayarın aynı ağda olduğunu kontrol et; misafir ağları cihazların birbirini görmesini engelleyebilir.</p></div>
-          </details>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============ CTA ============ -->
-    <section class="cta-band" aria-labelledby="cta-title">
-      <div class="container cta-inner reveal">
-        <img src="/assets/images/brand/tikdeck-icon-128.webp" width="64" height="64" alt="" loading="lazy" decoding="async">
-        <h2 id="cta-title"><span class="nw">Your PC.</span> <span class="grad-text nw">Your Control.</span></h2>
-        <p data-i18n="cta.text">Telefonunu bilgisayarının en kullanışlı kontrol paneline dönüştür.</p>
-        <a class="btn btn-primary btn-lg" href="#indir">
-          <svg class="ic" aria-hidden="true"><use href="#i-windows"/></svg>
-          <span data-i18n="hero.ctaDownload">Windows İçin İndir</span>
-        </a>
+    <!-- SSS -->
+    <section class="band" id="sss" aria-labelledby="faq-title">
+      <div class="wrap faq-wrap">
+        <h2 id="faq-title" data-i18n="faq.title">Sık sorulanlar</h2>
+        <div class="faq" id="faq"></div>
       </div>
     </section>
   </main>
 
-  <!-- ============ FOOTER ============ -->
-  <footer class="site-footer">
-    <div class="container footer-grid">
-      <div class="footer-brand">
-        <a class="brand" href="#top" aria-label="TikDeck ana sayfa">
-          <img src="/assets/images/brand/tikdeck-icon-128.webp" width="32" height="32" alt="" loading="lazy" decoding="async">
-          <span>TikDeck</span>
-        </a>
-        <p class="muted" data-i18n="footer.tagline">Bilgisayarını telefonundan kontrol etmenin en akıcı yolu.</p>
-        <div class="socials">
-          <a class="icon-btn" data-link="github" href="https://github.com/eraser25" target="_blank" rel="noopener" aria-label="GitHub"><svg class="ic" aria-hidden="true"><use href="#i-github"/></svg></a>
-          <a class="icon-btn" data-link="instagram" href="https://www.instagram.com/whitecloudworks/" target="_blank" rel="noopener" aria-label="Instagram"><svg class="ic" aria-hidden="true"><use href="#i-instagram"/></svg></a>
-          <a class="icon-btn" data-link="email" href="#" aria-label="E-posta" hidden><svg class="ic" aria-hidden="true"><use href="#i-mail"/></svg></a>
-        </div>
-      </div>
-      <nav class="footer-col" aria-label="Ürün">
-        <h3 data-i18n="footer.product">Ürün</h3>
-        <a href="#ozellikler" data-i18n="nav.features">Özellikler</a>
-        <a href="#entegrasyonlar" data-i18n="nav.integrations">Entegrasyonlar</a>
-        <a href="#nasil-calisir" data-i18n="nav.how">Nasıl Çalışır?</a>
-        <a href="#indir" data-i18n="nav.download">İndir</a>
-      </nav>
-      <nav class="footer-col" aria-label="Destek">
-        <h3 data-i18n="footer.support">Destek</h3>
-        <a href="#sss" data-i18n="footer.faq">Sık sorulan sorular</a>
-        <a href="#indir" data-i18n="footer.requirements">Sistem gereksinimleri</a>
-        <a data-link="releases" href="https://github.com/eraser25" target="_blank" rel="noopener" data-i18n="footer.releases">Sürüm notları</a>
-      </nav>
-      <nav class="footer-col" aria-label="İletişim">
-        <h3 data-i18n="footer.contact">İletişim</h3>
-        <a data-link="instagram" href="https://www.instagram.com/whitecloudworks/" target="_blank" rel="noopener">Instagram</a>
-        <a data-link="github" href="https://github.com/eraser25" target="_blank" rel="noopener">GitHub</a>
-        <a data-link="email" href="#" hidden data-i18n="footer.email">E-posta</a>
-      </nav>
-    </div>
-    <div class="container footer-bottom">
-      <p>© <span id="year">2026</span> TikDeck. <span data-i18n="footer.rights">Tüm hakları saklıdır.</span></p>
-      <p><span data-i18n="footer.madeBy">Geliştiren</span> <a data-link="instagram" href="https://www.instagram.com/whitecloudworks/" target="_blank" rel="noopener">whitecloudworks</a></p>
+  <footer class="foot">
+    <div class="wrap foot-row">
+      <span>© <span id="year">2026</span> TikDeck</span>
+      <span class="foot-links">
+        <a data-link="github" href="https://github.com/eraser25" rel="noopener">GitHub</a>
+        <a data-link="instagram" href="https://www.instagram.com/whitecloudworks/" rel="noopener">Instagram</a>
+        <a data-link="email" href="#" hidden data-i18n="foot.contact">İletişim</a>
+      </span>
     </div>
   </footer>
 
-  <noscript><style>.reveal{opacity:1!important;transform:none!important}</style></noscript>
+  <script src="assets/js/site-config.js?v=20261202-1"></script>
+  <script src="assets/js/content.js?v=20261202-1"></script>
+  <script src="assets/js/i18n.js?v=20261202-1"></script>
+  <script src="assets/js/main.js?v=20261202-1"></script>
 </body>
 </html>

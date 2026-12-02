@@ -10,7 +10,10 @@ index.html               Ana sayfa (TR varsayılan, SEO + Open Graph)
 assets/css/style.css     Tüm stiller
 assets/js/site-config.js MERKEZİ AYARLAR: sürüm, indirme linki, görsel/video yolları, sosyal linkler
 assets/js/i18n.js        Dil sözlükleri (EN; yeni dil buradan eklenir)
-assets/js/main.js        Menü, dil seçimi, filtre, görsel alanları, GitHub sürüm çekme
+assets/js/content.js     Değişen içerik: hero modları, "Bu sürümde", entegrasyonlar, SSS (TR + EN)
+assets/js/main.js        Etkileşimler (telefon → ekran demosu, sütun demosu, filtre, fiyat), dil, GitHub sürüm çekme
+assets/fonts/            Yazı tipleri (Bricolage Grotesque, Onest — SIL OFL), siteyle birlikte gelir
+assets/images/app/       Uygulamadan alınmış ekran görüntüleri
 assets/images/...        Görseller (bkz. assets/images/README.md)
 assets/video/            Tanıtım videosu
 _headers                 Cloudflare Pages güvenlik/önbellek başlıkları
@@ -22,9 +25,9 @@ robots.txt, sitemap.xml, site.webmanifest, favicon.ico
 - **İndirme linki / sürüm:** `assets/js/site-config.js` → `release`. `windowsDownloadUrl`, `version`, `fileSize`, `releaseDate` alanlarını doldur.
   Ya da `githubRepo: 'kullanici/repo'` yaz; son GitHub sürümü (sürüm, tarih, boyut, `.exe` linki) otomatik çekilir.
 - **Android APK:** `site-config.js` → `android.apkUrl`.
-- **Görseller:** dosyayı `assets/images/<klasör>/` içine koy, `site-config.js` → `images.<alan>.src` değerini yaz.
+- **Görseller / yenilikler:** ekran görüntüsünü `assets/images/app/` içine koy, `assets/js/content.js` içinde ilgili `img` alanına yaz.
 - **Video:** `site-config.js` → `video.src` (mp4) veya `video.youtubeEmbed`.
-- **Entegrasyon durumu:** `index.html` içinde `#int-grid` listesindeki kartın `status-native | status-shortcut | status-dev` sınıfını ve metnini değiştir.
+- **Entegrasyonlar:** `assets/js/content.js` → `integrations` listesine `['Ad', 'kategori']` ekle (stream, game, media, ai, system).
 
 ## Cloudflare Pages
 

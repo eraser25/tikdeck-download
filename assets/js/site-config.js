@@ -48,30 +48,8 @@ window.TIKDECK_CONFIG = {
     contactEmail: '',    // Doluysa footer'da e-posta linki görünür
   },
 
-  /* ---------------- GÖRSEL ALANLARI ----------------
-   * src: dosya yolu (boşsa yer tutucu görünür)
-   * alt: görme engelliler ve arama motorları için açıklama
-   * Görsel alanları, yüklenen görselin kendi en-boy oranına uyar; kırpılmaz.
+  /* Görseller ve değişen metinler artık assets/js/content.js içinde
+   * (modlar, "Bu sürümde" yenilikleri, entegrasyonlar, SSS).
+   * Uygulama ekran görüntüleri: assets/images/app/
    */
-  images: {
-    heroDesktop:    { src: 'assets/images/hero/heroDesktop.webp',           alt: 'TikDeck masaüstü uygulaması, koyu tema' },
-    heroPhone:      { src: 'assets/images/hero/heroPhone.webp',             alt: 'TikDeck telefon kontrol paneli' },
-
-    stepInstall:    { src: 'assets/images/how-it-works/stepInstall.webp',   alt: 'TikDeck Windows indirme ve kurulum bilgileri' },
-    stepConnect:    { src: 'assets/images/how-it-works/stepConnect.webp',   alt: 'Telefonu QR, USB veya uzak ağ ile eşleştirme ekranları' },
-    stepControl:    { src: 'assets/images/how-it-works/stepControl.webp',   alt: 'TikDeck kontrol paneli düzenleme ekranı' },
-
-    showcaseStream: { src: 'assets/images/features/showcaseStream.webp',    alt: 'TikDeck kontrol paneli: medya, ses ve sistem butonları' },
-    showcaseWork:   { src: 'assets/images/features/showcaseWork.webp',      alt: 'Smart Profiles uygulama eşleştirme ayarları' },
-  },
-
-  /* ---------------- VİDEO ALANI ----------------
-   * mp4/webm dosyası (src) veya YouTube embed linki (youtubeEmbed) verilebilir.
-   * İkisi de boşsa video bölümü tamamen gizlenir.
-   */
-  video: {
-    src: '',            // Örn: 'assets/video/tikdeck-tanitim.mp4'
-    poster: '',         // Örn: 'assets/images/hero/video-poster.webp'
-    youtubeEmbed: '',   // Örn: 'https://www.youtube-nocookie.com/embed/VIDEO_ID'
-  },
 };
