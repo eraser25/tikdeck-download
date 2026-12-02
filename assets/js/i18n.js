@@ -17,6 +17,18 @@ window.TIKDECK_I18N = {
   },
   dictionaries: {
     en: {
+      'nav.stream': 'Streamers',
+      'hero.stream': 'See streamer features',
+      'stream.title': 'For streamers: your whole stream on your phone.',
+      'stream.lead': 'Scenes, Twitch, YouTube and Kick chat, moderation, donations, intro videos and automations. Run it all from the keys on your phone without reaching for the keyboard mid-stream.',
+      'stream.platforms': 'Streaming tools it works with',
+      'stream.phone': 'Streamer Studio',
+      'stream.program': 'Streaming software preview',
+      'stream.folders.title': 'Streamer Studio profile, ready to go',
+      'stream.folders.lead': 'Install it and a nine-folder streaming desk is waiting. Connect your accounts and the keys work. Move, delete or add any key you like.',
+      'stream.folders.tabs': 'Folders',
+      'stream.rules.title': 'Automations: something happens, TikDeck acts',
+      'stream.rules.lead': 'Set a rule once and it runs for the whole stream. Each rule can run one action or several.',
       'a11y.skip': 'Skip to content',
       'a11y.language': 'Change language',
       'a11y.menu': 'Open menu',

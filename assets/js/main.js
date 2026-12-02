@@ -50,6 +50,7 @@
     var btn = $('#lang-toggle');
     if (btn) btn.textContent = state.lang === 'tr' ? 'EN' : 'TR';
     renderPads();
+    renderStream();
     showMode(state.mode, true);
     renderExplorer();
     renderFit();
@@ -496,6 +497,383 @@
       .catch(function () { clearTimeout(timer); });
   }
 
+
+  /* ---------------- Yayıncılar: yayın programı simülatörü ---------------- */
+  var SICONS = {
+    film: '<svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 4v16M17 4v16M3 9h4M3 15h4M17 9h4M17 15h4"/></svg>',
+    game: '<svg viewBox="0 0 24 24"><rect x="2.5" y="7" width="19" height="11" rx="5"/><path d="M7 11v3M5.5 12.5h3M15.5 12h.01M18 14h.01"/></svg>',
+    chat: '<svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.6A8 8 0 1 1 21 12z"/></svg>',
+    mic: '<svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>',
+    shield: '<svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg>',
+    poll: '<svg viewBox="0 0 24 24"><path d="M5 20V10M12 20V4M19 20v-7"/></svg>',
+    scissors: '<svg viewBox="0 0 24 24"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8.1 8.1 20 20M8.1 15.9 20 4"/></svg>',
+    coffee: '<svg viewBox="0 0 24 24"><path d="M4 8h13v6a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5zM17 10h1.5a2.5 2.5 0 0 1 0 5H17M8 2v3M12 2v3"/></svg>',
+    folder: '<svg viewBox="0 0 24 24"><path d="M3 6.5A1.5 1.5 0 0 1 4.5 5H9l2 2.5h8.5A1.5 1.5 0 0 1 21 9v8.5a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 17.5z"/></svg>',
+    arrow: '<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
+  };
+  var EVENT_STYLE = { follow: ['#ff4d6d', '♥'], donation: ['#f59e0b', '₺'], sub: ['#9146ff', '★'], raid: ['#0b8ef3', '⚑'] };
+  var sim = { scene: 'game', mic: true, chat: [], chatIdx: 0, evIdx: 0, spamTimer: null, timers: {}, running: false, visible: false, seconds: 4364, viewers: 128, folder: 0, poll: false };
+
+  function ST() { return ((C.stream || {}).text || {})[state.lang] || ((C.stream || {}).text || {}).tr || {}; }
+  function sceneName(id) {
+    var n = (C.stream.scenes || {})[id];
+    return typeof n === 'string' ? n : L(n);
+  }
+  function esc(str) {
+    return String(str).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; });
+  }
+  function later(key, fn, ms) {
+    clearTimeout(sim.timers[key]);
+    sim.timers[key] = setTimeout(fn, ms);
+  }
+
+  function renderStream() {
+    if (!C.stream || !$('#studio')) return;
+    var T = ST();
+    // Telefon tuşları
+    var pads = $('#studio-pads');
+    pads.innerHTML = '';
+    C.stream.pads.forEach(function (p) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'spad';
+      b.dataset.id = p.id;
+      b.style.setProperty('--c', p.color);
+      b.innerHTML = SICONS[p.icon] || '';
+      var sp = document.createElement('span');
+      sp.textContent = p[state.lang] || p.tr;
+      b.appendChild(sp);
+      b.addEventListener('click', function () {
+        b.classList.add('is-pressed');
+        setTimeout(function () { b.classList.remove('is-pressed'); }, 140);
+        sim.userActed = true;
+        padAction(p.id);
+      });
+      pads.appendChild(b);
+    });
+    $('#studio-hint').textContent = T.hint || '';
+    [['#pg-name', 'program'], ['#pg-live', 'live'], ['#pg-vlabel', 'viewers'], ['#pg-chatLabel', 'chat'], ['#pg-scenesLabel', 'scenes'], ['#pg-micLabel', 'mic'], ['#pg-logLabel', 'log'], ['#pg-introTitle', 'introTitle'], ['#pg-introSub', 'introSub'], ['#pg-brbTitle', 'brbTitle'], ['#pg-chatTitle', 'chatTitle']].forEach(function (x) {
+      var el = $(x[0]);
+      if (el && T[x[1]]) el.textContent = T[x[1]];
+    });
+    renderScenes();
+    renderMic();
+    renderChat();
+    if (!$('#pg-log').children.length) logLine(T.ready, true);
+    if (sim.poll) renderPoll();
+    // Klasör turu
+    var tabs = $('#folder-tabs');
+    tabs.innerHTML = '';
+    C.stream.folders.forEach(function (f, i) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'folder-tab';
+      b.setAttribute('role', 'tab');
+      b.setAttribute('aria-selected', String(i === sim.folder));
+      b.setAttribute('aria-controls', 'folder-panel');
+      b.tabIndex = i === sim.folder ? 0 : -1;
+      b.innerHTML = SICONS.folder;
+      var sp = document.createElement('span');
+      sp.textContent = L(f.name);
+      b.appendChild(sp);
+      b.addEventListener('click', function () { showFolder(i); });
+      b.addEventListener('keydown', function (e) {
+        var n = C.stream.folders.length;
+        var to = e.key === 'ArrowRight' ? (i + 1) % n : e.key === 'ArrowLeft' ? (i - 1 + n) % n : -1;
+        if (to < 0) return;
+        e.preventDefault();
+        showFolder(to);
+        tabs.children[to].focus();
+      });
+      tabs.appendChild(b);
+    });
+    showFolder(sim.folder, true);
+    // Kurallar
+    var rl = $('#rule-list');
+    rl.innerHTML = '';
+    C.stream.rules.forEach(function (r) {
+      var li = document.createElement('li');
+      li.innerHTML = '<span class="rule-when"></span><span class="rule-arrow" aria-hidden="true">' + SICONS.arrow + '</span><span class="rule-then"></span>';
+      $('.rule-when', li).textContent = L(r.when);
+      $('.rule-then', li).textContent = L(r.then);
+      rl.appendChild(li);
+    });
+  }
+
+  function showFolder(i, instant) {
+    sim.folder = i;
+    var f = C.stream.folders[i];
+    $$('.folder-tab').forEach(function (b, k) {
+      b.setAttribute('aria-selected', String(k === i));
+      b.tabIndex = k === i ? 0 : -1;
+    });
+    var img = $('#folder-img');
+    var apply = function () {
+      img.src = f.img;
+      img.alt = (state.lang === 'tr' ? 'TikDeck Yayıncı Stüdyo, ' : 'TikDeck Streamer Studio, ') + L(f.name) + (state.lang === 'tr' ? ' klasörü' : ' folder');
+      img.classList.remove('is-swapping');
+    };
+    if (instant || reduceMotion) apply();
+    else {
+      img.classList.add('is-swapping');
+      setTimeout(apply, 180);
+    }
+    $('#folder-title').textContent = L(f.title);
+    var ul = $('#folder-points');
+    ul.innerHTML = '';
+    (f.points[state.lang] || f.points.tr).forEach(function (p) {
+      var li = document.createElement('li');
+      li.textContent = p;
+      ul.appendChild(li);
+    });
+  }
+
+  function renderScenes() {
+    var ul = $('#pg-scenes');
+    if (!ul) return;
+    ul.innerHTML = '';
+    ['intro', 'game', 'chat', 'brb'].forEach(function (id) {
+      var li = document.createElement('li');
+      li.textContent = sceneName(id);
+      if (id === sim.scene) li.className = 'is-active';
+      ul.appendChild(li);
+    });
+    $('#pg-canvas').setAttribute('data-scene', sim.scene);
+  }
+  function setScene(id, quiet) {
+    sim.scene = id;
+    renderScenes();
+    if (!quiet) logLine(ST().logScene(sceneName(id)));
+  }
+  function renderMic() {
+    var st = $('#pg-micState');
+    var T = ST();
+    st.textContent = sim.mic ? '−12 dB' : T.muted;
+    st.classList.toggle('is-muted', !sim.mic);
+    $('#pg-canvas').classList.toggle('is-muted', !sim.mic);
+    var pad = $('.spad[data-id="mic"]');
+    if (pad) {
+      pad.setAttribute('aria-pressed', String(sim.mic));
+      pad.classList.toggle('is-off', !sim.mic);
+    }
+  }
+
+  function chatText(m) { return typeof m === 'string' ? m : L(m); }
+  function renderChat() {
+    var ul = $('#pg-chat');
+    if (!ul) return;
+    ul.innerHTML = '';
+    sim.chat.slice(-14).forEach(function (m) { ul.appendChild(chatNode(m)); });
+  }
+  function chatNode(m) {
+    var li = document.createElement('li');
+    if (m.removed) {
+      li.className = 'is-removed';
+      li.textContent = state.lang === 'tr' ? '<mesaj silindi>' : '<message deleted>';
+      return li;
+    }
+    if (m.spam) li.className = 'is-spam';
+    if (m.bot) li.className = 'is-bot';
+    li.innerHTML = '<b style="color:' + m.color + '">' + esc(m.who) + '</b>: ' + esc(m.bot ? m.text() : chatText(m.text));
+    return li;
+  }
+  function pushChat(m) {
+    sim.chat.push(m);
+    if (sim.chat.length > 30) sim.chat.shift();
+    var ul = $('#pg-chat');
+    ul.appendChild(chatNode(m));
+    while (ul.children.length > 14) ul.removeChild(ul.firstChild);
+  }
+  function logLine(text, idle) {
+    var ol = $('#pg-log');
+    if (!ol) return;
+    $$('.is-idle', ol).forEach(function (x) { x.remove(); });
+    var li = document.createElement('li');
+    li.textContent = text;
+    if (idle) li.className = 'is-idle';
+    ol.insertBefore(li, ol.firstChild);
+    while (ol.children.length > 3) ol.removeChild(ol.lastChild);
+  }
+  function toast(text) {
+    var el = $('#pg-toast');
+    el.textContent = text;
+    el.classList.add('is-on');
+    later('toast', function () { el.classList.remove('is-on'); }, 2600);
+  }
+  function alertBox(ev) {
+    var el = $('#pg-alert');
+    var st = EVENT_STYLE[ev.kind] || EVENT_STYLE.follow;
+    var line = '<b>' + esc(ev.who) + '</b> ' + esc(ev[state.lang] || ev.tr);
+    if (ev.amount && ev.kind === 'donation') line = '<b>' + esc(ev.who) + '</b> ' + esc(ev.amount) + ' ' + esc(ev[state.lang] || ev.tr);
+    if (ev.amount && ev.kind === 'raid') line = '<b>' + esc(ev.who) + '</b> ' + esc(ev.amount) + ' ' + esc(ev[state.lang] || ev.tr);
+    el.innerHTML = '<span class="al-icon" style="background:' + st[0] + '">' + st[1] + '</span><span>' + line + (ev.note ? '<small>“' + esc(L(ev.note)) + '”</small>' : '') + '</span>';
+    el.classList.add('is-on');
+    later('alert', function () { el.classList.remove('is-on'); }, 3200);
+  }
+  function confetti() {
+    if (reduceMotion) return;
+    var box = $('#pg-confetti');
+    box.innerHTML = '';
+    var colors = ['#ffd166', '#ff4d6d', '#9146ff', '#34d399', '#0b8ef3'];
+    var h = box.clientHeight + 20;
+    for (var i = 0; i < 36; i++) {
+      var c = document.createElement('i');
+      c.style.left = Math.random() * 100 + '%';
+      c.style.background = colors[i % colors.length];
+      c.style.animationDelay = Math.random() * 0.5 + 's';
+      c.style.setProperty('--fall', h + 'px');
+      box.appendChild(c);
+    }
+    later('confetti', function () { box.innerHTML = ''; }, 2600);
+  }
+
+  function renderPoll() {
+    var T = ST();
+    var el = $('#pg-poll');
+    var v = sim.pollVotes || [0, 0, 0];
+    var tot = v[0] + v[1] + v[2] || 1;
+    el.innerHTML = '<p>' + esc(T.pollQ) + '</p>' + T.pollA.map(function (a, i) {
+      var pc = Math.round((v[i] / tot) * 100);
+      return '<div class="poll-row" style="--w:' + pc + '%"><span>' + esc(a) + '</span><span>%' + pc + '</span></div>';
+    }).join('');
+  }
+  function startPoll() {
+    var T = ST();
+    sim.poll = true;
+    sim.pollVotes = [0, 0, 0];
+    renderPoll();
+    $('#pg-poll').classList.add('is-on');
+    logLine(T.logPoll);
+    var n = 0;
+    clearInterval(sim.pollTick);
+    sim.pollTick = setInterval(function () {
+      var w = [0.55, 0.3, 0.15];
+      var r = Math.random();
+      sim.pollVotes[r < w[0] ? 0 : r < w[0] + w[1] ? 1 : 2] += 1 + Math.floor(Math.random() * 3);
+      renderPoll();
+      if (++n > 14) {
+        clearInterval(sim.pollTick);
+        later('pollEnd', function () { $('#pg-poll').classList.remove('is-on'); sim.poll = false; }, 2500);
+      }
+    }, 450);
+  }
+
+  function removeSpam(auto) {
+    var T = ST();
+    var found = false;
+    sim.chat.forEach(function (m) { if (m.spam && !m.removed) { m.removed = true; found = true; } });
+    clearTimeout(sim.spamTimer);
+    if (!found) return false;
+    renderChat();
+    logLine(auto ? T.autoMod : T.modDone);
+    return true;
+  }
+
+  function padAction(id) {
+    var T = ST();
+    if (id === 'intro') {
+      var ov = $('#pg-intro');
+      ov.classList.remove('is-on');
+      void ov.offsetWidth;
+      ov.classList.add('is-on');
+      sim.scene = 'intro';
+      renderScenes();
+      later('intro', function () { ov.classList.remove('is-on'); setScene('game', true); logLine(T.logIntro); }, reduceMotion ? 600 : 2600);
+    } else if (id === 'game' || id === 'chat' || id === 'brb') {
+      setScene(id);
+    } else if (id === 'mic') {
+      sim.mic = !sim.mic;
+      renderMic();
+      logLine(T.logMic(sim.mic));
+    } else if (id === 'mod') {
+      if (!removeSpam(false)) {
+        spawnSpam();
+        later('modRetry', function () { removeSpam(false); }, 700);
+      }
+    } else if (id === 'poll') {
+      startPoll();
+    } else if (id === 'clip') {
+      var fl = $('#pg-flash');
+      fl.classList.remove('is-on');
+      void fl.offsetWidth;
+      fl.classList.add('is-on');
+      toast(T.clipSaved);
+      logLine(T.clipSaved);
+    }
+  }
+
+  function spawnSpam() {
+    var sp = C.stream.spam;
+    pushChat({ who: sp[0], color: '#ff4d6d', text: sp[1], spam: true });
+    clearTimeout(sim.spamTimer);
+    // Kimse silmezse otomatik moderasyon devreye girer
+    sim.spamTimer = setTimeout(function () { removeSpam(true); }, 4200);
+  }
+
+  function fireEvent() {
+    var ev = C.stream.events[sim.evIdx % C.stream.events.length];
+    sim.evIdx++;
+    var T = ST();
+    alertBox(ev);
+    if (ev.kind === 'follow') {
+      later('thanks', function () { pushChat({ who: 'TikDeck', color: '#c4b5fd', bot: true, text: function () { return ST().thanks(ev.who); } }); logLine(T.logFollow(ev.who)); }, 900);
+    } else if (ev.kind === 'donation') {
+      confetti();
+      logLine(T.logDonation(ev.who, ev.amount));
+    } else if (ev.kind === 'sub') {
+      logLine(T.logSub(ev.who));
+    } else if (ev.kind === 'raid') {
+      sim.viewers += parseInt(ev.amount, 10) || 0;
+      logLine(T.logRaid(ev.who));
+    }
+  }
+
+  function tick() {
+    if (!sim.visible) return;
+    sim.seconds++;
+    var s = sim.seconds;
+    var hh = String(Math.floor(s / 3600)).padStart(2, '0');
+    var mm = String(Math.floor((s % 3600) / 60)).padStart(2, '0');
+    var ss = String(s % 60).padStart(2, '0');
+    $('#pg-time').textContent = hh + ':' + mm + ':' + ss;
+    if (Math.random() < 0.3) sim.viewers = Math.max(90, sim.viewers + (Math.random() < 0.55 ? 1 : -1));
+    $('#pg-viewers').textContent = String(sim.viewers);
+    sim.beat = (sim.beat || 0) + 1;
+    if (sim.beat % 2 === 0) {
+      var m = C.stream.chat[sim.chatIdx % C.stream.chat.length];
+      sim.chatIdx++;
+      pushChat({ who: m[0], color: m[1], text: m[2] });
+    }
+    if (sim.beat % 9 === 4) fireEvent();
+    if (sim.beat % 23 === 12) spawnSpam();
+  }
+  function meterTick() {
+    var i = $('#pg-meter i');
+    if (!i || !sim.visible) return;
+    i.style.width = sim.mic ? 25 + Math.random() * 55 + '%' : '0%';
+  }
+
+  function initStream() {
+    if (!C.stream || !$('#studio')) return;
+    for (var k = 0; k < 6; k++) {
+      var m = C.stream.chat[k];
+      sim.chat.push({ who: m[0], color: m[1], text: m[2] });
+    }
+    sim.chatIdx = 6;
+    renderChat();
+    setInterval(tick, 1000);
+    setInterval(meterTick, 140);
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (en) {
+        sim.visible = en[0].isIntersecting;
+        if (sim.visible && !sim.introPlayed) {
+          sim.introPlayed = true;
+          later('firstIntro', function () { padAction('intro'); }, 500);
+        }
+      }, { threshold: 0.15 }).observe($('#studio'));
+    } else sim.visible = true;
+  }
+
   /* ---------------- Başlat ---------------- */
   function init() {
     state.release = Object.assign({}, CFG.release || {});
@@ -515,6 +893,7 @@
     initPrice();
     applyLang(detectLang());
     initRig();
+    initStream();
     fetchLatestRelease();
   }
 

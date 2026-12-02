@@ -22,7 +22,7 @@
   <link rel="apple-touch-icon" href="/assets/images/brand/apple-touch-icon.png">
   <link rel="manifest" href="/site.webmanifest">
   <link rel="preload" href="assets/fonts/bricolage-grotesque-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/css/style.css?v=20261202-1">
+  <link rel="stylesheet" href="assets/css/style.css?v=20261202-2">
   <link rel="preload" as="image" href="assets/images/app/hero-desktop.webp">
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"SoftwareApplication","name":"TikDeck","operatingSystem":"Windows 10, Windows 11, Android","applicationCategory":"UtilitiesApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"TRY"},"url":"https://tikdeck.download/"}
@@ -38,6 +38,7 @@
         <span>TikDeck</span>
       </a>
       <nav class="nav" id="nav" aria-label="Ana menü">
+        <a href="#yayinci" data-i18n="nav.stream">Yayıncılar</a>
         <a href="#modlar" data-i18n="nav.modes">Ne yapar</a>
         <a href="#yeni" data-i18n="nav.new">Bu sürümde</a>
         <a href="#telefon" data-i18n="nav.fit">Telefonuna göre</a>
@@ -65,6 +66,7 @@
             <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5.5 10 4.5v7H3zm8-1.2L21 3v8.5H11zM3 12.5h7v7l-7-1zm8 0h10V21l-10-1.4z"/></svg>
             <span data-i18n="hero.download">Windows için ücretsiz indir</span>
           </a>
+          <a class="btn btn-ghost hero-stream" href="#yayinci" data-i18n="hero.stream">Yayıncı özelliklerine bak</a>
           <span class="hero-meta" id="hero-meta" data-i18n="hero.meta">Windows 10 ve 11 için. Telefonda Android uygulaması ya da herhangi bir tarayıcı.</span>
         </div>
       </div>
@@ -88,6 +90,98 @@
             <span id="rig-text">OBS sahneleri, canlı süre, bitrate ve kopan kare tek bakışta.</span>
           </figcaption>
         </figure>
+      </div>
+    </section>
+
+    <!-- YAYINCILAR: telefondan yayın programını yöneten simülatör + klasör turu + otomasyonlar -->
+    <section class="stream" id="yayinci" aria-labelledby="stream-title">
+      <div class="wrap">
+        <div class="stream-head">
+          <div>
+            <h2 id="stream-title" data-i18n="stream.title">Yayıncılar için: yayının tamamı telefonunda.</h2>
+            <p class="section-lead" data-i18n="stream.lead">Sahneler, Twitch, YouTube ve Kick sohbeti, moderasyon, bağışlar, intro videoları ve otomasyonlar. Yayın açıkken klavyeye uzanmadan, telefondaki tuşlarla.</p>
+          </div>
+          <ul class="stream-platforms" aria-label="Çalıştığı yayın araçları" data-i18n-aria="stream.platforms">
+            <li>Twitch</li><li>YouTube</li><li>Kick</li><li>OBS Studio</li><li>Streamlabs</li><li>StreamElements</li><li>Streamer.bot</li><li>Voicemeeter</li><li>Discord</li>
+          </ul>
+        </div>
+
+        <div class="studio" id="studio">
+          <div class="studio-phone">
+            <div class="rig-phone-top"><span class="dot-live"></span><span data-i18n="stream.phone">Yayıncı Stüdyo</span></div>
+            <div class="studio-pads" id="studio-pads"></div>
+            <p class="studio-hint" id="studio-hint"></p>
+          </div>
+
+          <div class="program" aria-label="Yayın programı önizlemesi" data-i18n-aria="stream.program">
+            <div class="program-bar">
+              <span class="win-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="program-name" id="pg-name">Yayın programı</span>
+              <span class="program-live"><span class="live-dot"></span><b id="pg-live">CANLI</b> <span id="pg-time">01:12:44</span></span>
+              <span class="program-viewers"><b id="pg-viewers">128</b> <span id="pg-vlabel">izleyici</span></span>
+            </div>
+            <div class="program-body">
+              <div class="canvas" id="pg-canvas" data-scene="game">
+                <div class="scene scene-game" aria-hidden="true">
+                  <div class="sky"></div><div class="sun"></div>
+                  <div class="hills"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+                  <div class="hud-bar"><span>♥♥♥♥♥♥♥♡♡♡</span></div>
+                </div>
+                <div class="scene scene-chat" aria-hidden="true"><div class="cam-big"></div><p class="scene-title" id="pg-chatTitle">Sohbet zamanı</p></div>
+                <div class="scene scene-brb" aria-hidden="true"><p class="scene-title" id="pg-brbTitle">Birazdan dönüyorum</p><div class="brb-dots"><i></i><i></i><i></i></div></div>
+                <div class="cam" aria-hidden="true"><div class="cam-face"></div><span class="cam-mic" id="pg-cammic"></span></div>
+                <div class="overlay-intro" id="pg-intro" aria-hidden="true"><div class="intro-stripes"><i></i><i></i><i></i></div><p class="intro-title" id="pg-introTitle">Yayın başlıyor</p><p class="intro-sub" id="pg-introSub">Gece Minecraft yayını</p></div>
+                <div class="overlay-alert" id="pg-alert" role="status" aria-live="polite"></div>
+                <div class="overlay-poll" id="pg-poll" aria-hidden="true"></div>
+                <div class="overlay-flash" id="pg-flash" aria-hidden="true"></div>
+                <div class="overlay-toast" id="pg-toast" role="status" aria-live="polite"></div>
+                <div class="confetti" id="pg-confetti" aria-hidden="true"></div>
+              </div>
+              <div class="chatbox">
+                <p class="dock-title" id="pg-chatLabel">Sohbet</p>
+                <ul class="chat-list" id="pg-chat" aria-live="off"></ul>
+              </div>
+            </div>
+            <div class="program-dock">
+              <div class="dock-col">
+                <p class="dock-title" id="pg-scenesLabel">Sahneler</p>
+                <ul class="scene-list" id="pg-scenes"></ul>
+              </div>
+              <div class="dock-col">
+                <p class="dock-title" id="pg-micLabel">Mikrofon</p>
+                <div class="meter" id="pg-meter"><i></i></div>
+                <p class="meter-state" id="pg-micState"></p>
+              </div>
+              <div class="dock-col dock-log">
+                <p class="dock-title" id="pg-logLabel">TikDeck otomasyonları</p>
+                <ol class="auto-log" id="pg-log" aria-live="polite"></ol>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="folders">
+          <div class="folders-head">
+            <h3 data-i18n="stream.folders.title">Hazır kurulu Yayıncı Stüdyo profili</h3>
+            <p data-i18n="stream.folders.lead">Kurulumdan çıkınca dokuz klasörlük bir yayın masası seni bekliyor. Hesaplarını bağla, tuşlar çalışsın. İstediğin tuşu taşı, sil, yenisini ekle.</p>
+          </div>
+          <div class="folder-tabs" role="tablist" aria-label="Klasörler" data-i18n-aria="stream.folders.tabs" id="folder-tabs"></div>
+          <div class="folder-panel" id="folder-panel" role="tabpanel">
+            <figure class="folder-shot"><img id="folder-img" src="assets/images/app/folder-yayin.webp" width="1400" height="760" alt="" loading="lazy"></figure>
+            <div class="folder-text">
+              <h4 id="folder-title"></h4>
+              <ul id="folder-points"></ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="rules">
+          <div class="rules-head">
+            <h3><span data-i18n="stream.rules.title">Otomasyonlar: olay olur, TikDeck yapar</span> <span class="tag tag-pro">PRO</span></h3>
+            <p data-i18n="stream.rules.lead">Kuralı bir kez kur, yayın boyunca kendisi çalışsın. Her kural bir ya da birden çok eylem çalıştırabilir.</p>
+          </div>
+          <ul class="rule-list" id="rule-list"></ul>
+        </div>
       </div>
     </section>
 
@@ -299,9 +393,9 @@
     </div>
   </footer>
 
-  <script src="assets/js/site-config.js?v=20261202-1"></script>
-  <script src="assets/js/content.js?v=20261202-1"></script>
-  <script src="assets/js/i18n.js?v=20261202-1"></script>
-  <script src="assets/js/main.js?v=20261202-1"></script>
+  <script src="assets/js/site-config.js?v=20261202-2"></script>
+  <script src="assets/js/content.js?v=20261202-2"></script>
+  <script src="assets/js/i18n.js?v=20261202-2"></script>
+  <script src="assets/js/main.js?v=20261202-2"></script>
 </body>
 </html>
